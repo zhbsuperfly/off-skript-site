@@ -15,12 +15,12 @@ const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
 /* ================================================================== placeholder projects */
 const PROJECTS = [
-  { id: "milk-run", name: "milk run", tags: "brand • identity • motion", mark: "/brand/mark-milk.png", bg: ["#1d1b19", "#4a433c", "#8d877f"] },
-  { id: "coral-reef", name: "coral reef", tags: "campaign • film • social", mark: "/brand/mark-coral.png", bg: ["#fde9e3", "#ffb3a5", "#d8f25c"] },
-  { id: "glass-house", name: "glass house", tags: "web • 3d • development", mark: "/brand/mark-glass.png", bg: ["#0e1620", "#28405a", "#ff6b5b"] },
-  { id: "soft-serve", name: "soft serve", tags: "packaging • brand", mark: "/brand/mark-milk.png", bg: ["#ff6b5b", "#ff9a8a", "#ffd9cf"] },
-  { id: "night-shift", name: "night shift", tags: "campaign • ooh • motion", mark: "/brand/mark-coral.png", bg: ["#0b0b0b", "#2e1613", "#ff6b5b"] },
-  { id: "loop-the-loop", name: "loop the loop", tags: "naming • identity • web", mark: "/brand/mark-glass.png", bg: ["#1b1530", "#3d2b6b", "#d8f25c"] },
+  { id: "milk-run", name: "milk run", tags: "brand • identity • motion", mark: "/brand/mark-milk.webp", bg: ["#1d1b19", "#4a433c", "#8d877f"] },
+  { id: "coral-reef", name: "coral reef", tags: "campaign • film • social", mark: "/brand/mark-coral.webp", bg: ["#fde9e3", "#ffb3a5", "#d8f25c"] },
+  { id: "glass-house", name: "glass house", tags: "web • 3d • development", mark: "/brand/mark-glass.webp", bg: ["#0e1620", "#28405a", "#ff6b5b"] },
+  { id: "soft-serve", name: "soft serve", tags: "packaging • brand", mark: "/brand/mark-milk.webp", bg: ["#ff6b5b", "#ff9a8a", "#ffd9cf"] },
+  { id: "night-shift", name: "night shift", tags: "campaign • ooh • motion", mark: "/brand/mark-coral.webp", bg: ["#0b0b0b", "#2e1613", "#ff6b5b"] },
+  { id: "loop-the-loop", name: "loop the loop", tags: "naming • identity • web", mark: "/brand/mark-glass.webp", bg: ["#1b1530", "#3d2b6b", "#d8f25c"] },
 ];
 const list = $(".project-list");
 PROJECTS.forEach((p, i) => {
@@ -282,10 +282,11 @@ btn.addEventListener("click", async (e) => {
   $(".scribble").classList.add("on");
   if (!reduce) await animate(0.65, (k) => (scribble.style.strokeDashoffset = 1 - ease(k)));
   toast.classList.add("show");
+  location.href = btn.href;                                           // opens their mail app
   if (!reduce) await animate(0.65, (k) => (scribble.style.strokeDashoffset = -ease(k)));
   scribble.style.strokeDashoffset = 1;
   $(".scribble").classList.remove("on");
-  setTimeout(() => toast.classList.remove("show"), 2600);
+  setTimeout(() => toast.classList.remove("show"), 4000);
   btn.busy = false;
 });
 

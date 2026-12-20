@@ -243,3 +243,8 @@ main > section > *, main > footer > * { position: relative; z-index: 2; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
+
+/* ------------------------------------------------------------------ contact */
+.cta-email { color: var(--milk, #f4efe6); font-size: clamp(18px, 1.8vw, 26px); text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: .25em; text-decoration-thickness: 2px; }
+.cta-email:hover, .cta-email:focus-visible { color: var(--coral); }
+.toast a { color: inherit; text-decoration: underline; }

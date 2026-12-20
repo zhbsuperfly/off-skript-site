@@ -6,9 +6,19 @@
   <title>off skript — a creative agency that goes off it</title>
   <meta name="description" content="off skript is a creative agency for brands that are done reading from the script." />
   <meta name="theme-color" content="#0b0b0b" />
-  <link rel="icon" type="image/png" href="/brand/mark-milk.png" />
-  <meta property="og:title" content="off skript" />
-  <meta property="og:image" content="/brand/lockup-milk.png" />
+  <link rel="canonical" href="https://offskript.studio/" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://offskript.studio/" />
+  <meta property="og:site_name" content="off skript" />
+  <meta property="og:title" content="off skript — a creative agency that goes off it" />
+  <meta property="og:description" content="a creative agency for brands that are done reading from the script." />
+  <meta property="og:image" content="https://offskript.studio/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Figtree:wght@400..700&display=swap" rel="stylesheet" />
@@ -20,13 +30,13 @@
 
   <!-- loader: an honest count (assets + shader warm-up), then the mark hands over to the hero -->
   <div class="loader" aria-hidden="true">
-    <img class="loader-mark" src="/brand/mark-milk.png" alt="" />
+    <img class="loader-mark" src="/brand/mark-milk.webp" alt="" />
     <div class="loader-count">0</div>
     <div class="loader-note">pouring the milk…</div>
   </div>
 
   <nav class="nav" aria-label="Main">
-    <a href="#top" class="pill logo-pill" data-cursor="hi!"><img src="/brand/mark-milk.png" alt="" class="logo-mark" /><span>off skript</span></a>
+    <a href="#top" class="pill logo-pill" data-cursor="hi!"><img src="/brand/mark-milk.webp" alt="" class="logo-mark" /><span>off skript</span></a>
     <div class="nav-links">
       <a href="#work" class="pill ghost hide-m" data-cursor="look">work</a>
       <a href="#strike" class="pill ghost hide-m" data-cursor="read">approach</a>
@@ -40,10 +50,10 @@
     <!-- HERO -->
     <section class="hero" data-theme="dark" aria-label="off skript">
       <div class="hero-stage">
-        <div class="mark-slot hero-mark" data-gl="mark" data-finish="milk" data-src="/brand/mark-milk.png">
-          <img class="fallback" src="/brand/mark-milk.png" alt="" />
+        <div class="mark-slot hero-mark" data-gl="mark" data-finish="milk" data-src="/brand/mark-milk.webp">
+          <img class="fallback" src="/brand/mark-milk.webp" alt="" />
         </div>
-        <h1 class="hero-word"><img src="/brand/wordmark-milk.png" alt="off skript" /></h1>
+        <h1 class="hero-word"><img src="/brand/wordmark-milk.webp" alt="off skript" /></h1>
       </div>
       <p class="hero-sub">a creative agency for brands that are done reading from the script.</p>
       <div class="sticker"><span>est.<br />2026</span></div>
@@ -55,8 +65,8 @@
       <div class="pin">
         <span class="label">the manifesto</span>
         <p class="words">every brief comes with a script. the safe line. the thing that worked last time. we read it, we respect it, and then we go <span data-hop>off</span> it.</p>
-        <div class="mark-slot float-mark" data-gl="mark" data-finish="glass" data-src="/brand/mark-glass.png">
-          <img class="fallback" src="/brand/mark-glass.png" alt="" />
+        <div class="mark-slot float-mark" data-gl="mark" data-finish="glass" data-src="/brand/mark-glass.webp">
+          <img class="fallback" src="/brand/mark-glass.webp" alt="" />
         </div>
       </div>
     </section>
@@ -118,19 +128,21 @@
 
     <!-- CTA -->
     <section class="cta" id="talk" data-theme="dark">
-      <div class="mark-slot cta-mark" data-gl="mark" data-finish="coral" data-src="/brand/mark-coral.png">
-        <img class="fallback" src="/brand/mark-coral.png" alt="" />
+      <div class="mark-slot cta-mark" data-gl="mark" data-finish="coral" data-src="/brand/mark-coral.webp">
+        <img class="fallback" src="/brand/mark-coral.webp" alt="" />
       </div>
       <h2>got a script?<br />let's go <span class="off">off</span> it.</h2>
-      <a href="#talk" class="blob-btn" id="startBtn" data-cursor="go!">
+      <a href="mailto:zach@offskript.studio" class="cta-email" data-cursor="mail">zach@offskript.studio</a>
+      <a href="mailto:zach@offskript.studio?subject=New%20project" class="blob-btn" id="startBtn" data-cursor="go!">
         <svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><path d="" /></svg>
         <span>start a project</span>
       </a>
     </section>
     <footer class="footer">
-      <img src="/brand/lockup-milk.png" alt="off skript" class="footer-lockup" />
+      <img src="/brand/lockup-milk.webp" alt="off skript" class="footer-lockup" />
       <div class="footer-row">
         <span class="pill ghost">© 2026 off skript</span>
+        <a href="mailto:zach@offskript.studio" class="pill ghost" data-cursor="mail">zach@offskript.studio</a>
         <a href="#top" class="pill ghost" data-cursor="up">back to the top</a>
       </div>
     </footer>
@@ -151,7 +163,7 @@
   <svg class="scribble" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
     <path d="M-80 120 C 200 40, 420 260, 700 120 S 1100 60, 1080 260 C 900 300, 300 260, -60 380 S 400 560, 1080 470 C 1000 620, 200 560, -60 700 S 600 860, 1080 760 C 900 900, 300 880, -80 980" pathLength="1" />
   </svg>
-  <div class="toast" role="status">contact details go here: we didn't invent an address.</div>
+  <div class="toast" role="status">opening your email… or write to <a href="mailto:zach@offskript.studio">zach@offskript.studio</a></div>
 
   <script type="module" src="/src/main.js"></script>
 </body>
