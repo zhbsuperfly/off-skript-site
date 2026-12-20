@@ -96,6 +96,7 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
   const t = id === "#top" ? 0 : $(id);
   if (t === null) return;
   e.preventDefault(); lenis.scrollTo(t, { duration: 1.4 });
+  if (a.classList.contains("skip")) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
 }));
 
 /* ================================================================== WebGL */
@@ -152,6 +153,7 @@ let caseIndex = -1, caseBusy = false, wantClose = false;
 const openCase = async (i) => {
   if (caseBusy || caseIndex >= 0) return; caseBusy = true; caseIndex = i;
   const p = PROJECTS[i];
+  if (location.hash !== `#work/${p.id}`) history.pushState({ case: i }, "", `#work/${p.id}`);
   caseTitle.textContent = p.name; caseMeta.textContent = `${p.tags} • placeholder`;
   lenis.stop(); Sound.swoosh(0.9, 200, 1800);
   caseEl.hidden = false;
@@ -163,7 +165,6 @@ const openCase = async (i) => {
   } else {
     caseEl.style.background = p.bg[0]; caseEl.classList.add("open");
   }
-  history.replaceState(null, "", `#work/${p.id}`);
   caseBusy = false;
   if (wantClose) { wantClose = false; return closeCase(); }          // close clicked mid-open: honour it now
   $(".case-close").focus({ preventScroll: true });
@@ -175,7 +176,7 @@ const closeCase = async () => {
   caseEl.classList.remove("open"); Sound.swoosh(0.7, 1800, 250);
   if (gl) { await gl.close(); canvas.classList.remove("front"); }
   caseEl.style.background = ""; caseEl.hidden = true;
-  history.replaceState(null, "", "#work");
+  if (location.hash.startsWith("#work/")) history.replaceState(null, "", "#work");
   const last = caseIndex; caseIndex = -1; caseBusy = false; lenis.start();
   projectEls[last]?.focus({ preventScroll: true });
   return last;
@@ -187,7 +188,18 @@ $(".case-next").addEventListener("click", async () => {
   lenis.scrollTo(projectEls[next], { offset: -vh * 0.18, immediate: true, force: true });
   setTimeout(() => openCase(next), 60);
 });
-addEventListener("keydown", (e) => { if (e.key === "Escape") closeCase(); });
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeCase();
+  if (e.key === "Tab" && caseIndex >= 0) {                              // keep focus inside the open case study
+    const f = $$("button", caseEl), first = f[0], end = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); end.focus(); }
+    else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
+  }
+});
+addEventListener("popstate", () => {                                   // browser back closes the case; forward reopens it
+  const i = PROJECTS.findIndex((p) => location.hash === `#work/${p.id}`);
+  if (i < 0) closeCase(); else if (caseIndex < 0) openCase(i);
+});
 
 /* ================================================================== strike */
 const strikeSec = $(".strike"), track = $(".track"), notes = $$(".note"), bar = $(".progress i");
@@ -418,5 +430,7 @@ const boot = async () => {
   document.body.classList.add("ready");
   lenis.start();
   setTimeout(() => loaderEl.remove(), 1000);
+  const deep = PROJECTS.findIndex((p) => location.hash === `#work/${p.id}`);   // shared case-study links open straight away
+  if (deep >= 0) { lenis.scrollTo(projectEls[deep], { offset: -vh * 0.18, immediate: true, force: true }); setTimeout(() => openCase(deep), 400); }
 };
 boot();

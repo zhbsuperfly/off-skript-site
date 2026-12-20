@@ -69,7 +69,8 @@ main > section > *, main > footer > * { position: relative; z-index: 2; }
 .pill.solid { background: var(--milk); color: var(--ink); }
 .pill.solid:hover { background: var(--coral); }
 .logo-pill { padding: 0 18px 0 8px; font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 72; font-weight: 600; font-size: 19px; letter-spacing: -.01em; background: rgba(244, 242, 238, .12); color: var(--milk); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-.logo-mark { width: 44px; height: auto; }
+.logo-mark { width: 44px; height: auto; transition: filter .3s; }
+.nav.light .logo-mark { filter: brightness(.12); }
 .nav-links { display: flex; gap: 8px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: .35; transition: opacity .3s, background .3s; }
 .sound-on .dot { opacity: 1; background: var(--coral); }
@@ -175,7 +176,9 @@ main > section > *, main > footer > * { position: relative; z-index: 2; }
 .case.open .case-inner > :nth-child(2) { transition-delay: .06s; } .case.open .case-inner > :nth-child(3) { transition-delay: .12s; }
 .case.open .case-inner > :nth-child(4) { transition-delay: .18s; } .case.open .case-inner > :nth-child(5) { transition-delay: .24s; }
 .case-title { font-size: clamp(60px, 10vw, 180px); line-height: .88; }
-.case-meta { font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.case-meta { font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.case.open .case-meta { opacity: .8; }
+.case[hidden] { display: none; }
 .case-copy { max-width: 46ch; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; }
 
 /* ------------------------------------------------------------------ what we make */
@@ -248,3 +251,10 @@ main > section > *, main > footer > * { position: relative; z-index: 2; }
 .cta-email { color: var(--milk, #f4efe6); font-size: clamp(18px, 1.8vw, 26px); text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: .25em; text-decoration-thickness: 2px; }
 .cta-email:hover, .cta-email:focus-visible { color: var(--coral); }
 .toast a { color: inherit; text-decoration: underline; }
+
+/* ------------------------------------------------------------------ keyboard + footer nav */
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; border-radius: 999px; }
+.skip { position: fixed; top: 12px; left: 12px; z-index: 200; padding: 12px 20px; border-radius: 999px; background: var(--milk); color: var(--ink); font-weight: 700; transform: translateY(-200%); }
+.skip:focus-visible { transform: none; }
+.footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+[tabindex="-1"]:focus { outline: none; }
