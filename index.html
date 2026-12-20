@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>off skript — a creative agency that goes off it</title>
+  <meta name="description" content="off skript is a creative agency for brands that are done reading from the script." />
+  <meta name="theme-color" content="#0b0b0b" />
+  <link rel="icon" type="image/png" href="/brand/mark-milk.png" />
+  <meta property="og:title" content="off skript" />
+  <meta property="og:image" content="/brand/lockup-milk.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Figtree:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="loading">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <!-- loader: an honest count (assets + shader warm-up), then the mark hands over to the hero -->
+  <div class="loader" aria-hidden="true">
+    <img class="loader-mark" src="/brand/mark-milk.png" alt="" />
+    <div class="loader-count">0</div>
+    <div class="loader-note">pouring the milk…</div>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <a href="#top" class="pill logo-pill" data-cursor="hi!"><img src="/brand/mark-milk.png" alt="" class="logo-mark" /><span>off skript</span></a>
+    <div class="nav-links">
+      <a href="#work" class="pill ghost hide-m" data-cursor="look">work</a>
+      <a href="#strike" class="pill ghost hide-m" data-cursor="read">approach</a>
+      <a href="#make" class="pill ghost hide-m" data-cursor="play">services</a>
+      <button class="pill ghost sound" data-cursor="psst" aria-pressed="false"><span class="dot"></span><span class="sound-label">sound off</span></button>
+      <a href="#talk" class="pill solid" data-cursor="yes!">let's talk</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" data-theme="dark" aria-label="off skript">
+      <div class="hero-stage">
+        <div class="mark-slot hero-mark" data-gl="mark" data-finish="milk" data-src="/brand/mark-milk.png">
+          <img class="fallback" src="/brand/mark-milk.png" alt="" />
+        </div>
+        <h1 class="hero-word"><img src="/brand/wordmark-milk.png" alt="off skript" /></h1>
+      </div>
+      <p class="hero-sub">a creative agency for brands that are done reading from the script.</p>
+      <div class="sticker"><span>est.<br />2026</span></div>
+      <a href="#manifesto" class="scroll-hint" aria-label="Scroll down" data-cursor="down"><i></i></a>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" id="manifesto" data-theme="light">
+      <div class="pin">
+        <span class="label">the manifesto</span>
+        <p class="words">every brief comes with a script. the safe line. the thing that worked last time. we read it, we respect it, and then we go <span data-hop>off</span> it.</p>
+        <div class="mark-slot float-mark" data-gl="mark" data-finish="glass" data-src="/brand/mark-glass.png">
+          <img class="fallback" src="/brand/mark-glass.png" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- STRIKE THE SCRIPT -->
+    <section class="sheet strike" id="strike" data-theme="dark">
+      <div class="pin">
+        <div class="sec-head">
+          <h2>strike the <em>script</em></h2>
+          <p>every category has its safe lines. we find them, cross them out and write the thing only you could say.</p>
+        </div>
+        <div class="track">
+          <article class="note" style="--r:-2deg"><span class="who">the script says</span><span class="old-wrap"><span class="old">“make the logo bigger.”</span><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 12 Q 50 4 100 10" pathLength="1" /></svg></span><p class="new">make the idea bigger.</p></article>
+          <article class="note" style="--r:1.5deg"><span class="who">the script says</span><span class="old-wrap"><span class="old">“do what worked last time.”</span><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 9 Q 50 16 100 8" pathLength="1" /></svg></span><p class="new">do what hasn't been done.</p></article>
+          <article class="note" style="--r:-1deg"><span class="who">the script says</span><span class="old-wrap"><span class="old">“can it go viral?”</span><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 11 Q 50 5 100 12" pathLength="1" /></svg></span><p class="new">can it be loved?</p></article>
+          <article class="note" style="--r:2deg"><span class="who">the script says</span><span class="old-wrap"><span class="old">“just follow the brief.”</span><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 10 Q 50 15 100 9" pathLength="1" /></svg></span><p class="new">question the brief.</p></article>
+        </div>
+        <div class="progress"><i></i></div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK (Lusion-style grid, our build) -->
+    <section class="sheet work" id="work" data-theme="light">
+      <div class="work-head">
+        <h2 class="work-title" aria-label="selected work"><span class="split">selected work</span><span class="work-count" aria-hidden="true">(06)</span></h2>
+        <p class="work-note">placeholder projects until the real work lands. click one: it opens like a case study.</p>
+      </div>
+      <div class="project-list"></div>
+    </section>
+
+    <!-- WHAT WE MAKE -->
+    <section class="sheet make" id="make" data-theme="dark">
+      <div class="sec-head">
+        <h2>what we <em>make</em></h2>
+        <p>brands, campaigns and the odd thing nobody asked for. grab a bubble, throw it around. it's that kind of studio.</p>
+      </div>
+      <div class="tank" data-cursor="drag"><span class="label tank-hint">drag &amp; throw</span></div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="sheet process" id="process" data-theme="light">
+      <div class="sec-head">
+        <h2>how we go <em>off script</em></h2>
+        <span class="label">four steps, no shortcuts</span>
+      </div>
+      <div class="stack">
+        <div class="card" style="--i:0"><div class="num">01</div><div><h3>read the script.</h3><p>we learn the brief, the market and the thing everyone expects you to say.</p></div></div>
+        <div class="card" style="--i:1"><div class="num">02</div><div><h3>find the cliché.</h3><p>every category has a safe line. we hunt it down so we can steer clear of it.</p></div></div>
+        <div class="card" style="--i:2"><div class="num">03</div><div><h3>strike it.</h3><p>out goes the obvious. in goes the idea only you could own.</p></div></div>
+        <div class="card" style="--i:3"><div class="num">04</div><div><h3>pour it in.</h3><p>we make it real, then make it move: identity, campaign, film, site. nothing left on the page.</p></div></div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="sheet marquee" data-theme="coral" aria-hidden="true">
+      <div class="mrow one"></div>
+      <div class="mrow two"></div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="talk" data-theme="dark">
+      <div class="mark-slot cta-mark" data-gl="mark" data-finish="coral" data-src="/brand/mark-coral.png">
+        <img class="fallback" src="/brand/mark-coral.png" alt="" />
+      </div>
+      <h2>got a script?<br />let's go <span class="off">off</span> it.</h2>
+      <a href="#talk" class="blob-btn" id="startBtn" data-cursor="go!">
+        <svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><path d="" /></svg>
+        <span>start a project</span>
+      </a>
+    </section>
+    <footer class="footer">
+      <img src="/brand/lockup-milk.png" alt="off skript" class="footer-lockup" />
+      <div class="footer-row">
+        <span class="pill ghost">© 2026 off skript</span>
+        <a href="#top" class="pill ghost" data-cursor="up">back to the top</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- case study overlay (opened by the card zoom) -->
+  <div class="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
+    <button class="pill solid case-close" data-cursor="back">close</button>
+    <div class="case-inner">
+      <span class="label case-tag">placeholder case study</span>
+      <h2 id="caseTitle" class="case-title"></h2>
+      <p class="case-meta"></p>
+      <p class="case-copy">this is where the story goes: the brief, the script everyone expected, the line we struck and what we made instead. send the real project and it drops straight in.</p>
+      <button class="pill solid case-next" data-cursor="next">next project</button>
+    </div>
+  </div>
+
+  <svg class="scribble" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-80 120 C 200 40, 420 260, 700 120 S 1100 60, 1080 260 C 900 300, 300 260, -60 380 S 400 560, 1080 470 C 1000 620, 200 560, -60 700 S 600 860, 1080 760 C 900 900, 300 880, -80 980" pathLength="1" />
+  </svg>
+  <div class="toast" role="status">contact details go here: we didn't invent an address.</div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
