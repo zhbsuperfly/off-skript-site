@@ -13,5 +13,6 @@ npm run build    # outputs dist/
 - `src/gl.js` — WebGL marks and project cards
 - `public/brand/` — web-ready WebP logos; full-res originals live in `brand-source/`
 - `?nogl` on the URL previews the non-WebGL fallback
+- `?introAt=1.2` freezes the loader intro (src/intro.js) at that second, for review
 
 Deploy: connect this repo to Vercel or Netlify (build `npm run build`, output `dist`).

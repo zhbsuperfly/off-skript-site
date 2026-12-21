@@ -26,11 +26,10 @@
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="cursor" aria-hidden="true"><span></span></div>
 
-  <!-- loader: an honest count (assets + shader warm-up), then the mark hands over to the hero -->
+  <!-- loader: the os mark is drawn as line art over the hero mark's spot (src/intro.js), with an honest count
+       underneath, then it pours solid and hands over to the hero -->
   <div class="loader" aria-hidden="true">
-    <img class="loader-mark" src="/brand/mark-milk.webp" alt="" />
-    <div class="loader-count">0</div>
-    <div class="loader-note">pouring the milk…</div>
+    <div class="loader-note">pouring the milk… <span class="loader-count">0</span></div>
   </div>
 
   <nav class="nav" aria-label="Main">

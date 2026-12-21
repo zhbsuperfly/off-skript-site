@@ -55,9 +55,16 @@ main > section > *, main > footer > * { position: relative; z-index: 2; }
 /* ------------------------------------------------------------------ loader */
 .loader { position: fixed; inset: 0; z-index: 90; background: var(--ink); display: grid; place-items: center; align-content: center; gap: 22px; transition: opacity .7s ease .1s; }
 .loader.out { opacity: 0; pointer-events: none; }
-.loader-mark { width: min(36vw, 280px); filter: blur(14px); opacity: .25; transform: scale(.82); transition: filter .4s, opacity .4s, transform .4s; }
-.loader-count { font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 144; font-size: clamp(42px, 6vw, 84px); line-height: 1; font-variant-numeric: tabular-nums; }
-.loader-note { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+.loader-note { position: absolute; left: 0; right: 0; bottom: 7vh; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+.loader-count { display: inline-block; min-width: 3ch; text-align: left; color: var(--milk); font-variant-numeric: tabular-nums; }
+/* intro line art (src/intro.js): one ink, round ends, glow under a blur */
+.intro { position: fixed; overflow: visible; transform-origin: 50% 50%; }
+.intro path { fill: none; stroke: var(--milk); stroke-linecap: round; stroke-linejoin: round; }
+.intro .i-ghost path { stroke-width: 1.6; opacity: 0; }
+.intro .i-line path { stroke-width: 3.2; }
+.intro .i-glow path { stroke-width: 12; opacity: 0; }
+.intro .i-glow .i-sweep { stroke-width: 18; }
+.intro circle { fill: var(--milk); opacity: 0; }
 
 /* ------------------------------------------------------------------ nav */
 .nav { position: fixed; top: 16px; left: 16px; right: 16px; z-index: 50; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }

@@ -1,6 +1,7 @@
 // off skript v2: boot, one render loop, and every section's motion. Scroll is Lenis; WebGL lives in gl.js,
 // which (with three.js) is loaded on demand so the first screen doesn't wait for it.
 import Lenis from "lenis";
+import { intro } from "./intro.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -400,11 +401,13 @@ const frame = (now) => {
 };
 
 /* ================================================================== boot: an honest count, then hand over */
-const loaderEl = $(".loader"), countN2 = $(".loader-count"), lmark = $(".loader-mark");
+const loaderEl = $(".loader"), countN2 = $(".loader-count");
 const boot = async () => {
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   scrollTo(0, 0);
   measure();
+  // the os mark draws itself over the hero mark's spot while everything loads (see intro.js)
+  const film = intro({ loader: loaderEl, target: $(".hero-mark"), src: "/brand/mark-milk.webp", reduce });
   let pAssets = 0, pFonts = 0, shown = 0;
   const urls = [...new Set([...$$("[data-gl=mark]").map((e) => e.dataset.src), ...PROJECTS.map((p) => p.mark)])];
   // WebGL: fetch three.js + textures in the background. If it isn't ready by the cap, the page opens on the
@@ -426,11 +429,12 @@ const boot = async () => {
       shown = lerp(shown, Math.min(real, timed), 0.2);
       if (real >= 1 && timed >= 1 && shown > 0.98) shown = 1;
       countN2.textContent = Math.round(shown * 100);
-      lmark.style.filter = `blur(${(1 - shown) * 14}px)`; lmark.style.opacity = 0.25 + shown * 0.75; lmark.style.transform = `scale(${0.82 + shown * 0.18})`;
       shown >= 1 ? res() : requestAnimationFrame(tick);
     };
     tick();
   });
+  await film.done;                                                    // the film is shorter than the cap, so this costs nothing extra
+  film.stop();
   const attachGL = (g) => {
     if (!g) return;
     $$("[data-gl=mark]").forEach((el) => g.addMark(el));
