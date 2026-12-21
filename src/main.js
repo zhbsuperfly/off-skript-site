@@ -1,6 +1,6 @@
-// off skript v2: boot, one render loop, and every section's motion. Scroll is Lenis; WebGL lives in gl.js.
+// off skript v2: boot, one render loop, and every section's motion. Scroll is Lenis; WebGL lives in gl.js,
+// which (with three.js) is loaded on demand so the first screen doesn't wait for it.
 import Lenis from "lenis";
-import { GL, webglOK } from "./gl.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -13,14 +13,16 @@ let vw = innerWidth, vh = innerHeight;
 let seed = 11;
 const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
-/* ================================================================== placeholder projects */
+/* ================================================================== projects
+   Each project: id, name, tags, mark (image), bg (3 colours). Optional for the case study: client, year, story.
+   placeholder: true shows the "placeholder" labels; drop it once the real work is in. */
 const PROJECTS = [
-  { id: "milk-run", name: "milk run", tags: "brand • identity • motion", mark: "/brand/mark-milk.webp", bg: ["#1d1b19", "#4a433c", "#8d877f"] },
-  { id: "coral-reef", name: "coral reef", tags: "campaign • film • social", mark: "/brand/mark-coral.webp", bg: ["#fde9e3", "#ffb3a5", "#d8f25c"] },
-  { id: "glass-house", name: "glass house", tags: "web • 3d • development", mark: "/brand/mark-glass.webp", bg: ["#0e1620", "#28405a", "#ff6b5b"] },
-  { id: "soft-serve", name: "soft serve", tags: "packaging • brand", mark: "/brand/mark-milk.webp", bg: ["#ff6b5b", "#ff9a8a", "#ffd9cf"] },
-  { id: "night-shift", name: "night shift", tags: "campaign • ooh • motion", mark: "/brand/mark-coral.webp", bg: ["#0b0b0b", "#2e1613", "#ff6b5b"] },
-  { id: "loop-the-loop", name: "loop the loop", tags: "naming • identity • web", mark: "/brand/mark-glass.webp", bg: ["#1b1530", "#3d2b6b", "#d8f25c"] },
+  { id: "milk-run", name: "milk run", tags: "brand • identity • motion", mark: "/brand/mark-milk.webp", bg: ["#1d1b19", "#4a433c", "#8d877f"], placeholder: true },
+  { id: "coral-reef", name: "coral reef", tags: "campaign • film • social", mark: "/brand/mark-coral.webp", bg: ["#fde9e3", "#ffb3a5", "#d8f25c"], placeholder: true },
+  { id: "glass-house", name: "glass house", tags: "web • 3d • development", mark: "/brand/mark-glass.webp", bg: ["#0e1620", "#28405a", "#ff6b5b"], placeholder: true },
+  { id: "soft-serve", name: "soft serve", tags: "packaging • brand", mark: "/brand/mark-milk.webp", bg: ["#ff6b5b", "#ff9a8a", "#ffd9cf"], placeholder: true },
+  { id: "night-shift", name: "night shift", tags: "campaign • ooh • motion", mark: "/brand/mark-coral.webp", bg: ["#0b0b0b", "#2e1613", "#ff6b5b"], placeholder: true },
+  { id: "loop-the-loop", name: "loop the loop", tags: "naming • identity • web", mark: "/brand/mark-glass.webp", bg: ["#1b1530", "#3d2b6b", "#d8f25c"], placeholder: true },
 ];
 const list = $(".project-list");
 PROJECTS.forEach((p, i) => {
@@ -33,12 +35,14 @@ PROJECTS.forEach((p, i) => {
   a.innerHTML = `
     <div class="project-media" style="--bgA:${p.bg[0]}"><div class="fallback"><img src="${p.mark}" alt="" /></div></div>
     <div class="project-foot">
-      <div class="line-1"><span class="ph">placeholder</span><span class="tags" data-text="${p.tags}"></span></div>
+      <div class="line-1">${p.placeholder ? `<span class="ph">placeholder</span>` : ""}<span class="tags" data-text="${p.tags}"></span></div>
       <div class="line-2"><svg class="arrow" viewBox="0 0 24 24"><path d="M3 12 H 19 M13 6 Q 16 9 20 12 Q 16 15 13 18" /></svg><span class="name" aria-label="${p.name}">${letters}</span></div>
     </div>`;
   list.appendChild(a);
 });
 const projectEls = $$(".project");
+$(".work-count").textContent = `(${String(PROJECTS.length).padStart(2, "0")})`;
+if (PROJECTS.some((p) => p.placeholder)) $(".work-note").prepend("placeholder projects until the real work lands. ");
 
 /* ================================================================== sound (off until asked) */
 const Sound = {
@@ -101,11 +105,9 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
 
 /* ================================================================== WebGL */
 const canvas = $("#gl");
+const webglOK = () => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } };
 const useGL = webglOK() && !reduce && !/[?&]nogl/.test(location.search);   // ?nogl previews the fallback
-let gl = null;
-if (useGL) {
-  try { gl = new GL(canvas); } catch (err) { console.warn("WebGL off:", err); gl = null; }
-}
+let gl = null;                                                          // set only once WebGL is fully ready; until then the DOM fallback shows
 
 /* ================================================================== manifesto words */
 const wordsEl = $(".manifesto .words");
@@ -148,18 +150,23 @@ const typeStep = (dt) => {
 };
 
 /* ================================================================== case study */
-const caseEl = $(".case"), caseTitle = $(".case-title"), caseMeta = $(".case-meta");
-let caseIndex = -1, caseBusy = false, wantClose = false;
+const caseEl = $(".case"), caseTitle = $(".case-title"), caseMeta = $(".case-meta"), caseTag = $(".case-tag"), caseCopy = $(".case-copy");
+const CASE_COPY_DEFAULT = caseCopy.textContent;
+let caseIndex = -1, caseBusy = false, wantClose = false, caseGL = null;   // caseGL: whether this case opened through WebGL
 const openCase = async (i) => {
   if (caseBusy || caseIndex >= 0) return; caseBusy = true; caseIndex = i;
   const p = PROJECTS[i];
   if (location.hash !== `#work/${p.id}`) history.pushState({ case: i }, "", `#work/${p.id}`);
-  caseTitle.textContent = p.name; caseMeta.textContent = `${p.tags} • placeholder`;
+  caseTitle.textContent = p.name;
+  caseTag.textContent = p.placeholder ? "placeholder case study" : "case study";
+  caseMeta.textContent = [p.client, p.year, p.tags].filter(Boolean).join(" • ");
+  caseCopy.textContent = p.story || CASE_COPY_DEFAULT;
   lenis.stop(); Sound.swoosh(0.9, 200, 1800);
   caseEl.hidden = false;
-  if (gl) {
+  caseGL = gl;
+  if (caseGL) {
     canvas.classList.add("front");
-    const done = gl.open(i);
+    const done = caseGL.open(i);
     setTimeout(() => caseEl.classList.add("open"), 700);
     await done;
   } else {
@@ -174,7 +181,7 @@ const closeCase = async () => {
   if (caseBusy) { wantClose = true; return; }
   caseBusy = true;
   caseEl.classList.remove("open"); Sound.swoosh(0.7, 1800, 250);
-  if (gl) { await gl.close(); canvas.classList.remove("front"); }
+  if (caseGL) { await caseGL.close(); canvas.classList.remove("front"); }
   caseEl.style.background = ""; caseEl.hidden = true;
   if (location.hash.startsWith("#work/")) history.replaceState(null, "", "#work");
   const last = caseIndex; caseIndex = -1; caseBusy = false; lenis.start();
@@ -400,13 +407,21 @@ const boot = async () => {
   measure();
   let pAssets = 0, pFonts = 0, shown = 0;
   const urls = [...new Set([...$$("[data-gl=mark]").map((e) => e.dataset.src), ...PROJECTS.map((p) => p.mark)])];
-  const assets = gl ? gl.load(urls, (p) => (pAssets = p)) : Promise.resolve().then(() => (pAssets = 1));
+  // WebGL: fetch three.js + textures in the background. If it isn't ready by the cap, the page opens on the
+  // DOM fallback and WebGL takes over once it lands.
+  const glReady = !useGL ? Promise.resolve(null) : import("./gl.js").then(async ({ GL }) => {
+    const g = new GL(canvas);
+    await g.load(urls, (p) => (pAssets = p));
+    return g;
+  }).catch((err) => { console.warn("WebGL off:", err); return null; });
+  if (!useGL) pAssets = 1;
+  glReady.then(() => (pAssets = 1));
   document.fonts.ready.then(() => (pFonts = 1));
-  setTimeout(() => { pFonts = 1; }, 4000);                           // a slow font never holds the door shut
-  const t0 = performance.now();
+  const t0 = performance.now(), CAP = 2200;                           // the loader never holds the door longer than this
   await new Promise((res) => {
     const tick = () => {
-      const real = pAssets * 0.75 + pFonts * 0.25;                    // the count never passes what has really loaded
+      const capped = performance.now() - t0 > CAP;
+      const real = capped ? 1 : pAssets * 0.75 + pFonts * 0.25;       // the count never passes what has really loaded
       const timed = clamp((performance.now() - t0) / (reduce ? 200 : 1300));
       shown = lerp(shown, Math.min(real, timed), 0.2);
       if (real >= 1 && timed >= 1 && shown > 0.98) shown = 1;
@@ -416,13 +431,16 @@ const boot = async () => {
     };
     tick();
   });
-  await assets;
-  if (gl) {
-    $$("[data-gl=mark]").forEach((el) => gl.addMark(el));
-    projectEls.forEach((el, i) => gl.addCard(el, PROJECTS[i], i));
-    gl.warm();                                                        // compile shaders now, not mid-scroll
+  const attachGL = (g) => {
+    if (!g) return;
+    $$("[data-gl=mark]").forEach((el) => g.addMark(el));
+    projectEls.forEach((el, i) => g.addCard(el, PROJECTS[i], i));
+    g.resize();
+    g.warm();                                                         // compile shaders now, not mid-scroll
+    gl = g;
     document.body.classList.add("gl-on");
-  }
+  };
+  glReady.then(attachGL);                                             // already loaded: runs before the first frame
   measure();
   requestAnimationFrame((t) => { last = t; frame(t); });
   loaderEl.classList.add("out");

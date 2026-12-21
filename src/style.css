@@ -1,5 +1,8 @@
 /* off skript v2. House rules: no corners, no hard angles. Pills, circles, sheets with round shoulders, round stroke
    ends. Colour comes from the mark (coral -> lime iridescence) on near-black and milk. */
+/* fonts are self-hosted (no Google request): Fraunces with every axis (opsz, wght, SOFT, WONK), Figtree */
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/figtree/index.css";
 :root {
   --ink: #0b0b0b;
   --ink-2: #161514;
@@ -9,8 +12,8 @@
   --lime: #d8f25c;
   --grey: #8d877f;
   --sheet: clamp(36px, 5vw, 80px);
-  --serif: "Fraunces", Georgia, serif;
-  --sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --serif: "Fraunces Variable", Georgia, serif;
+  --sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
   --ease: cubic-bezier(.16, 1, .3, 1);
   --expo: cubic-bezier(.87, 0, .13, 1);
   --squish: cubic-bezier(.34, 1.4, .64, 1);
@@ -184,6 +187,7 @@ main > section > *, main > footer > * { position: relative; z-index: 2; }
 /* ------------------------------------------------------------------ what we make */
 .make { background: var(--ink); padding: 20vh 0 var(--sheet); }
 .tank { position: relative; height: 80svh; min-height: 520px; margin: 4vh 2vw 0; border-radius: 64px 64px 0 0; overflow: clip; touch-action: pan-y; }
+@media (max-width: 760px) { .tank { height: 58svh; min-height: 420px; border-radius: 40px 40px 0 0; } }   /* phones: less screen to swipe past */
 .tank-hint { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); color: var(--milk); opacity: .8; }
 .bubble {
   position: absolute; left: 0; top: 0; border-radius: 50%; display: grid; place-items: center; text-align: center; padding: 14px;

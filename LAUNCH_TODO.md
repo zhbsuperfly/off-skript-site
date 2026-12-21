@@ -28,9 +28,9 @@ Sweep date: 2026-12-20. Checked: the code, a production build, and the site in a
 ## 3. Performance
 
 - [x] **Compress the brand images.** The 7 PNGs total about 4.1 MB, and each is 460–780 KB. Converting to WebP or AVIF at display size should bring each to about 30–80 KB. This is the biggest speed gain.
-- [ ] **Split the JavaScript bundle.** It is 523 KB (136 KB gzipped), mostly three.js. Loading the WebGL code with a dynamic import after first paint would make the first screen appear sooner.
-- [ ] **Shorten the loader.** It took about 3.7 s on a local machine and will be slower on 4G. Consider a hard cap of about 2 s, or let people skip it.
-- [ ] **Host the fonts yourself.** Fraunces and Figtree currently come from Google Fonts. Self-hosting removes a third-party request and is better for GDPR.
+- [x] **Split the JavaScript bundle.** Done 2026-12-21: three.js now loads on demand; first-screen JS is 41 KB (14 KB gzipped), down from 523 KB.
+- [x] **Shorten the loader.** Done 2026-12-21: hard cap of 2.2 s; WebGL takes over later if it is still loading. It was about 3.7 s locally.
+- [x] **Host the fonts yourself.** Done 2026-12-21 via @fontsource-variable. No more Google Fonts request.
 - [ ] **Run Lighthouse on the live URL** and test on a real iPhone and Android phone. Check WebGL heat and battery use on older phones.
 
 ## 4. Polish and accessibility
@@ -56,4 +56,4 @@ Sweep date: 2026-12-20. Checked: the code, a production build, and the site in a
 - [x] Keyboard: visible coral focus rings, a skip link, and focus stays inside the open case study.
 - [x] Nav logo is now visible over light sections.
 - [x] Footer section links (mobile had no way to jump to sections).
-- [ ] Optional: on phones, the "drag & throw" bubbles take up much of the screen and grab swipes. Consider a shorter tank on mobile.
+- [x] Done 2026-12-21 (58svh, min 420px): shorter "drag & throw" bubbles tank on phones.

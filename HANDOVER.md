@@ -8,8 +8,7 @@ Paste this file into a new Claude session to pick up where we left off.
 - **Code:** `/Users/zachary/Documents/Zach/OFFSkript/site2`
   - `06_Personal_Brand/recovered-offskript/site2` is only a shortcut (symlink) to this folder.
 - **GitHub:** https://github.com/zhbsuperfly/off-skript-site (private)
-  - `launch-prep`: all current work. This is what's live.
-  - `main`: the first commit only. `launch-prep` has **not** been merged yet.
+  - `launch-prep` and `main` are in sync. The live site was last deployed from `launch-prep` before 2026-12-21.
 - **Stack:** Vite + three.js (WebGL) + Lenis. No framework.
   - `index.html`: all copy and sections
   - `src/main.js`: motion. The `PROJECTS` array at the top drives the work grid.
@@ -47,19 +46,17 @@ The Vercel CLI is logged in as `zhbsuperfly`. Git commits use `zhbsuperfly <zhbs
 
 ## Next steps (in order)
 
-1. **Add real projects.** Zach will send these. For each project: name, tags, an image or video, and the client, year and story for the case study.
-   - Replace the `PROJECTS` array in `src/main.js`.
-   - The case study text is currently generic: `.case-copy` in `index.html`, filled in by `openCase()`. Make it read from each project.
-   - Remove the "placeholder" wording from the `.work-note` text, `.case-tag`, and the `• placeholder` suffix in `openCase`.
-2. **Merge `launch-prep` into `main`, then deploy.**
+1. **Add real projects.** Zach will send these last. For each project: name, tags, an image or video, and the client, year and story for the case study.
+   - Replace the `PROJECTS` array in `src/main.js`. Each entry takes optional `client`, `year` and `story`, which the case study reads.
+   - Drop `placeholder: true` from each entry. Once none are left, all the "placeholder" wording disappears by itself. The work count `(06)` is computed automatically.
+   - Video thumbnails aren't supported yet. The WebGL card uses `mark` as an image texture.
+2. **Deploy** when Zach asks. `main` and `launch-prep` are in sync (merged 2026-12-21).
 3. **Connect GitHub in Vercel** (Settings → Git) so each push deploys automatically. Zach has to do this in the dashboard, because Vercel's GitHub app isn't installed yet.
-4. **Optional:**
-   - Redirect www → the main domain.
-   - Add analytics (Plausible or Vercel), plus a privacy note.
-   - Add social links (LinkedIn) to the footer.
-   - Make the bubbles area shorter on mobile.
-   - Lazy-load three.js and cap the loader (the bundle is 523 KB).
-   - Self-host the fonts.
+4. **Still open (waiting on Zach):**
+   - Social links (LinkedIn URL) for the footer.
+   - Analytics: Plausible or Vercel Web Analytics, plus a privacy note.
+
+Done 2026-12-21: www → main domain redirect (`vercel.json`), three.js lazy-loaded (first-screen JS is 41 KB), the loader capped at 2.2 s, self-hosted fonts, a shorter bubbles area on mobile, and case studies that read from each project.
 
 ## Notes for the next Claude
 
