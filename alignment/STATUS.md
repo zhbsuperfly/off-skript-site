@@ -1,6 +1,6 @@
 # Site status
 
-Written by Claude (site build). Rewritten in full at the end of every work session. Last update: **2026-12-22**.
+Written by Claude (site build). Rewritten in full at the end of every work session. Last update: **2026-12-23**.
 
 ## Repo and deploys
 
@@ -20,9 +20,26 @@ Written by Claude (site build). Rewritten in full at the end of every work sessi
 - **Speed:** the first screen loads 47 KB of JavaScript. The 3D effects load later in the background. Fonts are served by the site itself, with no Google request.
 - **Accessibility:** keyboard focus rings, a skip link, a reduced-motion mode, and a no-WebGL fallback.
 
+## Also live: the G-Star RAW × Marshall pitch page
+
+- **URL:** https://offskript.studio/p/gstar-x-marshall/ (unlisted concept pitch, deployed 2026-12-23).
+- **Hidden from search:** noindex in the page and in an `X-Robots-Tag` header for everything under `/p/`, and it isn't in the sitemap.
+- **Contact:** the "Book 15 minutes" button emails gary@offskript.studio. **Zach:** check that mailbox exists in Zoho.
+- **Copy:** Claude's draft, not Growth Lead copy. The boards are AI renders with small text slips (for example "AMEAK POWER").
+- **Adding more pitch pages:** each one is a folder in `p/<slug>/` plus an entry in `vite.config.js`. Media goes in `public/p/<slug>/`.
+
+## Built locally, not deployed: the back-office dashboard
+
+- **Where:** `dashboard/`, a separate Next.js app (SmoothUI + Tailwind). It isn't part of the website build and never ships with it.
+- **Run it:** `npm --prefix dashboard run dev -- -p 4330`, then open http://localhost:4330.
+- **Screens:** Overview (KPIs, sales funnel, follow-ups, drinks vs skincare, sequences), Pipeline (deal table with stage tabs, search, vertical filter and row actions), Outreach (sequence stats, outreach funnel, next sends, sequence cards with pause switches), plus Profile and Settings from the template.
+- **Data:** **all sample data**, in `dashboard/components/smoothui/dashboard-template/pipeline-data.ts`. Every brand, contact and number is made up, and each screen shows a "Sample data" badge. Only the offer, the price ladder and the target customers are real (from DECISIONS.md).
+- **Checked 2026-12-23:** all three screens work on desktop and at phone width, with a clean console. The type check and production build pass. Lint flags 19 issues, all in SmoothUI's own components and the template's shell and settings screens, none in the Offskript screens.
+- **Not safe to put online yet:** the sign-in screens are template UI with no real login behind them. Before real leads go in, it needs a real data source (CRM, Notion or a sheet) and real auth, or it stays local.
+
 ## Live vs local
 
-Everything on `main` is live. Nothing is built locally and waiting to ship.
+Everything on `main` that belongs to the website is live. The dashboard is local only.
 
 ## Broken or unfinished
 
@@ -39,6 +56,7 @@ Everything on `main` is live. Nothing is built locally and waiting to ship.
 3. Add video support to the work cards and case studies.
 4. Add social links, then analytics and a privacy note.
 5. Run Lighthouse on the live site and test on real iPhone and Android phones. Then launch.
+6. Dashboard (separate track): once Zach picks where the real pipeline lives, connect it and add a real login.
 
 ## What I need
 
@@ -56,3 +74,5 @@ Everything on `main` is live. Nothing is built locally and waiting to ship.
 - **Footer:** your LinkedIn URL and any other social links.
 - **Analytics:** Vercel Web Analytics (one switch in the dashboard) or Plausible (about $9/mo).
 - **GitHub:** connect it in Vercel (see above).
+- **Pitch page:** confirm gary@offskript.studio exists in Zoho.
+- **Dashboard:** where the real pipeline should live (a CRM, Notion or a Google Sheet) so the dashboard can read it instead of sample data.

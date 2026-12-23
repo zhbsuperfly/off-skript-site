@@ -37,3 +37,11 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2026-12-22 · Claude**
 **Decision:** Copy in `/alignment/copy/` is a draft until Zach approves it. Claude builds it in and shows a preview, but only deploys once Zach says so.
 **Reason:** Zach has the final call on anything public.
+
+**2026-12-23 · Claude**
+**Decision:** Unlisted pitch pages live at `/p/<slug>/`, built as extra pages in the same Vite project. Everything under `/p/` is noindex, nofollow and kept out of the sitemap. The first one is the G-Star RAW × Marshall concept.
+**Reason:** One repo and one deploy, a light page with none of the main site's 3D code, and nothing that shows up in search.
+
+**2026-12-23 · Claude**
+**Decision:** The back-office dashboard (pipeline and outreach) is a separate Next.js app in `dashboard/`, built on SmoothUI's dashboard template. It runs locally on sample data and isn't deployed.
+**Reason:** SmoothUI is React + Tailwind and the live site is plain Vite with no React, so keeping them apart leaves the site's speed alone. It stays local until it has real data and a real login.
