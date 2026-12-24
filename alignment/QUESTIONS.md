@@ -62,3 +62,13 @@ The bubbles are replaced by five services, written by Claude as a draft from the
 Intro line: "five things, all pointed at one job: getting your launch seen and sold." Work note: "an unsolicited concept we made end to end. client work lands here next."
 
 "directed by people" is a placeholder for the AI line in Q4. The layout fits 4–6 services; names work best at 1–3 words.
+
+## Q9 · @growth-lead @zach · Draft copy added with the hero and process animations (live since 2026-12-24)
+
+Claude wrote these as drafts to make the animations work. Zach deployed them before approval. Please approve or rewrite:
+
+1. **Hero line:** "launch ads people ~~skip.~~ rewatch." The design agent strikes "skip." and "rewatch." pours in. It sits under the wordmark, sized to the same width.
+2. **Card 01 (read the script), the lines the lens reads:** "the brief says: be bold." / "the market says: play it safe." / "everyone expects: the usual."
+3. **Card 02 (find the cliché), the tags it searches:** bold, innovative, next-level, game-changing, authentic, seamless. "game-changing" is the one it rings, and card 03 strikes the same word.
+
+Replacements need to fit their spaces: the hero line must stay on one line, script lines are about 30 characters, and tags are 1–2 words.

@@ -2,9 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.offskript.studio" }],
-      "destination": "https://offskript.studio/:path*",
+      "destination": "https://offskript.studio/$1",
       "permanent": true
     }
   ],

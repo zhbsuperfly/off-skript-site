@@ -54,6 +54,7 @@ if (PROJECTS.length === 1) list.classList.add("solo");
 const shotIO = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) e.target.classList.add("seen");
   const v = $("video", e.target); if (!v || reduce) return;
+  if (e.isIntersecting && !v.dataset.cued) { v.dataset.cued = 1; v.currentTime = 1.8; }   // the teaser opens on dark frames: start on the knobs
   if (e.isIntersecting) v.play().then(() => v.classList.add("on")).catch(() => {}); else v.pause();
 }), { threshold: 0.25 });
 projectEls.forEach((el, i) => { if (PROJECTS[i].media) shotIO.observe(el); });
@@ -373,7 +374,10 @@ const stepProcess = (now) => {
     lensIn.style.left = "0px"; lensIn.style.transform = `translate(${(lr - (cx - sx) * Z).toFixed(1)}px, ${(lr - (cy - sy) * Z).toFixed(1)}px) scale(${Z})`; }
   { // card 04's footage plays while it's on screen and the tray isn't full (it runs without WebGL too)
     const c4 = card4.getBoundingClientRect(), tl = tail.getBoundingClientRect(), k = clamp((c4.bottom + vh * 0.06 - tl.top) / (tail.offsetHeight * 0.8));
-    const on = !reduce && c4.top < vh && tl.bottom > 0 && k < 1; if (on !== vidOn) { vidOn = on; on ? pourVid.play().catch(() => {}) : pourVid.pause(); } }
+    const on = !reduce && c4.top < vh && tl.bottom > 0 && k < 1; if (on !== vidOn) { vidOn = on; if (on && !pourVid.dataset.cued) { pourVid.dataset.cued = 1; pourVid.currentTime = 1.8; } on ? pourVid.play().catch(() => {}) : pourVid.pause(); }
+    if (!mat?.pours) {                                 // no WebGL: the same pour and fill, drawn in CSS
+      sPour.classList.add("css-milk"); const f = clamp((k - 0.05) / 0.85);
+      sPour.style.setProperty("--fill", f.toFixed(4)); sPour.style.setProperty("--drop", clamp(k / 0.08).toFixed(4)); sPour.classList.toggle("pouring", k > 0 && k < 0.97); } }
   if (!mat?.pours) return;
   const P = mat.pours, dr = (i, pts, blobs, el, live) => { const key = K[i] + "|" + el.offsetWidth + "|" + Math.round(L[0] * 30) + (live ? "|" + Math.round(t * 30) : ""); if (stageK[i] === key) return; stageK[i] = key; mat.M.drawStream(pts, blobs, 0, el.offsetWidth, el.offsetHeight, L, P[i - 1]); };
   // 02 find: a coral line pours in from the top and loops round the cliché, pooling as it closes

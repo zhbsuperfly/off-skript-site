@@ -323,13 +323,21 @@ main > section > *, main > footer > * { position: relative; z-index: 2; }
 .script-lines { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); display: grid; gap: .9em; font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 36; font-size: clamp(18px, 1.6vw, 26px); color: #6b665f; white-space: nowrap; }
 .lens { position: absolute; left: 0; top: 0; width: 140px; height: 140px; border-radius: 50%; z-index: 2; background: rgba(255, 255, 255, .25); box-shadow: var(--m-edge); will-change: transform; }
 .lens-clip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
-.lens .lens-in { top: 0; color: var(--ink); transform-origin: 0 0; }
+.lens .lens-in { left: 0; top: 0; color: var(--ink); transform-origin: 0 0; }
 .ctag { position: absolute; display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 999px; background: var(--m-milk); box-shadow: var(--m-edge); font-size: clamp(15px, 1.2vw, 19px); font-weight: 600; color: #4a4640; white-space: nowrap; transition: transform .6s var(--squish); }
 .ctag.hit.found { transform: scale(1.12) rotate(-3deg); color: var(--ink); }
 .melt { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 144; font-weight: 600; font-size: clamp(40px, 4.6vw, 84px); letter-spacing: -.03em; white-space: nowrap; color: var(--ink); }
 .melt span { display: inline-block; transform-origin: 50% 0; will-change: transform; }
 .s-pour { border-radius: 48px; overflow: hidden; background: radial-gradient(120% 90% at 30% 0%, #2a2826, #0b0b0b 70%); box-shadow: inset 0 18px 40px rgba(0, 0, 0, .7), inset 0 -2px 0 rgba(255, 255, 255, .25), 0 1px 0 rgba(255, 255, 255, .9); }
 .pour-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0b0b0b; }
+/* no WebGL: the milk pour and fill in CSS (main.js sets --drop and --fill from the scroll) */
+.pour-milk, .pour-stream { display: none; position: absolute; z-index: 3; pointer-events: none; }
+.css-milk .pour-milk { display: block; left: -6%; right: -6%; bottom: -2%; height: calc(var(--fill, 0) * 99%); border-radius: 48% 52% 0 0 / 16px 20px 0 0;
+  background: radial-gradient(120% 60% at 30% 0%, #fff 0%, #f7f5f1 30%, #e9e6e0 75%, #ddd9d2 100%);
+  box-shadow: inset 0 3px 2px rgba(255,255,255,.95), inset 0 12px 18px -8px rgba(0,0,0,.12), 0 -1px 0 rgba(0,0,0,.08); }
+.css-milk .pour-stream { left: calc(50% - 6px); top: -2%; width: 12px; border-radius: 0 0 8px 8px; height: calc(var(--drop, 0) * (101% - var(--fill, 0) * 97%));
+  background: linear-gradient(90deg, #dcd8d1, #fff 40%, #f3f0eb 70%, #cfcac2); opacity: 0; transition: opacity .3s; }
+.css-milk.pouring .pour-stream { display: block; opacity: 1; }
 .s-pour::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none;      /* the tray's rim sits over the footage and the milk */
   box-shadow: inset 0 18px 40px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 -2px 0 rgba(255, 255, 255, .25); }
 @media (max-width: 760px) { .card { grid-template-columns: minmax(0, 1fr); min-height: 54vh; } .stage { min-height: 34vh; } .script-lines { font-size: 15px; } .lens { width: 104px; height: 104px; } .ctag { height: 36px; padding: 0 14px; font-size: 13px; } }
