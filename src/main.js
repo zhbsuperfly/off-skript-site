@@ -9,7 +9,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
-const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const easeOut = (t) => 1 - Math.pow(1 - t, 3), easeIn = (t) => t * t;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const touch = matchMedia("(hover: none)").matches;
 let vw = innerWidth, vh = innerHeight;
@@ -22,10 +22,12 @@ const PROJECTS = [
   {
     id: "gstar-x-marshall", name: "g-star raw × marshall", tags: "concept • product renders • film • pitch page",
     client: "self-initiated concept", year: "2026", tag: "concept",
-    media: { poster: "/p/gstar-x-marshall/img/still-34-1280.webp", video: "/p/gstar-x-marshall/media/teaser-loop.mp4" },
+    media: { poster: "/p/gstar-x-marshall/img/teaser-poster-1280.jpg", video: "/p/gstar-x-marshall/media/teaser-loop.mp4" },
     bg: ["#0b0b0b", "#2a2620", "#b8954f"],
     story: "a special-edition marshall speaker dressed in g-star raw denim, pitched to both brands without a brief. we made all of it: the idea, the product renders, an 8-second film and the pitch page. it's a concept, not affiliated with either brand.",
     link: "/p/gstar-x-marshall/",
+    // both brands' own logos over the footage (single-colour SVG masks, coloured in style.css)
+    lockup: `<i class="lk lk-gstar"></i><b class="lk-x">×</b><i class="lk lk-marshall"></i>`,
   },
 ];
 const list = $(".project-list");
@@ -38,7 +40,7 @@ PROJECTS.forEach((p, i) => {
   }).join("");
   a.innerHTML = `
     <div class="project-media" style="--bgA:${p.bg[0]}">${p.media
-      ? `<div class="shot"><img src="${p.media.poster}" alt="" loading="lazy" /><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" src="${p.media.video}"></video></div>${p.tag ? `<span class="tag-pill">${p.tag}</span>` : ""}`
+      ? `<div class="shot"><img src="${p.media.poster}" alt="" loading="lazy" /><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" src="${p.media.video}"></video></div>${p.lockup ? `<div class="lockup" role="img" aria-label="${p.name}">${p.lockup}</div>` : ""}${p.tag ? `<span class="tag-pill">${p.tag}</span>` : ""}`
       : `<div class="fallback"><img src="${p.mark}" alt="" /></div>`}</div>
     <div class="project-foot">
       <div class="line-1">${p.placeholder ? `<span class="ph">placeholder</span>` : ""}<span class="tags" data-text="${p.tags}"></span></div>
@@ -50,6 +52,7 @@ const projectEls = $$(".project");
 if (PROJECTS.length === 1) list.classList.add("solo");
 // real footage cards: the loop plays only while the card is on screen
 const shotIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) e.target.classList.add("seen");
   const v = $("video", e.target); if (!v || reduce) return;
   if (e.isIntersecting) v.play().then(() => v.classList.add("on")).catch(() => {}); else v.pause();
 }), { threshold: 0.25 });
@@ -224,6 +227,8 @@ const olQs = $$(".ol-line .q"), olStk = olQs.map((q) => $(".stk", q)), olDood = 
 const struck = olQs.map(() => false); let olW = 1, hopFired = false;
 // each doodle's path, sampled once into points in the doodle's own pixels
 const doodPts = olDood.map((el) => { const p = $("path", el), L = p.getTotalLength(), N = 46, out = []; for (let i = 0; i <= N; i++) { const q = p.getPointAtLength((i / N) * L); out.push([q.x / 200, q.y / 120]); } return out; });
+// ink weight along a stroke: u is 0..1 along the drawn part. A pen lands thin, swells, and eases off at the tip
+const ink = (u, head) => (0.42 + 0.58 * Math.min(1, u / 0.14)) * (head ? 0.78 : 1);
 const backOut = (t) => { const c = 1.9; return t <= 0 ? 0 : 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 const stepOneLine = () => {
   const r = olSec.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 1.5) return;
@@ -241,8 +246,8 @@ const stepOneLine = () => {
   olDood.forEach((el, i) => {
     const k = Math.round(reach(el, 0.22) * 60) / 60; el.style.setProperty("--k", (1 - k).toFixed(3));
     const it = mat?.doodles?.[i]; if (!it || it.dk === k && it.dw === it.w) return; it.dk = k; it.dw = it.w;
-    const P = doodPts[i], n = Math.ceil(k * (P.length - 1)), th = Math.max(3, it.h * 0.07 + 2.5), pts = [];
-    if (k > 0) for (let j = 0; j <= n; j++) pts.push(P[j][0] * it.w, P[j][1] * it.h, th * (j === n ? 1.35 : 1));
+    const P = doodPts[i], n = Math.ceil(k * (P.length - 1)), th = Math.max(2.4, it.h * 0.034 + 1.8), pts = [];
+    if (k > 0) for (let j = 0; j <= n; j++) pts.push(P[j][0] * it.w, P[j][1] * it.h, th * ink(j / (P.length - 1), j === n) * (k === 1 && j > n - 3 ? 0.7 + 0.1 * (n - j) : 1));
     mat.M.set(it, { pts });
   });
   { const on = reach(olHop) > 0.35; olHop.classList.toggle("on", on); if (on && !hopFired) { hopFired = true; Sound.blip(880, 0.06); } if (!on) hopFired = false; }
@@ -347,52 +352,66 @@ const cards = $$(".card");
 /* ================================================================== process stages
    The stack's scroll is split four ways; each card acts out its verb over its share:
    read: a glass lens reads along the script · find: coral pours in and pools round the cliché ·
-   strike: the coral cuts through it and the word melts · pour: milk fills the dark tray and the real work rises out */
+   strike: the coral cuts through it and the word melts · pour: the work plays in the tray, then card 04 stays pinned
+   while milk pours in and the scroll fills the tray to the brim */
 const stack = $(".stack"), lens = $(".lens"), lensIn = $(".lens-in"), scriptL = $(".s-read .script-lines");
-const sFind = $(".s-find"), hitTag = $(".ctag.hit"), sStrike = $(".s-strike"), melt = $(".melt"), meltCh = $$(".melt span"), sPour = $(".s-pour"), slab = $(".pour-slab");
+const sFind = $(".s-find"), hitTag = $(".ctag.hit"), sStrike = $(".s-strike"), melt = $(".melt"), meltCh = $$(".melt span"), sPour = $(".s-pour"), pourVid = $(".pour-vid"), pcards = $$(".stack .card"), card4 = pcards[3], tail = $(".stack-tail");
+let vidOn = false;
 const stageK = [-1, -1, -1, -1];
 const stepProcess = (now) => {
   const R = stack.getBoundingClientRect(); if (R.bottom < -vh || R.top > vh * 1.5) return;
-  const s = clamp((vh * 0.55 - R.top) / (R.height - vh * 0.75)), t = now / 1000;
+  const t = now / 1000;
   const L = mat ? mat.M.lightAt(vw * 0.7, vh * 0.5, light) : [0, 0];
-  const K = [0, 1, 2, 3].map((i) => Math.round(clamp(s * 4.1 - i * 0.98) * 400) / 400);
+  // each card plays its verb from when it rises into view until the next card is about to cover it
+  const gap = vh * 0.06, K = [0, 1, 2].map((i) => { const c = pcards[i], st = vh * 0.13 + i * 24, h = c.offsetHeight, nt = pcards[i + 1].getBoundingClientRect().top;
+    return Math.round(clamp((vh * 0.7 + h + gap - nt) / (vh * 0.7 - st + h * 0.1 + gap)) * 400) / 400; }).concat(0);
   // 01 read: the lens slides along each line of the script, magnifying it
   { const k = K[0], ls = [...scriptL.children], j = Math.min(2, Math.floor(k * 3)), u = k * 3 - j, p = ls[j], lr = lens.offsetWidth / 2;
     const sx = scriptL.offsetLeft, sy = scriptL.offsetTop - scriptL.offsetHeight / 2;
     const cx = sx + p.offsetLeft + u * p.offsetWidth, cy = sy + p.offsetTop + p.offsetHeight / 2, Z = 1.6;
     lens.style.transform = `translate(${(cx - lr).toFixed(1)}px, ${(cy - lr).toFixed(1)}px)`;
     lensIn.style.left = "0px"; lensIn.style.transform = `translate(${(lr - (cx - sx) * Z).toFixed(1)}px, ${(lr - (cy - sy) * Z).toFixed(1)}px) scale(${Z})`; }
+  { // card 04's footage plays while it's on screen and the tray isn't full (it runs without WebGL too)
+    const c4 = card4.getBoundingClientRect(), tl = tail.getBoundingClientRect(), k = clamp((c4.bottom + vh * 0.06 - tl.top) / (tail.offsetHeight * 0.8));
+    const on = !reduce && c4.top < vh && tl.bottom > 0 && k < 1; if (on !== vidOn) { vidOn = on; on ? pourVid.play().catch(() => {}) : pourVid.pause(); } }
   if (!mat?.pours) return;
-  const P = mat.pours, dr = (i, pts, blobs, el) => { const key = K[i] + "|" + el.offsetWidth + "|" + Math.round(L[0] * 30) + (i === 3 && K[3] > 0 ? "|" + Math.round(t * 20) : ""); if (stageK[i] === key) return; stageK[i] = key; mat.M.drawStream(pts, blobs, 0, el.offsetWidth, el.offsetHeight, L, P[i - 1]); };
+  const P = mat.pours, dr = (i, pts, blobs, el, live) => { const key = K[i] + "|" + el.offsetWidth + "|" + Math.round(L[0] * 30) + (live ? "|" + Math.round(t * 30) : ""); if (stageK[i] === key) return; stageK[i] = key; mat.M.drawStream(pts, blobs, 0, el.offsetWidth, el.offsetHeight, L, P[i - 1]); };
   // 02 find: a coral line pours in from the top and loops round the cliché, pooling as it closes
-  { const k = K[1], W = sFind.offsetWidth, tg = hitTag, cx = tg.offsetLeft + tg.offsetWidth / 2, cy = tg.offsetTop + tg.offsetHeight / 2, rx = tg.offsetWidth / 2 + 26, ry = tg.offsetHeight / 2 + 22;
-    const path = [], sx0 = W * 0.78;
-    for (let j = 0; j <= 14; j++) { const u = j / 14; path.push([sx0 + (cx + rx - sx0) * u * u, -20 + (cy + 20) * u]); }
-    for (let j = 1; j <= 34; j++) { const a = (j / 34) * Math.PI * 2.15; path.push([cx + Math.cos(a) * rx, cy - Math.sin(a) * ry]); }
-    const n = Math.round(k * (path.length - 1)), pts = [];
-    for (let j = 0; j <= n && k > 0; j++) pts.push(path[j][0], path[j][1], 6 + (j > 14 ? 3.5 * Math.min(1, (j - 14) / 18) : 0) + (j === n ? 3 : 0));
+  { const k = K[1], tg = hitTag, cx = tg.offsetLeft + tg.offsetWidth / 2, cy = tg.offsetTop + tg.offsetHeight / 2, rx = tg.offsetWidth / 2 + 22, ry = tg.offsetHeight / 2 + 17;
+    // one quick loop of coral ink, the way you'd ring a word on a printout: it starts top right, goes round once
+    // and a bit, and the second pass sits a little wider so the overlap reads as a pen, not a seam
+    const path = [], N = 44, a0 = Math.PI * 0.28, turn = Math.PI * 2.18;
+    for (let j = 0; j <= N; j++) { const u = j / N, a = a0 + u * turn, g = 1 + u * 0.09, w = Math.sin(a * 3 + 1.3) * 2.2;
+      path.push([cx + Math.cos(a) * (rx * g + w), cy - Math.sin(a) * (ry * g + w * 0.6) + u * 4]); }
+    const n = Math.round(k * N), pts = [];
+    for (let j = 0; j <= n && k > 0; j++) pts.push(path[j][0], path[j][1], 4.6 * ink(j / N, j === n) * (k === 1 && j > N - 4 ? 0.62 + 0.1 * (N - j) : 1));
     hitTag.classList.toggle("found", k > 0.97);
     dr(1, pts, [], sFind); }
   // 03 strike: the coral cuts through the word, drips, and the letters melt off
   { const k = K[2], W = sStrike.offsetWidth, my = melt.offsetTop - melt.offsetHeight * 0.5 + melt.offsetHeight * 0.56, x1 = -20 + k * (W + 40), pts = [], blobs = [];
-    for (let j = 0; j <= 20 && k > 0; j++) { const x = -20 + (j / 20) * (x1 + 20); pts.push(x, my + Math.sin(j * 0.45) * 3, 10 + 1.5 * Math.sin(j * 0.35)); }
-    for (let d = 0; d < 3; d++) { const dx = W * (0.3 + d * 0.22), f = clamp((x1 - dx) / (W * 0.5)); if (f > 0) blobs.push([dx, my + f * f * sStrike.offsetHeight * 0.5, 7 + 3 * (1 - f)]); }
+    for (let j = 0; j <= 22 && k > 0; j++) { const u = j / 22, x = -20 + u * (x1 + 20); pts.push(x, my + Math.sin(u * 7 + 0.6) * 2.4, 7 * ink(u, j === 22)); }
+    // drips gather under the line where it has passed and hang from it; they never let go
+    for (let d = 0; d < 3; d++) { const dx = W * (0.24 + d * 0.21) + d * 9, f = clamp((x1 - dx) / (W * 0.4)); if (f > 0) blobs.push([dx, my + 4 + easeOut(f) * (10 + d * 5), 3.2 + 2.6 * easeOut(f)]); }
+    // the struck letters sag and go grey, as if the ink has soaked them; they stay in the word
     const ml = melt.offsetLeft - melt.offsetWidth / 2;
-    meltCh.forEach((c) => { const m = clamp((x1 - (ml + c.offsetLeft)) / (W * 0.45)); c.style.transform = m ? `translateY(${(m * m * 90).toFixed(1)}px) scaleY(${(1 + m * 0.45).toFixed(3)}) scaleX(${(1 - m * 0.3).toFixed(3)})` : ""; c.style.opacity = (1 - m * 0.85).toFixed(3); });
+    meltCh.forEach((c, j) => { const m = easeOut(clamp((x1 - (ml + c.offsetLeft + c.offsetWidth / 2)) / (W * 0.3))); c.style.transform = m ? `translateY(${(m * (5 + (j % 3) * 2.5)).toFixed(1)}px) scaleY(${(1 + m * (0.16 + (j % 2) * 0.08)).toFixed(3)})` : ""; c.style.opacity = (1 - m * 0.62).toFixed(3); });
     dr(2, pts, blobs, sStrike); }
-  // 04 pour it in: milk pours into the dark tray, the pool rises and the work comes up through it
-  { const k = K[3], W = sPour.offsetWidth, H = sPour.offsetHeight, depth = k * H * 0.34, Rr = depth * 0.7 + 12, yc = H - depth + Rr, pts = [], blobs = [];
-    slab.style.transform = `translateY(${((1 - easeOut(k)) * H * 0.75).toFixed(1)}px)`;
+  // 04 pour it in. The footage plays while the card is on screen; once the card is pinned, the scroll through the tail
+  // below it drives the pour: a stream drops in, the pool rises to the brim, the last of the stream falls in
+  { const c4 = card4.getBoundingClientRect(), tl = tail.getBoundingClientRect(), W = sPour.offsetWidth, H = sPour.offsetHeight;
+    const k = clamp((c4.bottom + vh * 0.06 - tl.top) / (tail.offsetHeight * 0.8)), pts = [], blobs = [];
+    const on = vidOn;
+    const fall = clamp(k / 0.08), fill = clamp((k - 0.05) / 0.85), last = clamp((k - 0.9) / 0.1);
+    const lvl = H + 8 - fill * (H * 0.965 + 8), sx = W * 0.5 + Math.sin(t * 1.7) * 3;
+    P[2].pool = fill > 0 ? lvl : 0;
     if (k > 0) {
-      const sx = W * 0.5 + Math.sin(t * 1.7) * 3, top = H - depth;
-      for (let j = 0; j <= 8; j++) pts.push(sx + Math.sin(t * 3 + j) * 1.5, -10 + (top + 10) * (j / 8), 7 + j * 0.6);        // the pour
-      blobs.push([sx, top + 4, 22 + Math.sin(t * 6) * 3]);                                                                 // where it lands
-      const sl = slab.offsetLeft, sw = slab.offsetWidth; blobs.push([sl + 6, top + 2, 15], [sl + sw - 6, top + 2, 15]);         // it climbs the slab
-      const pool = []; for (let j = 0; j <= 10; j++) { const x = -40 + (W + 80) * (j / 10); pool.push(x, yc + Math.sin(j * 1.3 + t * 2.4) * 2.5, Rr); }
-      pts.push(sx, top + 30, 8, ...pool);                                                                                  // pour and pool: one liquid
+      const top = -12 + last * (lvl + 12), tip = fill > 0 ? lvl + 24 : -12 + easeIn(fall) * (H + 30), thin = 1 - last * 0.55;
+      for (let j = 0; j <= 10; j++) { const u = j / 10, y = top + (tip - top) * u; pts.push(sx + Math.sin(t * 3.1 + j * 0.9) * 1.4 * u, y, (8.5 - 2.6 * u) * thin); }
+      if (fill === 0 && tip < H) blobs.push([sx, tip, 8.5]);                                                        // the head of the stream
+      if (fill > 0 && last < 1) blobs.push([sx, lvl + 3, (13 + Math.sin(t * 7) * 2) * (1 - last)]);                 // where it lands
     }
     if (mat.orbs?.[3]) mat.M.set(mat.orbs[3], { level: 0.72 + 0.27 * k });
-    dr(3, pts, blobs.slice(0, 4), sPour); }
+    K[3] = Math.round(k * 400) / 400; dr(3, pts, blobs, sPour, k > 0 && on || (k >= 1 && c4.bottom > 0 && c4.top < vh)); }
 };
 const rows = [$(".mrow.one"), $(".mrow.two")];
 rows[0].innerHTML = Array(6).fill(`<span><i class="mw">go off script</i></span><b></b>`).join("");
@@ -562,12 +581,13 @@ const boot = async () => {
   glReady.then(attachGL);                                             // already loaded: runs before the first frame
   measure();
   requestAnimationFrame((t) => { last = t; frame(t); });
-  heroFilm = cursors({ hero: $(".hero"), reduce, touch, sound: Sound, swapLogo,
+  // the page waits until the design agent has soaked the mark into glass (capped, in case anything stalls)
+  let freed = false; const free = () => { if (!freed) { freed = true; lenis.start(); } }; setTimeout(free, 4500);
+  heroFilm = cursors({ hero: $(".hero"), reduce, touch, sound: Sound, swapLogo, fin: () => heroFin, onFirst: free,
     strike: (k) => { if (mat?.heroStrike) strikeLine(mat.heroStrike, 0, k); else $(".hl-old").style.textDecoration = k > 0.5 ? "line-through var(--coral) .12em" : ""; } });
   loaderEl.classList.add("out");
   document.body.classList.remove("loading");
   document.body.classList.add("ready");
-  lenis.start();
   setTimeout(() => loaderEl.remove(), 1000);
   const deep = PROJECTS.findIndex((p) => location.hash === `#work/${p.id}`);   // shared case-study links open straight away
   if (deep >= 0) { lenis.scrollTo(projectEls[deep], { offset: -vh * 0.18, immediate: true, force: true }); setTimeout(() => openCase(deep), 400); }

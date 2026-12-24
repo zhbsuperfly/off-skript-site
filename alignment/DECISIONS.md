@@ -61,3 +61,7 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2026-12-24 · Zach**
 **Decision:** Each process card acts out its verb with one pour of the logo's material: read (glass lens), find (coral loop), strike (coral cut and melt), pour (milk tray, the work rises out).
 **Reason:** The cards were static text. Pouring and pooling is the brand's motion, so the steps show it instead of describing it.
+
+**2026-12-24 · Zach**
+**Decision:** After reviewing locally: the hero keeps only the design agent (logo finishes and taps) and the skip → rewatch line; the other cursors and the "start yours" pill are gone. The page holds scroll until the first finish change. The work card shows the G-Star and Marshall logos. Card 04 plays the teaser, then pins while scroll pours milk in to fill the tray. Ink should look like ink, not tubes.
+**Reason:** The hero was too busy over the looping video (quality over quantity), the logos are the scroll stopper, and the liquid looked disjointed.

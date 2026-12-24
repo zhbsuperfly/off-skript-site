@@ -17,13 +17,15 @@ in vec2 a; uniform vec4 uQuad; void main(){ gl_Position = vec4(mix(uQuad.xy, uQu
 
 const FRAG = /* glsl */ `
 precision highp float;
-uniform vec2 uSize, uL, uOrg, uVp; uniform float uH, uDpr, uR, uB, uMat, uMat2, uMix, uSeed, uWob, uShadow, uDark, uCalm, uLevel, uTime, uImgAsp, uEm, uSlosh;
+uniform vec2 uSize, uL, uOrg, uVp; uniform float uH, uDpr, uR, uB, uMat, uMat2, uMix, uSeed, uWob, uShadow, uDark, uCalm, uLevel, uTime, uImgAsp, uEm, uSlosh, uPool;
 uniform sampler2D uCaps, uTex; uniform vec3 uPts[${MAXP}]; uniform int uN; uniform vec3 uBlob[4]; uniform int uNB;
 out vec4 o;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p), u = f*f*(3.-2.*f); return mix(mix(hash(i), hash(i+vec2(1,0)), u.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y); }
 float fbm(vec2 p){ float s = 0., a = .5; for(int i = 0; i < 4; i++){ s += a*vn(p); p = p*2.03+17.1; a *= .5; } return s; }
 vec3 irid(float t){ return .5 + .5*cos(6.2831*(t+vec3(0., .33, .67))); }
+// a pool of milk filling a tray: its surface line (px from the top), with a slow swell, and a meniscus up both walls
+float surf(float x){ return uPool + sin(x*.019+uTime*1.7)*3.2 + sin(x*.043-uTime*2.5+1.)*1.5 - 11.*exp(-x/16.) - 11.*exp(-(uSize.x-x)/16.); }
 vec3 cap(vec2 n, float k){ vec2 q = clamp(n*.46, -.45, .45); return texture(uCaps, vec2((q.x+.5+k)/3., .5-q.y)).rgb; }
 
 // signed distance (negative inside) and local thickness
@@ -35,6 +37,7 @@ vec2 field(vec2 p){
   float d = 1e4, r = uB;
   for(int i = 0; i < uN-1; i++){ vec2 a = uPts[i].xy, pa = p-a, ba = uPts[i+1].xy-a; float h = clamp(dot(pa, ba)/max(dot(ba, ba), 1e-3), 0., 1.), rr = mix(uPts[i].z, uPts[i+1].z, h), e = length(pa-ba*h)-rr; if(e < d){ d = e; r = rr; } }
   for(int i = 0; i < uNB; i++){ float br = uBlob[i].z; if(br < 1.) continue; float e = length(p-uBlob[i].xy)-br, k = 34., h = clamp(.5+.5*(e-d)/k, 0., 1.); d = mix(e, d, h)-k*h*(1.-h); r = mix(br, r, h); }
+  if(uPool > 0.){ float e = surf(p.x)-p.y, k = 26., h = clamp(.5+.5*(e-d)/k, 0., 1.); d = mix(e, d, h)-k*h*(1.-h); r = mix(30., r, h); }
   return vec2(d, r);
 #elif SHAPE == 2                                 // lettering, from a baked map
   if(p.x < 0. || p.y < 0. || p.x > uSize.x || p.y > uSize.y) return vec2(99., uB);
@@ -69,6 +72,16 @@ void main(){
   big = smoothstep(150., 320., min(uSize.x, uSize.y));
   #endif
   g += (vec2(vn(p*.007+uSeed), vn(p*.007+uSeed+9.))-.5)*mix(.18, .10, big);          // hand-poured, never machined flat
+  #if SHAPE == 1
+  float deep = 0.; vec2 gsP = vec2(0.);
+  if(uPool > 0.){                                // the open pool: a rolling swell, and rings from where the pour lands
+    deep = smoothstep(4., 34., p.y-surf(p.x));
+    vec2 land = vec2(uPts[0].x, surf(uPts[0].x)), w0 = vec2(uTime*.10, -uTime*.16);
+    #define SWELL(q) ((vn((q)*vec2(.0055, .011)+w0)+vn((q)*vec2(.012, .021)-w0*1.4+7.)*.35)*26. + sin(length(((q)-land)*vec2(1., 1.9))*.06-uTime*3.4)*exp(-length((q)-land)*.009)*3.)
+    float s0 = SWELL(p); vec2 gs = vec2(SWELL(p+vec2(3., 0.))-s0, SWELL(p+vec2(0., 3.))-s0)/3.;
+    g = g*mix(1., .35, deep) + gs*deep; gsP = gs*deep;          // the open milk is smooth: big slow swells, no hand-poured grain
+  }
+  #endif
   n = normalize(vec3(-g, 1.)); n.y = -n.y;
 #endif
 #if SHAPE == 2
@@ -96,6 +109,13 @@ void main(){
     if(k > 2.5){ float y = dot(c, vec3(.36, .52, .12)), hot = clamp((c.g-c.b)*2.2, 0., 1.); c = mix(mix(vec3(.42, .54, .05), vec3(.82, .93, .30), smoothstep(.25, .62, y)), vec3(.97, 1., .82), smoothstep(.66, .95, y)); c = mix(c, vec3(.99, .98, .52), hot*.35); } \\
     c = mix(c, c*.62+ir*.36, edge*.5); c += smoothstep(.86, .99, rim)*.12; c = mix(c, vec3(1., .985, .975), clamp(key*.82+strip*.7+soft*.12, 0., 1.)); C = vec4(clamp(c, 0., 1.), .965); }
   if(uMat < .5) MILK(c1) else if(uMat < 1.5) CLEAR(c1) else TINTED(c1, uMat)
+#if SHAPE == 1
+  if(uPool > 0. && uMat < .5){ float y = p.y-surf(p.x); c1.rgb *= 1.-.075*deep*smoothstep(0., uSize.y*.9, y)-.03*deep*(fbm(p*.006+uTime*.05)-.5);
+    c1.rgb = mix(c1.rgb, vec3(1.), deep*smoothstep(30., 0., y-6.)*.25);
+    // the window caught on the swells: soft glints where the surface tips toward the light, darker in the troughs
+    float tilt = dot(gsP*vec2(1., -1.), normalize(vec2(-.62, .785)+uL*.9));
+    c1.rgb += smoothstep(.04, .14, tilt)*.09 - smoothstep(-.04, -.16, tilt)*.05; }
+#endif
   if(uMix > .002){ if(uMat2 < .5) MILK(c2) else if(uMat2 < 1.5) CLEAR(c2) else TINTED(c2, uMat2) c1 = mix(c1, c2, uMix); }
 #if SHAPE == 0
   if(uLevel > 0.){                               // a glass vessel, part filled with coral
@@ -208,7 +228,7 @@ export class Material {
     const f = (k, v) => u[k] && gl.uniform1f(u[k], v);
     const mn = Math.min(it.w, it.h), R = Math.min(it.r ?? 1e4, mn / 2), k = it.mix * it.mix * (3 - 2 * it.mix);
     f("uH", h); f("uDpr", it.d); f("uR", it.shape === 3 ? mn / 2 - it.wob * 2.2 : R); f("uB", it.b ?? Math.min(R, 60)); f("uMat", MATS[it.mat]); f("uMat2", MATS[it.hover] ?? 0); f("uMix", k);
-    f("uSeed", it.seed); f("uWob", it.wob); f("uShadow", it.shadow); f("uDark", it.dark); f("uCalm", it.calm); f("uLevel", it.level); f("uTime", it.live ? this.time : 0); f("uEm", it.em || 1); f("uSlosh", it.level ? this.slosh || 0 : 0);
+    f("uSeed", it.seed); f("uWob", it.wob); f("uShadow", it.shadow); f("uDark", it.dark); f("uCalm", it.calm); f("uLevel", it.level); f("uTime", it.live ? this.time : 0); f("uEm", it.em || 1); f("uSlosh", it.level ? this.slosh || 0 : 0); f("uPool", it.pool || 0);
     gl.uniform2f(u.uL, L[0], L[1]);
     return u;
   }
