@@ -65,3 +65,7 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2026-12-24 · Zach**
 **Decision:** After reviewing locally: the hero keeps only the design agent (logo finishes and taps) and the skip → rewatch line; the other cursors and the "start yours" pill are gone. The page holds scroll until the first finish change. The work card shows the G-Star and Marshall logos. Card 04 plays the teaser, then pins while scroll pours milk in to fill the tray. Ink should look like ink, not tubes.
 **Reason:** The hero was too busy over the looping video (quality over quantity), the logos are the scroll stopper, and the liquid looked disjointed.
+
+**2026-12-24 · Zach**
+**Decision:** Deploy the material system, hero design agent, one-line manifesto, work logos and process pours now, with the hero line, card 02 tags and card 01 script lines still in draft.
+**Reason:** Zach reviewed it locally and wants it live. The copy can be swapped once approved.

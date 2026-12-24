@@ -12,7 +12,7 @@ Written by Claude (site build). Rewritten in full at the end of every work sessi
 
 ## What's live (https://offskript.studio, last deployed 2026-12-24)
 
-- **Page sections, in order (live version):** hero, manifesto, "strike the script", selected work, "what we make" (services drawn along a scroll thread), process, marquee, contact.
+- **Page sections, in order:** hero (with the design agent), the one-line manifesto, selected work, "what we make" (services drawn along a scroll thread), process (one pour per verb), marquee, contact.
 - **Work section:** the G-Star RAW × Marshall concept (the placeholders are gone).
 - **Loader intro:** the "os" mark draws itself as line art, then becomes the solid 3D mark.
 - **Contact:** zach@offskript.studio, used in the nav button, the "start a project" button, the contact section and the footer.
@@ -46,9 +46,9 @@ Deployed by Zach's call on 2026-12-24, before the draft copy was approved (Q8 is
 - **Selected work:** the 6 placeholder projects are gone. The only card is the G-Star RAW × Marshall concept, playing its teaser loop. It opens a case study labelled "concept", with a "see the full pitch" button to `/p/gstar-x-marshall/`.
 - **Draft copy (Claude's, live but still awaiting approval):** the five service names and lines, the services intro, the work note and the G-Star case-study text. See Q8 in QUESTIONS.md.
 
-## Built locally, not deployed: the material system (2026-12-24)
+## Live: the material system (deployed 2026-12-24)
 
-Zach's biggest visual issue was flat, paper-like elements next to a glass and milk logo. Every object on the page now shares the logo's material and light. **Not live yet.**
+Zach's biggest visual issue was flat, paper-like elements next to a glass and milk logo. Every object on the page now shares the logo's material and light.
 
 - **Finishes:** milk, clear glass, coral glass, lime glass. The milk and coral shading is sampled from the logo artwork (`public/mat/caps.webp`).
 - **What changed:** nav, labels, sticker, cursor, strike cards and their strike lines, progress bar, accent words, footage frame, process cards, number orbs (they fill with coral from step 1 to step 4), marquee, contact button, toast. The services thread is now poured milk that pools round each icon. The marquee section is dark instead of flat coral.
@@ -56,7 +56,9 @@ Zach's biggest visual issue was flat, paper-like elements next to a glass and mi
 - **Checked:** headless Chrome at 1440 and 390 wide, reduced motion, no-WebGL fallback, case study, hover. Materials cost about 3 to 9 ms a frame on Zach's Mac. **Not checked:** Safari, Firefox or a real phone.
 - **Weight:** about 730 KB of lettering maps, fetched after the first screen.
 
-## Built locally, not deployed: hero, one-line manifesto, process pours (2026-12-24)
+## Live: hero, one-line manifesto, work logos, process pours (deployed 2026-12-24)
+
+Deployed on Zach's call after his local review, with the draft copy below still unapproved.
 
 Local page order: hero, manifesto line (manifesto and "strike the script" are now one section), selected work, what we make, process, marquee, contact.
 
@@ -72,7 +74,7 @@ Local page order: hero, manifesto line (manifesto and "strike the script" are no
 
 ## Live vs local
 
-The material system, hero design agent, manifesto line, work logos and process pours above are on `main` but not deployed. The rest of the website on `main` is live. The dashboard is local only.
+Everything on `main` is live as of commit 7f33eab (deployed 2026-12-24). The dashboard is local only.
 
 ## Broken or unfinished
 
@@ -85,7 +87,7 @@ The material system, hero design agent, manifesto line, work logos and process p
 
 ## Next (in order)
 
-1. Zach reviews the local build (material system, hero design agent, manifesto line, work logos, process pours) and approves or rewrites the draft copy listed above. Then a real-phone and Safari check, and the about / team page.
+1. Approve or rewrite the draft copy listed above (headline, card 02 tags, card 01 script lines), then a real-phone and Safari check, and the about / team page.
 1. Get the draft services copy approved or rewritten (Q8), then redeploy with the final wording.
 2. Build the offer section and swap in new copy once `/alignment/copy/` has it. The page structure is ready for this.
 3. Add the 4 real projects next to the G-Star concept (needs the assets listed below; work cards can already play video).
