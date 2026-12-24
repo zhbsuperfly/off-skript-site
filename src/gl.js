@@ -163,34 +163,45 @@ export class GL {
       uniforms: {
         map: { value: tex }, uFluid: { value: null }, uTexel: { value: new THREE.Vector2(1 / tex.image.width, 1 / tex.image.height) },
         uTime: { value: 0 }, uLight: { value: new THREE.Vector2() }, uFinish: { value: finish }, uOpacity: { value: 1 }, uLift: { value: 0 },
+        map2: { value: tex }, uTexel2: { value: new THREE.Vector2(1 / tex.image.width, 1 / tex.image.height) }, uFinish2: { value: finish },
+        uSwap: { value: 0 }, uOrigin: { value: new THREE.Vector2(0.5, 0.5) }, uAsp: { value: 1 },
       },
       vertexShader: VERT,
       fragmentShader: /* glsl */ `
         ${NOISE}
         ${ALPHA_NORMAL}
-        uniform sampler2D map, uFluid; uniform vec2 uTexel, uLight; uniform float uTime, uFinish, uOpacity, uLift;
+        uniform sampler2D map, uFluid, map2; uniform vec2 uTexel, uLight, uTexel2, uOrigin; uniform float uTime, uFinish, uOpacity, uLift, uFinish2, uSwap, uAsp;
         varying vec2 vUv; varying vec2 vScreen;
+        vec4 shade(float f, vec3 col, float a, float spec, float rim, vec3 ir) {
+          if (f < 0.5) col += spec * 0.5 + rim * ir * 0.05;                         // milk: a sliding gloss
+          else if (f < 1.5) col += spec * 0.55 + ir * rim * 0.28;                   // coral glass: gloss + iridescent rim
+          else { col += spec * 0.75 + ir * rim * 0.4; a = clamp(a + spec * 0.5 + rim * 0.15 * a, 0.0, 1.0); }   // clear glass
+          return vec4(col, a);
+        }
         void main() {
           vec2 fl = texture2D(uFluid, vScreen).xy;
           vec2 uv = vUv + fl * 0.05 + vec2(sin(vUv.y * 9.0 + uTime * 1.3), cos(vUv.x * 7.0 + uTime * 1.1)) * 0.0022;
-          vec4 base = texture2D(map, uv);
+          // a finish change soaks outward from where it was clicked, with a wet, bright front
+          float m = 0.0, wet = 0.0;
+          if (uSwap > 0.0) {
+            float d = length((vUv - uOrigin) * vec2(uAsp, 1.0)) + (fbm(vUv * 5.0 + uTime * 0.4) - 0.5) * 0.22, R = uSwap * 2.0 - 0.06;
+            m = 1.0 - smoothstep(R - 0.05, R, d);
+            wet = exp(-pow((d - R) / 0.05, 2.0)) * (1.0 - uSwap);
+            uv += normalize(vUv - uOrigin + 1e-4) * wet * 0.014;
+          }
+          vec4 A = texture2D(map, uv), B = texture2D(map2, uv);
+          vec4 base = mix(A, B, m);
           if (base.a < 0.003) discard;
           vec3 n = alphaNormal(map, uv, uTexel, 2.6);
+          if (m > 0.0) n = normalize(mix(n, alphaNormal(map2, uv, uTexel2, 2.6), m));
           vec3 L = normalize(vec3(uLight * 1.1, 0.75));
           vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
           float spec = pow(max(dot(n, H), 0.0), 90.0);
           float rim = pow(1.0 - n.z, 1.5);
           vec3 ir = irid(rim * 1.6 + dot(n.xy, uLight) * 0.5 + uTime * 0.06);
-          vec3 col = base.rgb;
-          float a = base.a;
-          if (uFinish < 0.5) {                                  // milk: a sliding gloss
-            col += spec * 0.5 + rim * ir * 0.05;
-          } else if (uFinish < 1.5) {                           // coral glass: gloss + iridescent rim
-            col += spec * 0.55 + ir * rim * 0.28;
-          } else {                                              // clear glass: brighter gloss, stronger rim
-            col += spec * 0.75 + ir * rim * 0.4;
-            a = clamp(a + spec * 0.5 + rim * 0.15 * a, 0.0, 1.0);
-          }
+          vec4 c = shade(uFinish, A.rgb, A.a, spec, rim, ir);
+          if (m > 0.0) c = mix(c, shade(uFinish2, B.rgb, B.a, spec, rim, ir), m);
+          vec3 col = c.rgb + wet * (0.45 + ir * 0.4); float a = clamp(c.a + wet * 0.5 * max(A.a, B.a), 0.0, 1.0);
           col += uLift * 0.06;
           a *= uOpacity;
           gl_FragColor = vec4(col * a, a);
@@ -200,7 +211,18 @@ export class GL {
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
     mesh.renderOrder = 5;
     this.scene.add(mesh);
-    this.marks.push({ el, mesh, mat, tiltX: new Spring(0, 30, 9), tiltY: new Spring(0, 30, 9), lift: new Spring(0, 40, 10) });
+    this.marks.push({ el, mesh, mat, swap: null, tiltX: new Spring(0, 30, 9), tiltY: new Spring(0, 30, 9), lift: new Spring(0, 40, 10) });
+  }
+
+  // change a mark's finish (milk / glass / coral): the new one soaks out from (x, y) on screen
+  swapMark(el, src, finish, x, y, dur = 1.25) {
+    const m = this.marks.find((k) => k.el === el), tex = this.textures[src];
+    if (!m || !tex) return Promise.resolve(false);
+    if (m.swap) { const u0 = m.mat.uniforms; u0.map.value = u0.map2.value; u0.uTexel.value.copy(u0.uTexel2.value); u0.uFinish.value = u0.uFinish2.value; m.swap.res(); }
+    const u = m.mat.uniforms, r = el.getBoundingClientRect();
+    u.map2.value = tex; u.uTexel2.value.set(1 / tex.image.width, 1 / tex.image.height); u.uFinish2.value = { milk: 0, coral: 1, glass: 2 }[finish] ?? 0;
+    u.uOrigin.value.set(clamp((x - r.left) / r.width), clamp(1 - (y - r.top) / r.height));
+    return new Promise((res) => (m.swap = { t: 0, dur, res: () => res(true) }));
   }
 
   /* ---------------------------------------------------------------- work cards */
@@ -358,6 +380,11 @@ export class GL {
       m.mesh.position.y += Math.sin(t * 0.9 + r.left * 0.01) * 4;
       const u = m.mat.uniforms;
       u.uFluid.value = fluid; u.uTime.value = t; u.uLight.value.copy(this.light); u.uOpacity.value = others; u.uLift.value = m.lift.x;
+      u.uAsp.value = r.width / r.height;
+      if (m.swap) {
+        const w = m.swap; w.t += dt; const k = clamp(w.t / w.dur); u.uSwap.value = k * k * (3 - 2 * k);
+        if (k >= 1) { u.map.value = u.map2.value; u.uTexel.value.copy(u.uTexel2.value); u.uFinish.value = u.uFinish2.value; u.uSwap.value = 0; m.swap = null; w.res(); }
+      }
     }
 
     const ripple = Math.min(0.15, Math.abs(scrollVel) * 0.0055);

@@ -222,7 +222,7 @@ export class Material {
       if (v && v.readyState >= 2 && !v.paused && v.videoWidth) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v); it.asp = v.videoWidth / v.videoHeight; }
       gl.uniform1f(u.uImgAsp, it.asp || it.img.w / it.img.h);
     }
-    if (it.shape === 1) { const P = it.pts || []; gl.uniform1i(u.uN, P.length / 3); gl.uniform1i(u.uNB, 0); if (P.length) gl.uniform3fv(u.uPts, P); }
+    if (it.shape === 1) { const P = it.pts || [], B = it.blobs || []; gl.uniform1i(u.uN, P.length / 3); gl.uniform1i(u.uNB, B.length); if (B.length) gl.uniform3fv(u.uBlob, B.flat()); if (P.length) gl.uniform3fv(u.uPts, P); }
     gl.uniform4f(u.uQuad, -1, -1, 1, 1);
     if (it.shape !== 1 || it.pts?.length) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     this.queue.push([it.x, w, h, ...this.at, () => this._after(it, w, h)]);
@@ -233,14 +233,20 @@ export class Material {
   }
 
   /* the poured stream: a screen-sized sticky canvas. Drawn in strips so each pixel only looks at the few points near it. */
-  stream(canvas) { return (this.st = { c: canvas, x: canvas.getContext("2d"), shape: 1, mat: "milk", wob: 0, shadow: 0, calm: 0, dark: 1, level: 0, seed: 2, mix: 0, key: "", w: 1, h: 1 }); }
-  drawStream(pts, blobs, top, w, h, L) {
-    const s = this.st; if (!s || this.dead || !this.caps) return;
+  // a liquid canvas: the services stream (tall, drawn in strips) or a small pour inside a card (drawn whole, any shape)
+  stream(canvas, o = {}) { const s = { c: canvas, x: canvas.getContext("2d"), shape: 1, mat: "milk", wob: 0, shadow: 0, calm: 0, dark: 1, level: 0, seed: 2, mix: 0, key: "", w: 1, h: 1, ...o }; if (!this.st && !o.whole) this.st = s; return s; }
+  drawStream(pts, blobs, top, w, h, L, s = this.st) {
+    if (!s || this.dead || !this.caps) return;
     const d = (s.d = Math.min(this.dpr, 1.5)), pw = Math.ceil(w * d), ph = Math.ceil(h * d); if (!pw || !ph) return;
     if (s.c.width !== pw || s.c.height !== ph) { s.c.width = pw; s.c.height = ph; }
     s.w = w; s.h = h;
     const gl = this.gl, u = this._begin(s, pw, ph, L), step = 48; gl.uniform2f(u.uSize, w, h); gl.uniform2f(u.uOrg, 0, top);
     const n = pts.length / 3; let i0 = 0;
+    if (s.whole) {
+      const bl = blobs.filter((b) => b[2] > 1).slice(0, 4);
+      if (n >= 2 && n <= MAXP || bl.length) { gl.uniform3fv(u.uPts, n >= 2 ? pts : [0, -999, 0, 0, -999, 0]); gl.uniform1i(u.uN, Math.max(2, n)); gl.uniform1i(u.uNB, bl.length); if (bl.length) gl.uniform3fv(u.uBlob, bl.flat()); gl.uniform4f(u.uQuad, -1, -1, 1, 1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+      this.queue.push([s.x, pw, ph, ...this.at]); this._flush(); return;
+    }
     for (let y = top; y < top + h; y += step) {
       while (i0 < n - 2 && pts[(i0 + 1) * 3 + 1] < y - 70) i0++;
       let i1 = i0; while (i1 < n - 1 && pts[i1 * 3 + 1] < y + step + 70) i1++;

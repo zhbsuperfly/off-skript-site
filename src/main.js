@@ -125,19 +125,6 @@ const useGL = webglOK() && !reduce && !/[?&]nogl/.test(location.search);   // ?n
 let mat = null;                                                         // the materials (src/skin.js); null = CSS fallback
 let gl = null;                                                          // set only once WebGL is fully ready; until then the DOM fallback shows
 
-/* ================================================================== manifesto words */
-const wordsEl = $(".manifesto .words");
-(() => {
-  const out = [];
-  wordsEl.childNodes.forEach((n) => {
-    if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach((w) => out.push(/^\s+$/.test(w) || !w ? document.createTextNode(w) : Object.assign(document.createElement("span"), { className: "w", textContent: w })));
-    else out.push(Object.assign(document.createElement("span"), { className: "w hop", textContent: n.textContent }));
-  });
-  wordsEl.replaceChildren(...out);
-})();
-const words = $$(".manifesto .w");
-let hopFired = false;
-
 /* ================================================================== work: title, typing, letter drop */
 const title = $(".work-title .split");
 title.innerHTML = [...title.textContent].map((c, i) => `<span class="ch" style="transition-delay:${(i * 0.035).toFixed(3)}s">${c === " " ? "&nbsp;" : c}</span>`).join("");
@@ -228,9 +215,41 @@ addEventListener("popstate", () => {                                   // browse
   if (i < 0) closeCase(); else if (caseIndex < 0) openCase(i);
 });
 
-/* ================================================================== strike */
-const strikeSec = $(".strike"), track = $(".track"), notes = $$(".note"), bar = $(".progress i");
-const struck = notes.map(() => false);
+/* ================================================================== one line (manifesto + strike the script)
+   One sentence slides sideways while the section is pinned. As each safe line crosses the reading point it is
+   struck, its replacement lands as a sticker, and the doodles near it pour themselves in. At the end "off" hops
+   and the letters of "it." fall out of the line. All scroll-driven, so it plays backwards too. */
+const olSec = $(".oneline"), olTrack = $(".ol-track"), olLine = $(".ol-line"), bar = $(".oneline .progress i");
+const olQs = $$(".ol-line .q"), olStk = olQs.map((q) => $(".stk", q)), olDood = $$(".doodle"), olHop = $(".ol-line .hop"), olFall = $$(".ol-line .fall span");
+const struck = olQs.map(() => false); let olW = 1, hopFired = false;
+// each doodle's path, sampled once into points in the doodle's own pixels
+const doodPts = olDood.map((el) => { const p = $("path", el), L = p.getTotalLength(), N = 46, out = []; for (let i = 0; i <= N; i++) { const q = p.getPointAtLength((i / N) * L); out.push([q.x / 200, q.y / 120]); } return out; });
+const backOut = (t) => { const c = 1.9; return t <= 0 ? 0 : 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const stepOneLine = () => {
+  const r = olSec.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 1.5) return;
+  const p = clamp(-r.top / (r.height - vh)), pm = clamp(p / 0.86), f = clamp((p - 0.86) / 0.14);
+  olTrack.style.transform = `translateX(${lerp(vw * 0.02, -(olW - vw * 0.5), pm).toFixed(1)}px)`;
+  if (mat) mat.M.set(mat.bar, { fill: Math.round(p * 1000) / 1000 }); else bar.style.transform = `scaleX(${p})`;
+  const reach = (el, span = 0.3) => { const b = el.getBoundingClientRect(); return clamp((vw * 0.78 - (b.left + b.width / 2)) / (vw * span)); };
+  olQs.forEach((q, i) => {
+    const k = reach(q), kk = clamp(k / 0.5);
+    if (mat) strikeLine(mat.strikes[i], i, kk); else q.style.textDecoration = kk > 0.5 ? "line-through var(--coral) .08em" : "";
+    q.classList.toggle("struck", kk > 0.5);
+    olStk[i].style.transform = `translateX(-50%) scale(${backOut(clamp((k - 0.5) / 0.4)).toFixed(3)})`;
+    if (kk > 0.05 && !struck[i]) { struck[i] = true; Sound.swoosh(0.25, 1800, 3200, 0.08); } if (kk <= 0) struck[i] = false;
+  });
+  olDood.forEach((el, i) => {
+    const k = Math.round(reach(el, 0.22) * 60) / 60; el.style.setProperty("--k", (1 - k).toFixed(3));
+    const it = mat?.doodles?.[i]; if (!it || it.dk === k && it.dw === it.w) return; it.dk = k; it.dw = it.w;
+    const P = doodPts[i], n = Math.ceil(k * (P.length - 1)), th = Math.max(3, it.h * 0.07 + 2.5), pts = [];
+    if (k > 0) for (let j = 0; j <= n; j++) pts.push(P[j][0] * it.w, P[j][1] * it.h, th * (j === n ? 1.35 : 1));
+    mat.M.set(it, { pts });
+  });
+  { const on = reach(olHop) > 0.35; olHop.classList.toggle("on", on); if (on && !hopFired) { hopFired = true; Sound.blip(880, 0.06); } if (!on) hopFired = false; }
+  olFall.forEach((c, i) => { const t = clamp(f * 1.3 - i * 0.12), y = t * t * vh * (0.75 + i * 0.12);
+    c.style.transform = t ? `translate(${(t * (i - 1) * 70).toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(t * (30 + i * 45) * (i % 2 ? -1 : 1)).toFixed(1)}deg)` : ""; });
+};
+
 // a line of glass pulled across the words: it follows a loose curve and is a little fatter where the hand is
 const strikeLine = (it, i, k) => {
   k = Math.round(k * 200) / 200; if (it.k === k && it.kw === it.w) return; it.k = k; it.kw = it.w; const pts = [];
@@ -325,6 +344,56 @@ else new IntersectionObserver(([e]) => { e.isIntersecting ? heroVideo.play().cat
 
 /* ================================================================== process, marquee, cta */
 const cards = $$(".card");
+/* ================================================================== process stages
+   The stack's scroll is split four ways; each card acts out its verb over its share:
+   read: a glass lens reads along the script · find: coral pours in and pools round the cliché ·
+   strike: the coral cuts through it and the word melts · pour: milk fills the dark tray and the real work rises out */
+const stack = $(".stack"), lens = $(".lens"), lensIn = $(".lens-in"), scriptL = $(".s-read .script-lines");
+const sFind = $(".s-find"), hitTag = $(".ctag.hit"), sStrike = $(".s-strike"), melt = $(".melt"), meltCh = $$(".melt span"), sPour = $(".s-pour"), slab = $(".pour-slab");
+const stageK = [-1, -1, -1, -1];
+const stepProcess = (now) => {
+  const R = stack.getBoundingClientRect(); if (R.bottom < -vh || R.top > vh * 1.5) return;
+  const s = clamp((vh * 0.55 - R.top) / (R.height - vh * 0.75)), t = now / 1000;
+  const L = mat ? mat.M.lightAt(vw * 0.7, vh * 0.5, light) : [0, 0];
+  const K = [0, 1, 2, 3].map((i) => Math.round(clamp(s * 4.1 - i * 0.98) * 400) / 400);
+  // 01 read: the lens slides along each line of the script, magnifying it
+  { const k = K[0], ls = [...scriptL.children], j = Math.min(2, Math.floor(k * 3)), u = k * 3 - j, p = ls[j], lr = lens.offsetWidth / 2;
+    const sx = scriptL.offsetLeft, sy = scriptL.offsetTop - scriptL.offsetHeight / 2;
+    const cx = sx + p.offsetLeft + u * p.offsetWidth, cy = sy + p.offsetTop + p.offsetHeight / 2, Z = 1.6;
+    lens.style.transform = `translate(${(cx - lr).toFixed(1)}px, ${(cy - lr).toFixed(1)}px)`;
+    lensIn.style.left = "0px"; lensIn.style.transform = `translate(${(lr - (cx - sx) * Z).toFixed(1)}px, ${(lr - (cy - sy) * Z).toFixed(1)}px) scale(${Z})`; }
+  if (!mat?.pours) return;
+  const P = mat.pours, dr = (i, pts, blobs, el) => { const key = K[i] + "|" + el.offsetWidth + "|" + Math.round(L[0] * 30) + (i === 3 && K[3] > 0 ? "|" + Math.round(t * 20) : ""); if (stageK[i] === key) return; stageK[i] = key; mat.M.drawStream(pts, blobs, 0, el.offsetWidth, el.offsetHeight, L, P[i - 1]); };
+  // 02 find: a coral line pours in from the top and loops round the cliché, pooling as it closes
+  { const k = K[1], W = sFind.offsetWidth, tg = hitTag, cx = tg.offsetLeft + tg.offsetWidth / 2, cy = tg.offsetTop + tg.offsetHeight / 2, rx = tg.offsetWidth / 2 + 26, ry = tg.offsetHeight / 2 + 22;
+    const path = [], sx0 = W * 0.78;
+    for (let j = 0; j <= 14; j++) { const u = j / 14; path.push([sx0 + (cx + rx - sx0) * u * u, -20 + (cy + 20) * u]); }
+    for (let j = 1; j <= 34; j++) { const a = (j / 34) * Math.PI * 2.15; path.push([cx + Math.cos(a) * rx, cy - Math.sin(a) * ry]); }
+    const n = Math.round(k * (path.length - 1)), pts = [];
+    for (let j = 0; j <= n && k > 0; j++) pts.push(path[j][0], path[j][1], 6 + (j > 14 ? 3.5 * Math.min(1, (j - 14) / 18) : 0) + (j === n ? 3 : 0));
+    hitTag.classList.toggle("found", k > 0.97);
+    dr(1, pts, [], sFind); }
+  // 03 strike: the coral cuts through the word, drips, and the letters melt off
+  { const k = K[2], W = sStrike.offsetWidth, my = melt.offsetTop - melt.offsetHeight * 0.5 + melt.offsetHeight * 0.56, x1 = -20 + k * (W + 40), pts = [], blobs = [];
+    for (let j = 0; j <= 20 && k > 0; j++) { const x = -20 + (j / 20) * (x1 + 20); pts.push(x, my + Math.sin(j * 0.45) * 3, 10 + 1.5 * Math.sin(j * 0.35)); }
+    for (let d = 0; d < 3; d++) { const dx = W * (0.3 + d * 0.22), f = clamp((x1 - dx) / (W * 0.5)); if (f > 0) blobs.push([dx, my + f * f * sStrike.offsetHeight * 0.5, 7 + 3 * (1 - f)]); }
+    const ml = melt.offsetLeft - melt.offsetWidth / 2;
+    meltCh.forEach((c) => { const m = clamp((x1 - (ml + c.offsetLeft)) / (W * 0.45)); c.style.transform = m ? `translateY(${(m * m * 90).toFixed(1)}px) scaleY(${(1 + m * 0.45).toFixed(3)}) scaleX(${(1 - m * 0.3).toFixed(3)})` : ""; c.style.opacity = (1 - m * 0.85).toFixed(3); });
+    dr(2, pts, blobs, sStrike); }
+  // 04 pour it in: milk pours into the dark tray, the pool rises and the work comes up through it
+  { const k = K[3], W = sPour.offsetWidth, H = sPour.offsetHeight, depth = k * H * 0.34, Rr = depth * 0.7 + 12, yc = H - depth + Rr, pts = [], blobs = [];
+    slab.style.transform = `translateY(${((1 - easeOut(k)) * H * 0.75).toFixed(1)}px)`;
+    if (k > 0) {
+      const sx = W * 0.5 + Math.sin(t * 1.7) * 3, top = H - depth;
+      for (let j = 0; j <= 8; j++) pts.push(sx + Math.sin(t * 3 + j) * 1.5, -10 + (top + 10) * (j / 8), 7 + j * 0.6);        // the pour
+      blobs.push([sx, top + 4, 22 + Math.sin(t * 6) * 3]);                                                                 // where it lands
+      const sl = slab.offsetLeft, sw = slab.offsetWidth; blobs.push([sl + 6, top + 2, 15], [sl + sw - 6, top + 2, 15]);         // it climbs the slab
+      const pool = []; for (let j = 0; j <= 10; j++) { const x = -40 + (W + 80) * (j / 10); pool.push(x, yc + Math.sin(j * 1.3 + t * 2.4) * 2.5, Rr); }
+      pts.push(sx, top + 30, 8, ...pool);                                                                                  // pour and pool: one liquid
+    }
+    if (mat.orbs?.[3]) mat.M.set(mat.orbs[3], { level: 0.72 + 0.27 * k });
+    dr(3, pts, blobs.slice(0, 4), sPour); }
+};
 const rows = [$(".mrow.one"), $(".mrow.two")];
 rows[0].innerHTML = Array(6).fill(`<span><i class="mw">go off script</i></span><b></b>`).join("");
 rows[1].innerHTML = Array(6).fill(`<span><i class="mw">off skript</i></span><b></b>`).join("");
@@ -355,11 +424,29 @@ btn.addEventListener("click", async (e) => {
 /* ================================================================== layout */
 let sections = [];
 const heroBg = $(".hero-bg"), slosh = { x: 0, v: 0 }; let heroFilm = null;
-const heroStage = $(".hero-stage"), heroSub = $(".hero-sub"), floatMark = $(".float-mark");
+// the hero logo can change finish (the design agent does it; visitors can click it too)
+const LOGOS = { milk: "/brand/mark-milk.webp", glass: "/brand/mark-glass.webp", coral: "/brand/mark-coral.webp" }, heroMark = $(".hero-mark");
+let heroFin = "milk";
+const swapLogo = (f, x, y) => {
+  heroFin = f;
+  if (gl) return gl.swapMark(heroMark, LOGOS[f], f, x, y);
+  const r = heroMark.getBoundingClientRect(), img = Object.assign(document.createElement("img"), { src: LOGOS[f], alt: "", className: "fallback swap-in" });   // no WebGL: a round reveal
+  img.style.cssText = `position:absolute;inset:0;clip-path:circle(0% at ${x - r.left}px ${y - r.top}px);transition:clip-path 1.1s cubic-bezier(.65,0,.35,1)`;
+  heroMark.append(img); requestAnimationFrame(() => requestAnimationFrame(() => (img.style.clipPath = `circle(150% at ${x - r.left}px ${y - r.top}px)`)));
+  return new Promise((res) => setTimeout(() => { [...heroMark.querySelectorAll(".fallback")].slice(0, -1).forEach((i) => i.remove()); img.style.cssText = ""; res(); }, 1150));
+};
+heroMark.addEventListener("click", (e) => { const order = ["milk", "glass", "coral"]; swapLogo(order[(order.indexOf(heroFin) + 1) % 3], e.clientX, e.clientY); Sound.blip(600, 0.05); });
+heroMark.dataset.cursor = "pour";
+// the hero line runs exactly as wide as the wordmark (its slot is sized for "rewatch.", so the swap never moves it)
+const heroLine = $(".hero-line"), heroWord = $(".hero-word img");
+const fitLine = () => { heroLine.style.fontSize = "100px"; const k = heroWord.getBoundingClientRect().width / heroLine.scrollWidth; heroLine.style.fontSize = Math.max(20, 100 * k).toFixed(2) + "px"; heroFilm?.resize(); };
+heroWord.complete ? fitLine() : heroWord.addEventListener("load", fitLine);
+document.fonts.ready.then(fitLine);
+const heroStage = $(".hero-stage"), heroSub = $(".hero-sub");
 const measure = () => {
   vw = innerWidth; vh = innerHeight;
   sections = $$("main > section").map((el) => ({ el, theme: el.dataset.theme }));
-  buildThread(); threadShown = -1;
+  buildThread(); threadShown = -1; fitLine(); olW = olLine.offsetWidth;
   gl?.resize();
 };
 addEventListener("resize", measure);
@@ -398,32 +485,8 @@ const frame = (now) => {
   heroStage.style.opacity = 1 - clamp((hp - 0.55) / 0.45);
   heroSub.style.opacity = 1 - clamp(hp * 2.2);
 
-  // manifesto: words light up with the scroll; the glass mark drifts across
-  {
-    const r = $(".manifesto").getBoundingClientRect(), len = r.height - vh, p = clamp(-r.top / (len * 0.85)), n = words.length;
-    words.forEach((w, i) => {
-      const k = clamp(p * n - i + 1);
-      w.style.opacity = (0.14 + 0.86 * k).toFixed(3);
-      if (w.classList.contains("hop")) { const on = k >= 1; w.classList.toggle("on", on); if (on && !hopFired) { hopFired = true; Sound.blip(880, 0.06); } if (!on) hopFired = false; }
-    });
-    const q = clamp(-r.top / len);
-    floatMark.style.transform = `translate(${-q * vw * 0.6}px, ${Math.sin(q * Math.PI) * -vh * 0.45}px) rotate(${-q * 24}deg)`;
-  }
-
-  // strike: the pinned run slides sideways; each note is struck as it crosses the reading line
-  {
-    const r = strikeSec.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh));
-    track.style.transform = `translateX(${-p * (track.scrollWidth - vw)}px)`;
-    if (mat) mat.M.set(mat.bar, { fill: Math.round(p * 1000) / 1000 }); else bar.style.transform = `scaleX(${p})`;
-    notes.forEach((n, i) => {
-      const nr = n.getBoundingClientRect(), k = clamp((vw * 0.82 - (nr.left + nr.width / 2)) / (vw * 0.32));
-      const path = $(".old-wrap path", n), neu = $(".new", n), kk = clamp(k / 0.55);
-      if (mat) strikeLine(mat.strikes[i], i, kk); else { path.style.strokeDashoffset = (1 - kk).toFixed(3); path.style.opacity = kk > 0 ? 1 : 0; }
-      const q = easeOut(clamp((k - 0.5) / 0.5));
-      neu.style.opacity = q.toFixed(3); neu.style.transform = `translateY(${(1 - q) * 30}px) rotate(${-3 + q * 3}deg)`;
-      if (k > 0.05 && !struck[i]) { struck[i] = true; Sound.swoosh(0.25, 1800, 3200, 0.08); } if (k <= 0) struck[i] = false;
-    });
-  }
+  stepOneLine();
+  stepProcess(now);
 
   typeStep(dt);
   stepThread(dt);
@@ -460,7 +523,7 @@ const boot = async () => {
   // the os mark draws itself over the hero mark's spot while everything loads (see intro.js)
   const film = intro({ loader: loaderEl, target: $(".hero-mark"), src: "/brand/mark-milk.webp", reduce });
   let pAssets = 0, pFonts = 0, shown = 0;
-  const urls = [...new Set([...$$("[data-gl=mark]").map((e) => e.dataset.src), ...PROJECTS.map((p) => p.mark)].filter(Boolean))];
+  const urls = [...new Set([...Object.values(LOGOS), ...$$("[data-gl=mark]").map((e) => e.dataset.src), ...PROJECTS.map((p) => p.mark)].filter(Boolean))];
   // WebGL: fetch three.js + textures in the background. If it isn't ready by the cap, the page opens on the
   // DOM fallback and WebGL takes over once it lands.
   const glReady = !useGL ? Promise.resolve(null) : import("./gl.js").then(async ({ GL }) => {
@@ -499,7 +562,8 @@ const boot = async () => {
   glReady.then(attachGL);                                             // already loaded: runs before the first frame
   measure();
   requestAnimationFrame((t) => { last = t; frame(t); });
-  heroFilm = cursors({ hero: $(".hero"), reduce, touch, sound: Sound });
+  heroFilm = cursors({ hero: $(".hero"), reduce, touch, sound: Sound, swapLogo,
+    strike: (k) => { if (mat?.heroStrike) strikeLine(mat.heroStrike, 0, k); else $(".hl-old").style.textDecoration = k > 0.5 ? "line-through var(--coral) .12em" : ""; } });
   loaderEl.classList.add("out");
   document.body.classList.remove("loading");
   document.body.classList.add("ready");

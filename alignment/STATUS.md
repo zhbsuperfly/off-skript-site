@@ -12,7 +12,7 @@ Written by Claude (site build). Rewritten in full at the end of every work sessi
 
 ## What's live (https://offskript.studio, last deployed 2026-12-24)
 
-- **Page sections, in order:** hero, manifesto, "strike the script", selected work, "what we make" (services drawn along a scroll thread), process, marquee, contact.
+- **Page sections, in order (live version):** hero, manifesto, "strike the script", selected work, "what we make" (services drawn along a scroll thread), process, marquee, contact.
 - **Work section:** the G-Star RAW × Marshall concept (the placeholders are gone).
 - **Loader intro:** the "os" mark draws itself as line art, then becomes the solid 3D mark.
 - **Contact:** zach@offskript.studio, used in the nav button, the "start a project" button, the contact section and the footer.
@@ -56,15 +56,22 @@ Zach's biggest visual issue was flat, paper-like elements next to a glass and mi
 - **Checked:** headless Chrome at 1440 and 390 wide, reduced motion, no-WebGL fallback, case study, hover. Materials cost about 3 to 9 ms a frame on Zach's Mac. **Not checked:** Safari, Firefox or a real phone.
 - **Weight:** about 730 KB of lettering maps, fetched after the first screen.
 
-## Built locally, not deployed: hero crew (2026-12-24)
+## Built locally, not deployed: hero, one-line manifesto, process pours (2026-12-24)
 
-- **Hero:** the "est. 2026" sticker is gone. Named cursors (zach, copy agent, design agent, motion agent, you) select "skip" in a new line, "launch ads people skip.", strike it out and type "rewatch". The film replays every 9 s and stops once you scroll away. With reduced motion, the finished line just shows. **The line is draft copy** and needs approval.
-- **Hero to manifesto:** the manifesto is now a milk sheet that rises over the hero while the hero film blurs and darkens behind it.
-- **Process orbs:** the coral inside now has a meniscus, two waves, a slow swirl and rising bubbles, and it sloshes when you scroll. It costs nothing extra: those orbs were already redrawn every frame.
+Local page order: hero, manifesto line (manifesto and "strike the script" are now one section), selected work, what we make, process, marquee, contact.
+
+- **Hero crew v2:** bigger named cursors, and the page reacts to them. zach drags a selection box round "skip.", copy agent strikes it with a coral glass line, the letters fall out and "rewatch." types in. design agent clicks the os mark, a glass palette opens, and the mark soaks from milk to glass to coral and back. motion agent stretches the line and it springs back. "you" arrives and a milk "start yours" pill pops out. Replays every 8 s, stops once you scroll away. Visitors can click the mark to change its finish too.
+- **Hero sizing:** the headline is set to the width of the wordmark (about 1:1). The mark and wordmark stay on two lines.
+- **Manifesto line:** one huge line slides sideways as you scroll. Each safe quote gets struck in coral glass, its answer lands as a sticker (milk, coral, glass, lime), and doodles draw themselves in. "off" hops and the letters of "it." fall.
+- **Process cards, one pour per verb:** read (a glass lens magnifies a script line), find (coral pours in and loops round "game-changing"), strike (coral cuts the word, drips, the letters melt), pour (milk pours into a dark tray, pools, and the G-Star slab rises out of it; the 04 orb fills to the top).
+- **Earlier today, also local:** the "est. 2026" sticker is gone; the manifesto rises over the hero as a milk sheet while the hero blurs behind it; the number orbs have liquid that sloshes when you scroll.
+- **Draft copy, needs approval:** the headline "launch ads people skip → rewatch.", the "start yours" pill, the tag words on card 02 (bold, innovative, seamless, next-level, game-changing, authentic) and the small script lines on card 01.
+- **Checked:** headless Chrome at 1440 and 390 wide, reduced motion, no-WebGL fallback. Every section holds 60 fps on Zach's Mac (materials 2 to 7 ms a frame, median). **Not checked:** Safari, Firefox or a real phone.
+- **Known small issues:** the lens magnification sits slightly off the line under it. Without WebGL, the pour tray shows the slab with no milk and the hero strike is a plain line.
 
 ## Live vs local
 
-The material system above is on `main` but not deployed. The rest of the website on `main` is live. The dashboard is local only.
+The material system, hero crew, manifesto line and process pours above are on `main` but not deployed. The rest of the website on `main` is live. The dashboard is local only.
 
 ## Broken or unfinished
 
@@ -77,7 +84,7 @@ The material system above is on `main` but not deployed. The rest of the website
 
 ## Next (in order)
 
-1. Zach reviews the material system locally, then: real-phone and Safari check, the multi-cursor hero, and the work and services sections.
+1. Zach reviews the local build (material system, hero crew, manifesto line, process pours) and approves or rewrites the draft copy listed above. Then a real-phone and Safari check, and the about / team page.
 1. Get the draft services copy approved or rewritten (Q8), then redeploy with the final wording.
 2. Build the offer section and swap in new copy once `/alignment/copy/` has it. The page structure is ready for this.
 3. Add the 4 real projects next to the G-Star concept (needs the assets listed below; work cards can already play video).

@@ -36,7 +36,7 @@
     <a href="#top" class="pill logo-pill" data-cursor="hi!"><img src="/brand/mark-milk.webp" alt="" class="logo-mark on-dark" /><img src="/brand/mark-glass.webp" alt="" class="logo-mark on-light" /><span>off skript</span></a>
     <div class="nav-links">
       <a href="#work" class="pill ghost hide-m" data-cursor="look">work</a>
-      <a href="#strike" class="pill ghost hide-m" data-cursor="read">approach</a>
+      <a href="#manifesto" class="pill ghost hide-m" data-cursor="read">approach</a>
       <a href="#make" class="pill ghost hide-m" data-cursor="look">services</a>
       <button class="pill ghost sound" data-cursor="psst" aria-pressed="false"><span class="dot"></span><span class="sound-label">sound off</span></button>
       <a href="#talk" class="pill solid" data-cursor="yes!">let's talk</a>
@@ -59,35 +59,36 @@
         </div>
         <h1 class="hero-word"><img src="/brand/wordmark-milk.webp" alt="off skript" /></h1>
         <!-- draft line (not approved copy): the cursors rewrite it, see src/cursors.js -->
-        <p class="hero-line">launch ads people <span class="hl-old">skip</span><span class="hl-new" aria-hidden="true"></span>.</p>
+        <p class="hero-line" aria-label="launch ads people rewatch."><span aria-hidden="true">launch ads people <span class="hl-slot"><span class="hl-old">skip.</span><span class="hl-new">rewatch.</span></span></span></p>
       </div>
+      <!-- the crew (src/cursors.js). Static markup so src/skin.js can give every piece its material -->
+      <div class="crew" aria-hidden="true">
+        <div class="crew-sel"><b></b><b></b><b></b><b></b></div>
+        <div class="crew-pal"><i data-fin="milk"></i><i data-fin="glass"></i><i data-fin="coral"></i></div>
+        <div class="crew-c" data-m="milk"><i class="crew-arrow"></i><span class="crew-tag">zach</span></div>
+        <div class="crew-c" data-m="coral"><i class="crew-arrow"></i><span class="crew-tag">copy agent</span></div>
+        <div class="crew-c" data-m="glass"><i class="crew-arrow"></i><span class="crew-tag">design agent</span></div>
+        <div class="crew-c" data-m="lime"><i class="crew-arrow"></i><span class="crew-tag">motion agent</span></div>
+        <div class="crew-c" data-m="coral"><i class="crew-arrow"></i><span class="crew-tag">you</span></div>
+      </div>
+      <a href="#talk" class="pill start-yours" data-cursor="yes!" tabindex="-1">start yours</a>
       <p class="hero-sub">a creative agency for brands that are done reading from the script.</p>
       <a href="#manifesto" class="scroll-hint" aria-label="Scroll down" data-cursor="down"><i></i></a>
     </section>
 
-    <!-- MANIFESTO -->
-    <section class="sheet manifesto" id="manifesto" data-theme="light">
+    <!-- MANIFESTO + STRIKE THE SCRIPT: one line that slides sideways as you scroll (src/main.js, "one line").
+         Each safe line is struck in coral glass as it passes, its replacement lands as a sticker, and doodles pour
+         themselves in around it. Every word here is existing site copy. -->
+    <section class="sheet oneline" id="manifesto" data-theme="light" aria-label="the manifesto">
       <div class="pin">
         <span class="label">the manifesto</span>
-        <p class="words">every brief comes with a script. the safe line. the thing that worked last time. we read it, we respect it, and then we go <span data-hop>off</span> it.</p>
-        <div class="mark-slot float-mark" data-gl="mark" data-finish="glass" data-src="/brand/mark-glass.webp">
-          <img class="fallback" src="/brand/mark-glass.webp" alt="" />
-        </div>
-      </div>
-    </section>
-
-    <!-- STRIKE THE SCRIPT -->
-    <section class="sheet strike" id="strike" data-theme="dark">
-      <div class="pin">
-        <div class="sec-head">
-          <h2>strike the <em>script</em></h2>
-          <p>every category has its safe lines. we find them, cross them out and write the thing only you could say.</p>
-        </div>
-        <div class="track">
-          <article class="note" style="--r:-2deg"><span class="who">the script says</span><span class="old-wrap"><span class="old">“make the logo bigger.”</span><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 12 Q 50 4 100 10" pathLength="1" /></svg></span><p class="new">make the idea bigger.</p></article>
-          <article class="note" style="--r:1.5deg"><span class="who">the script says</span><span class="old-wrap"><span class="old">“do what worked last time.”</span><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 9 Q 50 16 100 8" pathLength="1" /></svg></span><p class="new">do what hasn't been done.</p></article>
-          <article class="note" style="--r:-1deg"><span class="who">the script says</span><span class="old-wrap"><span class="old">“can it go viral?”</span><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 11 Q 50 5 100 12" pathLength="1" /></svg></span><p class="new">can it be loved?</p></article>
-          <article class="note" style="--r:2deg"><span class="who">the script says</span><span class="old-wrap"><span class="old">“just follow the brief.”</span><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 10 Q 50 15 100 9" pathLength="1" /></svg></span><p class="new">question the brief.</p></article>
+        <div class="ol-track">
+          <p class="ol-line">every brief comes with a <span class="dw">script:<i class="doodle" data-mat="coral" style="left:62%;top:-.95em;width:1.5em;height:.9em"><svg viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M10 100 C 20 30, 90 8, 122 48 C 142 80, 102 112, 86 80 C 70 46, 128 18, 192 28" pathLength="1" /></svg></i></span>
+          <span class="q up" data-i="0"><span class="qt">“make the logo bigger.”</span><span class="stk" aria-hidden="true"><span class="stk-in" data-mat="milk" style="--r:-5deg">make the idea bigger.</span></span></span>
+          <span class="q down" data-i="1"><span class="qt">“do what worked last time.”</span><span class="stk" aria-hidden="true"><span class="stk-in" data-mat="coral" style="--r:4deg">do what hasn't been done.</span></span></span>
+          <span class="q up" data-i="2"><span class="qt">“can it go viral?”</span><span class="stk" aria-hidden="true"><span class="stk-in" data-mat="glass" style="--r:-3deg">can it be loved?</span></span></span>
+          <span class="q down" data-i="3"><span class="qt">“just follow the brief.”</span><span class="stk" aria-hidden="true"><span class="stk-in" data-mat="lime" style="--r:5deg">question the brief.</span></span></span>
+          <span class="dw">we read it,<i class="doodle" data-mat="glass" style="left:30%;top:-1.05em;width:1.4em;height:.85em"><svg viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M8 14 C 60 8, 112 36, 150 92 L 122 88 L 150 92 L 148 62" pathLength="1" /></svg></i></span> we <span class="dw">respect<i class="doodle" data-mat="glass" style="left:-8%;top:-.08em;width:116%;height:1.12em"><svg viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M30 18 C 110 2, 196 30, 190 66 C 184 104, 40 112, 14 72 C 0 46, 40 22, 120 16" pathLength="1" /></svg></i></span> it, then we go <span class="dw"><span class="hop">off</span><i class="doodle" data-mat="coral" style="left:-4%;top:.98em;width:108%;height:.3em"><svg viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M5 24 C 30 4, 46 40, 72 20 S 112 4, 136 24 S 176 34, 196 12" pathLength="1" /></svg></i></span> <span class="fall"><span>i</span><span>t</span><span>.</span></span></p>
         </div>
         <div class="progress"><i></i></div>
       </div>
@@ -145,10 +146,11 @@
         <span class="label">four steps, no shortcuts</span>
       </div>
       <div class="stack">
-        <div class="card" style="--i:0"><div class="num">01</div><div><h3>read the script.</h3><p>we learn the brief, the market and the thing everyone expects you to say.</p></div></div>
-        <div class="card" style="--i:1"><div class="num">02</div><div><h3>find the cliché.</h3><p>every category has a safe line. we hunt it down so we can steer clear of it.</p></div></div>
-        <div class="card" style="--i:2"><div class="num">03</div><div><h3>strike it.</h3><p>out goes the obvious. in goes the idea only you could own.</p></div></div>
-        <div class="card" style="--i:3"><div class="num">04</div><div><h3>pour it in.</h3><p>we make it real, then make it move: identity, campaign, film, site. nothing left on the page.</p></div></div>
+        <div class="card" style="--i:0"><div class="num">01</div><div><h3>read the script.</h3><p>we learn the brief, the market and the thing everyone expects you to say.</p></div><div class="stage s-read" aria-hidden="true"><div class="script-lines"><p>the brief says: be bold.</p><p>the market says: play it safe.</p><p>everyone expects: the usual.</p></div><div class="lens"><div class="lens-clip"><div class="script-lines lens-in"><p>the brief says: be bold.</p><p>the market says: play it safe.</p><p>everyone expects: the usual.</p></div></div></div></div></div>
+        <div class="card" style="--i:1"><div class="num">02</div><div><h3>find the cliché.</h3><p>every category has a safe line. we hunt it down so we can steer clear of it.</p></div><div class="stage s-find" aria-hidden="true"><canvas class="pour-c" data-mat="coral"></canvas><span class="ctag" style="left:8%;top:14%">bold</span><span class="ctag" style="left:52%;top:8%">innovative</span><span class="ctag" style="left:20%;top:40%">next-level</span><span class="ctag hit" style="left:46%;top:58%">game-changing</span><span class="ctag" style="left:6%;top:74%">authentic</span><span class="ctag" style="left:62%;top:30%">seamless</span></div></div>
+        <div class="card" style="--i:2"><div class="num">03</div><div><h3>strike it.</h3><p>out goes the obvious. in goes the idea only you could own.</p></div><div class="stage s-strike" aria-hidden="true"><canvas class="pour-c" data-mat="coral"></canvas><span class="melt"><span>g</span><span>a</span><span>m</span><span>e</span><span>-</span><span>c</span><span>h</span><span>a</span><span>n</span><span>g</span><span>i</span><span>n</span><span>g</span></span></div></div>
+        <div class="card" style="--i:3"><div class="num">04</div><div><h3>pour it in.</h3><p>we make it real, then make it move: identity, campaign, film, site. nothing left on the page.</p></div><div class="stage s-pour" aria-hidden="true"><div class="pour-slab"></div><canvas class="pour-c" data-mat="milk"></canvas></div></div>
+        <div class="stack-tail" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -173,7 +175,7 @@
       <img src="/brand/lockup-milk.webp" alt="off skript" class="footer-lockup" />
       <nav class="footer-nav" aria-label="Footer">
         <a href="#work" class="pill ghost" data-cursor="look">work</a>
-        <a href="#strike" class="pill ghost" data-cursor="read">approach</a>
+        <a href="#manifesto" class="pill ghost" data-cursor="read">approach</a>
         <a href="#make" class="pill ghost" data-cursor="look">services</a>
         <a href="#process" class="pill ghost" data-cursor="read">process</a>
       </nav>

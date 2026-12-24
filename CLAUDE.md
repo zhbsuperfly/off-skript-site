@@ -10,9 +10,10 @@ This repo is shared with Zach's Growth Lead agent, which owns the offer, pricing
 ## Look: materials (locked by Zach, 2026-12-24)
 
 - **No flat, paper-looking UI.** Anything that acts like an object (button, tag, badge, card, sticker, line, cursor, media frame, accent word) is made of the logo's material: lit, thick, with edges, reflections and a contact shadow. Body text and section backgrounds stay calm.
-- Finishes, set in `src/skin.js`: **milk** = solid objects and main buttons. **Clear glass** = quiet pills, labels, number orbs, footage frames. **Coral glass** = the accent, one word per heading. **Lime glass** = the last strike card only.
+- Finishes, set in `src/skin.js`: **milk** = solid objects and main buttons. **Clear glass** = quiet pills, labels, number orbs, footage frames. **Coral glass** = the accent, one word per heading. **Lime glass** = the last sticker on the manifesto line, and the motion agent cursor.
 - One light: a window up and to the left, shared by `src/material.js` and the logo in `src/gl.js`. Don't fake shine with a CSS gradient on a new element; add it to `src/skin.js`. The `--m-*` gradients in `style.css` are only the no-WebGL fallback.
 - A new accent word needs a baked map: see `tools/README.md`.
+- Motion: things pour, pool, soak and spring. Liquid moves under the same light as everything else. Scroll animations run in the one rAF loop in `src/main.js` and must play backwards when you scroll up. Reduced motion shows the finished state.
 
 ## Rules
 

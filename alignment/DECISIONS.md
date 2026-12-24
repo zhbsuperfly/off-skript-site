@@ -53,3 +53,11 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2026-12-24 · Zach**
 **Decision:** No flat, paper-looking UI. Every object on the site uses the logo's material (milk, clear glass, coral glass, lime glass) under one shared light, with real depth, texture and shadow. Text and backgrounds stay calm.
 **Reason:** The flat elements felt disconnected from the glass and milk logo. Rules are in CLAUDE.md, finishes in `src/skin.js`.
+
+**2026-12-24 · Zach**
+**Decision:** Merge the manifesto and "strike the script" into one line of type that slides sideways on scroll, with strikes, stickers and doodles. The hero headline is sized about 1:1 with the wordmark, on its own line, and the cursor crew changes the page (strike, logo finish, stretch) instead of just pointing at it.
+**Reason:** One clear idea per section, and the "AI agent build" should feel like the page is being worked on live.
+
+**2026-12-24 · Zach**
+**Decision:** Each process card acts out its verb with one pour of the logo's material: read (glass lens), find (coral loop), strike (coral cut and melt), pour (milk tray, the work rises out).
+**Reason:** The cards were static text. Pouring and pooling is the brand's motion, so the steps show it instead of describing it.
