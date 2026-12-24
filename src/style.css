@@ -118,6 +118,7 @@ main > section > *, main > footer > * { position: relative; z-index: 2; }
 /* ------------------------------------------------------------------ hero */
 .hero { position: relative; height: 100svh; min-height: 600px; display: grid; place-items: center; overflow: clip; background: var(--ink); }
 .hero > .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero-bg { transform-origin: 50% 30%; will-change: transform, filter; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* the dark wash: an even dim, a deeper vignette at the edges, and a floor so the subline reads */
 .hero-bg::after {
@@ -142,7 +143,7 @@ main > section > *, main > footer > * { position: relative; z-index: 2; }
 @media (max-width: 760px) { .scroll-hint { display: none; } .hero-mark { width: 82vw; } .hero-word { width: 74vw; } .sticker { right: 6vw; top: 13vh; } }
 
 /* ------------------------------------------------------------------ manifesto */
-.manifesto { position: relative; height: 260vh; background: var(--paper); color: var(--ink); }
+.manifesto { position: relative; z-index: 3; margin-top: 0; height: 260vh; box-shadow: 0 -40px 80px -20px rgba(0, 0, 0, .55); background: var(--paper); color: var(--ink); }
 .manifesto .pin { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; padding: 0 6vw; overflow: clip; }
 .manifesto .words { max-width: 16ch; font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 144; font-weight: 520; font-size: clamp(40px, 6.2vw, 108px); line-height: 1.02; letter-spacing: -.025em; text-align: center; }
 .manifesto .w { display: inline-block; opacity: .14; transition: color .4s, transform .6s var(--squish); }
@@ -361,3 +362,27 @@ main > section > *, main > footer > * { position: relative; z-index: 2; }
 .skip:focus-visible { transform: none; }
 .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 [tabindex="-1"]:focus { outline: none; }
+
+/* ------------------------------------------------------------------ hero: the line the crew rewrites */
+.hero-line { margin-top: clamp(6px, 1.4vh, 18px); font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 72; font-weight: 520; font-size: clamp(22px, 2.4vw, 40px); letter-spacing: -.02em; color: #e9e6e1; }
+.hl-old { position: relative; display: inline-block; transition: max-width .45s var(--ease), opacity .3s; max-width: 4em; overflow: visible; white-space: nowrap; }
+.hl-old.sel { background: rgba(255, 107, 91, .35); border-radius: 10px; }
+.hl-old::after { content: ""; position: absolute; left: -4%; right: -4%; top: 54%; height: .14em; border-radius: 99px; background: var(--m-coral); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--ease); box-shadow: 0 2px 6px rgba(255, 80, 60, .5); }
+.hl-old.struck::after { transform: scaleX(1); }
+.hl-old.gone { max-width: 0; opacity: 0; }
+.hl-new { font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72; color: var(--coral); }
+.hero-line.done .hl-new { text-shadow: 0 0 18px rgba(255, 107, 91, .45); }
+.hero-mark.nudge { animation: nudge .7s var(--squish); }
+@keyframes nudge { 40% { transform: rotate(-3deg) scale(1.03); } }
+.crew { position: absolute; inset: 0; z-index: 4 !important; pointer-events: none; opacity: 0; transition: opacity .6s; }
+.crew.on { opacity: 1; }
+.crew-c { position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; gap: 2px; will-change: transform; }
+.crew-c svg { width: 22px; height: 22px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5)); transition: transform .2s var(--squish); }
+.crew-c path { stroke: rgba(255, 255, 255, .9); stroke-width: 1.4; }
+.crew-c span { margin-top: 16px; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; color: var(--ink); box-shadow: inset 0 1px 2px rgba(255, 255, 255, .8), inset -2px -4px 8px rgba(0, 0, 0, .18), 0 6px 14px -6px rgba(0, 0, 0, .6); }
+.crew-c.tap svg { transform: scale(.78); }
+.m-milk path, .m-milk span { fill: #f2f0ec; background: var(--m-milk); }
+.m-coral path, .m-coral span { fill: #ff6b5b; background: var(--m-coral); }
+.m-lime path, .m-lime span { fill: #d8f25c; background: var(--m-lime); }
+.m-glass path { fill: rgba(255, 255, 255, .35); } .m-glass span { background: var(--m-glass); color: var(--milk); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+@media (max-width: 760px) { .crew-c span { font-size: 11px; padding: 4px 9px; } }

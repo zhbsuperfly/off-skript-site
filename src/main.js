@@ -3,6 +3,7 @@
 import Lenis from "lenis";
 import { intro } from "./intro.js";
 import { skin } from "./skin.js";
+import { cursors } from "./cursors.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -353,6 +354,7 @@ btn.addEventListener("click", async (e) => {
 
 /* ================================================================== layout */
 let sections = [];
+const heroBg = $(".hero-bg"), slosh = { x: 0, v: 0 }; let heroFilm = null;
 const heroStage = $(".hero-stage"), heroSub = $(".hero-sub"), floatMark = $(".float-mark");
 const measure = () => {
   vw = innerWidth; vh = innerHeight;
@@ -390,6 +392,9 @@ const frame = (now) => {
   // hero: the lockup lifts and shrinks away as you leave
   const hp = clamp(sy / vh);
   heroStage.style.transform = `translateY(${-hp * vh * 0.28}px) scale(${1 - hp * 0.25})`;
+  heroBg.style.transform = `scale(${1 + hp * 0.12})`; heroBg.style.filter = `blur(${(hp * 14).toFixed(1)}px) brightness(${1 - hp * 0.5})`;   // the film sinks back as the milk sheet rises over it
+  heroFilm?.step(hp);
+  if (mat) { const tgt = clamp(-vel * 0.004, -0.35, 0.35); slosh.v += (tgt - slosh.x) * 120 * dt; slosh.v *= Math.exp(-6 * dt); slosh.x += slosh.v * dt; mat.M.slosh = slosh.x; }
   heroStage.style.opacity = 1 - clamp((hp - 0.55) / 0.45);
   heroSub.style.opacity = 1 - clamp(hp * 2.2);
 
@@ -494,6 +499,7 @@ const boot = async () => {
   glReady.then(attachGL);                                             // already loaded: runs before the first frame
   measure();
   requestAnimationFrame((t) => { last = t; frame(t); });
+  heroFilm = cursors({ hero: $(".hero"), reduce, touch, sound: Sound });
   loaderEl.classList.add("out");
   document.body.classList.remove("loading");
   document.body.classList.add("ready");

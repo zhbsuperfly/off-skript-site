@@ -56,6 +56,12 @@ Zach's biggest visual issue was flat, paper-like elements next to a glass and mi
 - **Checked:** headless Chrome at 1440 and 390 wide, reduced motion, no-WebGL fallback, case study, hover. Materials cost about 3 to 9 ms a frame on Zach's Mac. **Not checked:** Safari, Firefox or a real phone.
 - **Weight:** about 730 KB of lettering maps, fetched after the first screen.
 
+## Built locally, not deployed: hero crew (2026-12-24)
+
+- **Hero:** the "est. 2026" sticker is gone. Named cursors (zach, copy agent, design agent, motion agent, you) select "skip" in a new line, "launch ads people skip.", strike it out and type "rewatch". The film replays every 9 s and stops once you scroll away. With reduced motion, the finished line just shows. **The line is draft copy** and needs approval.
+- **Hero to manifesto:** the manifesto is now a milk sheet that rises over the hero while the hero film blurs and darkens behind it.
+- **Process orbs:** the coral inside now has a meniscus, two waves, a slow swirl and rising bubbles, and it sloshes when you scroll. It costs nothing extra: those orbs were already redrawn every frame.
+
 ## Live vs local
 
 The material system above is on `main` but not deployed. The rest of the website on `main` is live. The dashboard is local only.

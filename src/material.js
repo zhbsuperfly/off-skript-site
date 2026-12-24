@@ -17,7 +17,7 @@ in vec2 a; uniform vec4 uQuad; void main(){ gl_Position = vec4(mix(uQuad.xy, uQu
 
 const FRAG = /* glsl */ `
 precision highp float;
-uniform vec2 uSize, uL, uOrg, uVp; uniform float uH, uDpr, uR, uB, uMat, uMat2, uMix, uSeed, uWob, uShadow, uDark, uCalm, uLevel, uTime, uImgAsp, uEm;
+uniform vec2 uSize, uL, uOrg, uVp; uniform float uH, uDpr, uR, uB, uMat, uMat2, uMix, uSeed, uWob, uShadow, uDark, uCalm, uLevel, uTime, uImgAsp, uEm, uSlosh;
 uniform sampler2D uCaps, uTex; uniform vec3 uPts[${MAXP}]; uniform int uN; uniform vec3 uBlob[4]; uniform int uNB;
 out vec4 o;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -99,8 +99,16 @@ void main(){
   if(uMix > .002){ if(uMat2 < .5) MILK(c2) else if(uMat2 < 1.5) CLEAR(c2) else TINTED(c2, uMat2) c1 = mix(c1, c2, uMix); }
 #if SHAPE == 0
   if(uLevel > 0.){                               // a glass vessel, part filled with coral
-    float y = uSize.y*(1.-uLevel)+sin(p.x*.035+uTime*1.6+uSeed)*2.2+uL.x*(p.x-uSize.x*.5)*.12, inl = smoothstep(-.8, .8, p.y-y)*(1.-smoothstep(-uB*.10, -uB*.10+1.5, d+uB*.16));
-    TINTED(c2, 2.) c1 = mix(c1, c2, inl*.97); c1 = mix(c1, vec4(1., .86, .80, 1.), smoothstep(2.2, 0., abs(p.y-y-1.))*.75*(1.-smoothstep(-uB*.2, 0., d)));
+    float cx = p.x-uSize.x*.5, sl = uSlosh+uL.x*.12;
+    float y = uSize.y*(1.-uLevel)+sin(p.x*.035+uTime*1.6+uSeed)*2.4+sin(p.x*.071-uTime*2.3+uSeed*2.)*1.1+sl*cx+sin(uTime*2.7+uSeed)*abs(uSlosh)*9.;
+    y += cx*cx/uSize.x*.035;                                                  // meniscus: the liquid climbs the glass
+    float inl = smoothstep(-.8, .8, p.y-y)*(1.-smoothstep(-uB*.10, -uB*.10+1.5, d+uB*.16));
+    TINTED(c2, 2.)
+    float sw = fbm(vec2(p.x*.03+uTime*.25, p.y*.05-uTime*.4)+uSeed);          // slow swirl inside the liquid
+    c2.rgb = mix(c2.rgb, vec3(1., .78, .45), smoothstep(.55, .8, sw)*.35); c2.rgb *= .9+.2*smoothstep(y, uSize.y, p.y)*0.+.1*sw;
+    for(int i = 0; i < 4; i++){ float fi = float(i), bx = uSize.x*(.3+.4*hash(vec2(fi, uSeed))), by = uSize.y-mod(uTime*(9.+6.*fi)+fi*37., uSize.y*uLevel+6.), br = 1.4+fi*.5;
+      float q = length(p-vec2(bx+sin(uTime*2.+fi)*2., by)); c2.rgb = mix(c2.rgb, vec3(1., .93, .88), smoothstep(br+.8, br-.4, q)*smoothstep(br-1.8, br-.6, q)*.8*step(y+3., by)); }
+    c1 = mix(c1, c2, inl*.97); c1 = mix(c1, vec4(1., .86, .80, 1.), smoothstep(2.2, 0., abs(p.y-y-1.))*.75*(1.-smoothstep(-uB*.2, 0., d)));
   }
 #endif
 #ifdef IMG                                       // footage sealed in the slab, bent only where the edge turns
@@ -200,7 +208,7 @@ export class Material {
     const f = (k, v) => u[k] && gl.uniform1f(u[k], v);
     const mn = Math.min(it.w, it.h), R = Math.min(it.r ?? 1e4, mn / 2), k = it.mix * it.mix * (3 - 2 * it.mix);
     f("uH", h); f("uDpr", it.d); f("uR", it.shape === 3 ? mn / 2 - it.wob * 2.2 : R); f("uB", it.b ?? Math.min(R, 60)); f("uMat", MATS[it.mat]); f("uMat2", MATS[it.hover] ?? 0); f("uMix", k);
-    f("uSeed", it.seed); f("uWob", it.wob); f("uShadow", it.shadow); f("uDark", it.dark); f("uCalm", it.calm); f("uLevel", it.level); f("uTime", it.live ? this.time : 0); f("uEm", it.em || 1);
+    f("uSeed", it.seed); f("uWob", it.wob); f("uShadow", it.shadow); f("uDark", it.dark); f("uCalm", it.calm); f("uLevel", it.level); f("uTime", it.live ? this.time : 0); f("uEm", it.em || 1); f("uSlosh", it.level ? this.slosh || 0 : 0);
     gl.uniform2f(u.uL, L[0], L[1]);
     return u;
   }
