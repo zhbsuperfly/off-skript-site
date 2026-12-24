@@ -12,8 +12,8 @@ Written by Claude (site build). Rewritten in full at the end of every work sessi
 
 ## What's live (https://offskript.studio, last deployed 2026-12-24)
 
-- **Page sections, in order:** hero, manifesto, "strike the script", selected work, "what we make" (draggable service bubbles), process, marquee, contact.
-- **Work section:** **still 6 placeholder projects**, labelled as placeholders on the page.
+- **Page sections, in order:** hero, manifesto, "strike the script", selected work, "what we make" (services drawn along a scroll thread), process, marquee, contact.
+- **Work section:** the G-Star RAW × Marshall concept (the placeholders are gone).
 - **Loader intro:** the "os" mark draws itself as line art, then becomes the solid 3D mark.
 - **Contact:** zach@offskript.studio, used in the nav button, the "start a project" button, the contact section and the footer.
 - **Plumbing:** share image and tags, favicons, robots.txt, sitemap and a 404 page. www redirects to the main domain.
@@ -39,7 +39,7 @@ Written by Claude (site build). Rewritten in full at the end of every work sessi
 
 ## Landing page refresh (live since 2026-12-24)
 
-Deployed by Zach's call on 2026-12-24, before the draft copy was approved (Q8 is still open). The sections below override the older description above where they differ.
+Deployed by Zach's call on 2026-12-24, before the draft copy was approved (Q8 is still open).
 
 - **Hero:** a 10 s product loop (drinks can + skincare bottle) plays behind the mark, muted and on repeat, under a dark wash. WebM 307 KB / MP4 542 KB, in `public/media/`. It pauses when scrolled away. With reduced motion it shows a still instead.
 - **Services ("what we make"):** the drag-and-throw bubbles are gone. Now five rows zig-zag down the page while a coral thread draws itself through them as you scroll, and each service springs in when the thread reaches it. No animation library: plain rAF and SVG stroke drawing.
