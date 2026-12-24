@@ -313,7 +313,7 @@ export class GL {
     mesh.rotation.z = rot;
   }
 
-  update(dt, { scrollVel = 0, dark = 1 } = {}) {
+  update(dt, { scrollVel = 0, dark = 1, light = null } = {}) {
     this.time += dt;
     const t = this.time, W = this.w, H = this.h;
     // adaptive resolution: step down when frames run long, step back up when there's room
@@ -338,10 +338,8 @@ export class GL {
     this.trailMat.uniforms.uDark.value = this.dark * others;
     this.trailMat.uniforms.uTime.value = t;
 
-    // the light follows the pointer (and drifts on its own when the pointer is away)
-    const lx = this.mouse.on ? (this.mouse.x / W) * 2 - 1 : Math.sin(t * 0.4) * 0.6;
-    const ly = this.mouse.on ? 1 - (this.mouse.y / H) * 2 : Math.cos(t * 0.33) * 0.5;
-    this.light.x = mix(this.light.x, lx, 0.06); this.light.y = mix(this.light.y, ly, 0.06);
+    // the same window as src/material.js: up and to the left, leaning a little with the pointer
+    if (light) this.light.set(-0.42 + light.x * 0.35, 0.55 + light.y * 0.25);
 
     for (const m of this.marks) {
       const r = m.el.getBoundingClientRect();

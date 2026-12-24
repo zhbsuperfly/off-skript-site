@@ -7,6 +7,13 @@ This repo is shared with Zach's Growth Lead agent, which owns the offer, pricing
 1. **Start:** read `alignment/QUESTIONS.md` (answer anything tagged `@claude`), `alignment/DECISIONS.md` and `alignment/copy/`. Then read `HANDOVER.md` for the technical setup.
 2. **End:** rewrite `alignment/STATUS.md`. It covers what's built, what's live vs only local, what's broken, what's next, and what you need from the Growth Lead or Zach. Log new decisions in `DECISIONS.md` (append-only) and new questions in `QUESTIONS.md`. Commit and push to `main`.
 
+## Look: materials (locked by Zach, 2026-12-24)
+
+- **No flat, paper-looking UI.** Anything that acts like an object (button, tag, badge, card, sticker, line, cursor, media frame, accent word) is made of the logo's material: lit, thick, with edges, reflections and a contact shadow. Body text and section backgrounds stay calm.
+- Finishes, set in `src/skin.js`: **milk** = solid objects and main buttons. **Clear glass** = quiet pills, labels, number orbs, footage frames. **Coral glass** = the accent, one word per heading. **Lime glass** = the last strike card only.
+- One light: a window up and to the left, shared by `src/material.js` and the logo in `src/gl.js`. Don't fake shine with a CSS gradient on a new element; add it to `src/skin.js`. The `--m-*` gradients in `style.css` are only the no-WebGL fallback.
+- A new accent word needs a baked map: see `tools/README.md`.
+
 ## Rules
 
 - Work on `main`. `launch-prep` is frozen.

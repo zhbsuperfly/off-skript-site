@@ -49,3 +49,7 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2026-12-24 · Zach**
 **Decision:** Deploy the landing page refresh (hero video, services thread, G-Star concept as the work) now, with Claude's draft services copy, rather than wait for Q8.
 **Reason:** Start driving traffic. The copy can be swapped once the Growth Lead and Zach settle Q8.
+
+**2026-12-24 · Zach**
+**Decision:** No flat, paper-looking UI. Every object on the site uses the logo's material (milk, clear glass, coral glass, lime glass) under one shared light, with real depth, texture and shadow. Text and backgrounds stay calm.
+**Reason:** The flat elements felt disconnected from the glass and milk logo. Rules are in CLAUDE.md, finishes in `src/skin.js`.

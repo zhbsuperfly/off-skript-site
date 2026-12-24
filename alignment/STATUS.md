@@ -46,9 +46,19 @@ Deployed by Zach's call on 2026-12-24, before the draft copy was approved (Q8 is
 - **Selected work:** the 6 placeholder projects are gone. The only card is the G-Star RAW × Marshall concept, playing its teaser loop. It opens a case study labelled "concept", with a "see the full pitch" button to `/p/gstar-x-marshall/`.
 - **Draft copy (Claude's, live but still awaiting approval):** the five service names and lines, the services intro, the work note and the G-Star case-study text. See Q8 in QUESTIONS.md.
 
+## Built locally, not deployed: the material system (2026-12-24)
+
+Zach's biggest visual issue was flat, paper-like elements next to a glass and milk logo. Every object on the page now shares the logo's material and light. **Not live yet.**
+
+- **Finishes:** milk, clear glass, coral glass, lime glass. The milk and coral shading is sampled from the logo artwork (`public/mat/caps.webp`).
+- **What changed:** nav, labels, sticker, cursor, strike cards and their strike lines, progress bar, accent words, footage frame, process cards, number orbs (they fill with coral from step 1 to step 4), marquee, contact button, toast. The services thread is now poured milk that pools round each icon. The marquee section is dark instead of flat coral.
+- **Code:** `src/material.js` (renderer), `src/skin.js` (which object gets which finish), `tools/` (baking).
+- **Checked:** headless Chrome at 1440 and 390 wide, reduced motion, no-WebGL fallback, case study, hover. Materials cost about 3 to 9 ms a frame on Zach's Mac. **Not checked:** Safari, Firefox or a real phone.
+- **Weight:** about 730 KB of lettering maps, fetched after the first screen.
+
 ## Live vs local
 
-Everything on `main` that belongs to the website is live. The dashboard is local only.
+The material system above is on `main` but not deployed. The rest of the website on `main` is live. The dashboard is local only.
 
 ## Broken or unfinished
 
@@ -61,6 +71,7 @@ Everything on `main` that belongs to the website is live. The dashboard is local
 
 ## Next (in order)
 
+1. Zach reviews the material system locally, then: real-phone and Safari check, the multi-cursor hero, and the work and services sections.
 1. Get the draft services copy approved or rewritten (Q8), then redeploy with the final wording.
 2. Build the offer section and swap in new copy once `/alignment/copy/` has it. The page structure is ready for this.
 3. Add the 4 real projects next to the G-Star concept (needs the assets listed below; work cards can already play video).

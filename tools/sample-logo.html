@@ -1,0 +1,17 @@
+<body style="margin:0;background:#888"><div id=o></div><script>
+window.onerror=e=>fetch('/err.txt',{method:'POST',body:String(e)});window.onunhandledrejection=e=>fetch('/err.txt',{method:'POST',body:String(e.reason)});(async()=>{for(const f of ['milk','coral','glass']){
+const im=new Image();im.src=`mark-${f}.webp`;await im.decode();const w=360,h=Math.round(im.height*w/im.width)+8,W=w+8;
+const c=document.createElement('canvas');c.width=W;c.height=h;const g=c.getContext('2d');g.drawImage(im,4,4,w,h-8);const d=g.getImageData(0,0,W,h).data;
+const m=new Uint8Array(W*h);for(let i=0;i<W*h;i++)m[i]=d[i*4+3]>(f=='glass'?60:128);
+let u=new Float32Array(W*h);for(let k=0;k<3000;k++)for(let y=1;y<h-1;y++)for(let x=1+((y+k)&1);x<W-1;x+=2){const i=y*W+x;if(m[i])u[i]+=1.8*((u[i-1]+u[i+1]+u[i-W]+u[i+W]+1)/4-u[i]);}
+const H=u.map(v=>Math.sqrt(Math.max(0,v)*2)*1.3);
+const N=128,acc=new Float32Array(N*N*4);
+for(let y=2;y<h-2;y++)for(let x=2;x<W-2;x++){const i=y*W+x;if(!m[i]||!m[i-2]||!m[i+2]||!m[i-2*W]||!m[i+2*W])continue;const gx=(H[i+1]-H[i-1])/2,gy=(H[i+W]-H[i-W])/2,k=1/Math.hypot(gx,gy,1),nx=-gx*k,ny=-gy*k;
+ const cx=Math.round((nx*.5+.5)*(N-1)),cy=Math.round((ny*.5+.5)*(N-1));for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++){const X=cx+a,Y=cy+b;if(X<0||Y<0||X>=N||Y>=N)continue;const e=Math.exp(-(a*a+b*b)/2.2)+1e-5,j=(Y*N+X)*4,al=f=='glass'?1:1;acc[j]+=d[i*4]*e;acc[j+1]+=d[i*4+1]*e;acc[j+2]+=d[i*4+2]*e;acc[j+3]+=e;}}
+const q=document.createElement('canvas');q.width=q.height=N;window.CAPS=window.CAPS||{};const G=q.getContext('2d'),I=G.createImageData(N,N);for(let j=0;j<N*N;j++){const s=acc[j*4+3]||1;for(let k=0;k<3;k++)I.data[j*4+k]=acc[j*4+k]/s;I.data[j*4+3]=acc[j*4+3]>0?255:0;}
+ {let a=new Float32Array(N*N*4);for(let j=0;j<N*N;j++){const ok=acc[j*4+3]>.02;for(let k=0;k<3;k++)a[j*4+k]=ok?I.data[j*4+k]:0;a[j*4+3]=ok?1:0;}
+  const out=new Float32Array(N*N*3);for(let Y=0;Y<N;Y++)for(let X=0;X<N;X++){let r=0,gg=0,b=0,w2=0;let R=X/(N-1)*2-1,S=Y/(N-1)*2-1,L=Math.hypot(R,S);let px=X,py=Y;if(L>.95){px=(R/L*.95*.5+.5)*(N-1);py=(S/L*.95*.5+.5)*(N-1);}
+  for(let s2 of [1.7,6]){for(let A=-14;A<=14;A++)for(let B=-14;B<=14;B++){const xx=Math.round(px)+A,yy=Math.round(py)+B;if(xx<0||yy<0||xx>=N||yy>=N)continue;const j=(yy*N+xx)*4,e=Math.exp(-(A*A+B*B)/(2*s2*s2))*a[j+3];r+=a[j]*e;gg+=a[j+1]*e;b+=a[j+2]*e;w2+=e;}if(w2>.5)break;}
+  const o3=(Y*N+X)*4;I.data[o3]=r/w2;I.data[o3+1]=gg/w2;I.data[o3+2]=b/w2;I.data[o3+3]=255;}}
+G.putImageData(I,0,0);q.style.width='420px';o.append(q);}
+const at=document.createElement('canvas');at.width=384;at.height=128;[...o.children].forEach((c,i)=>at.getContext('2d').drawImage(c,i*128,0));const p=document.createElement('pre');p.id='out';p.textContent=at.toDataURL('image/webp',.92);document.body.append(p);await new Promise(r=>at.toBlob(b=>fetch('/caps.webp',{method:'POST',body:b}).then(r),'image/webp',.92))})()</script>

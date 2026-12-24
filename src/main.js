@@ -2,6 +2,7 @@
 // which (with three.js) is loaded on demand so the first screen doesn't wait for it.
 import Lenis from "lenis";
 import { intro } from "./intro.js";
+import { skin } from "./skin.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -36,7 +37,7 @@ PROJECTS.forEach((p, i) => {
   }).join("");
   a.innerHTML = `
     <div class="project-media" style="--bgA:${p.bg[0]}">${p.media
-      ? `<div class="shot"><img src="${p.media.poster}" alt="" loading="lazy" /><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" src="${p.media.video}"></video></div>`
+      ? `<div class="shot"><img src="${p.media.poster}" alt="" loading="lazy" /><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" src="${p.media.video}"></video></div>${p.tag ? `<span class="tag-pill">${p.tag}</span>` : ""}`
       : `<div class="fallback"><img src="${p.mark}" alt="" /></div>`}</div>
     <div class="project-foot">
       <div class="line-1">${p.placeholder ? `<span class="ph">placeholder</span>` : ""}<span class="tags" data-text="${p.tags}"></span></div>
@@ -91,11 +92,13 @@ $(".sound").addEventListener("click", () => Sound.toggle());
 
 /* ================================================================== cursor */
 const cur = $(".cursor"), curLabel = $(".cursor span"), nav = $(".nav");
+const light = { x: -0.2, y: 0.3 };                                     // the one light: logo and materials both read it
 const mouse = { x: vw / 2, y: vh / 2, sx: vw / 2, sy: vh / 2, on: 0 };
 addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = e.pointerType === "mouse" ? 1 : 0; }, { passive: true });
 document.addEventListener("pointerleave", () => (mouse.on = 0));
 document.addEventListener("pointerover", (e) => {
   const h = e.target.closest("[data-cursor]");
+  cur.classList.toggle("hide", !!e.target.closest(".pill, .blob-btn"));      // these light up themselves; never cover their label
   cur.classList.toggle("big", !!h); curLabel.textContent = h ? h.dataset.cursor : "";
   if (h && h !== Sound.lastHover) { Sound.blip(480 + Math.random() * 200, 0.03); Sound.lastHover = h; }
   if (!h) Sound.lastHover = null;
@@ -118,6 +121,7 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
 const canvas = $("#gl");
 const webglOK = () => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } };
 const useGL = webglOK() && !reduce && !/[?&]nogl/.test(location.search);   // ?nogl previews the fallback
+let mat = null;                                                         // the materials (src/skin.js); null = CSS fallback
 let gl = null;                                                          // set only once WebGL is fully ready; until then the DOM fallback shows
 
 /* ================================================================== manifesto words */
@@ -226,13 +230,19 @@ addEventListener("popstate", () => {                                   // browse
 /* ================================================================== strike */
 const strikeSec = $(".strike"), track = $(".track"), notes = $$(".note"), bar = $(".progress i");
 const struck = notes.map(() => false);
+// a line of glass pulled across the words: it follows a loose curve and is a little fatter where the hand is
+const strikeLine = (it, i, k) => {
+  k = Math.round(k * 200) / 200; if (it.k === k && it.kw === it.w) return; it.k = k; it.kw = it.w; const pts = [];
+  if (k > 0) for (let j = 0; j <= 18; j++) { const t = (j / 18) * k, bow = [-1, 1, -1, 1][i % 4]; pts.push(-8 + t * (it.w + 16), it.h * (0.56 + bow * 0.16 * Math.sin(t * Math.PI) + 0.05 * Math.sin(t * 9 + i)), it.h * 0.115 * (0.75 + 0.35 * Math.sin(t * 5 + i) ** 2) + (j > 16 ? 1.2 : 0)); }
+  mat.M.set(it, { pts });
+};
 
 /* ================================================================== services: the thread
    A curve is built through every badge (on resize). On scroll its tip follows a line at 80% of the screen
    height, and each service springs in once the tip passes its badge. Pure rAF + stroke-dashoffset. */
-const threads = $(".threads"), threadSvg = $(".thread"), threadLine = $(".thread-line"), threadGhost = $(".thread-ghost");
+const threads = $(".threads"), threadSvg = $(".thread"), threadLine = $(".thread-line"), streamBox = $(".stream"), streamCv = $(".stream canvas");
 const svcs = $$(".svc"), svcBadges = svcs.map((el) => $(".svc-badge", el));
-let threadLUT = [], threadH = 1, svcAt = [];
+let threadLUT = [], threadH = 1, svcAt = [], pour = [], pools = [], streamUp = 0, streamKey = "";
 const buildThread = () => {
   const box = threads.getBoundingClientRect(), w = box.width, h = threads.offsetHeight;
   threadH = h; threadSvg.setAttribute("viewBox", `0 0 ${w} ${h}`);
@@ -242,34 +252,63 @@ const buildThread = () => {
   // the next badge, so it never runs through a heading. On phones the badges share a column: a straight run.
   const rows = svcs.map((el) => { const r = el.getBoundingClientRect(); return [r.top - box.top, r.bottom - box.top]; });
   const [x0] = pts[0];
-  let d = `M ${x0} 0 L ${x0} ${pts[0][1]}`;
+  streamUp = w > 700 ? threads.offsetTop : 30;                           // desktop: it pours in from the top edge of the section
+  let d = `M ${x0} ${-streamUp} L ${x0} ${pts[0][1]}`;
   for (let i = 1; i < pts.length; i++) {
-    const [x1] = pts[i - 1], [x2, y2] = pts[i], gap = (rows[i - 1][1] + rows[i][0]) / 2;
-    d += ` C ${x1} ${gap}, ${x2} ${gap}, ${x2} ${y2}`;
+    const [x1] = pts[i - 1], [x2, y2] = pts[i], a = rows[i - 1][1] + 8, b = Math.min(rows[i][0], y2), g = b - a;
+    d += ` L ${x1} ${a} C ${x1} ${a + g * 0.85}, ${x2} ${a + g * 0.15}, ${x2} ${b} L ${x2} ${y2}`;
   }
   const [xl, yl] = pts[pts.length - 1];
-  d += ` L ${xl} ${Math.max(yl, h)}`;
-  threadLine.setAttribute("d", d); threadGhost.setAttribute("d", d);
+  const tail = parseFloat(getComputedStyle(threads.parentElement).paddingBottom) || 0;
+  d += ` L ${xl} ${Math.max(yl, h) + tail}`;                            // and runs on under the next sheet
+  threadH = h + tail; streamBox.style.top = -streamUp + "px"; streamBox.style.bottom = -tail + "px";
+  threadLine.setAttribute("d", d);
   // y -> share of the length, sampled once so the scroll handler never measures the path
   const len = threadLine.getTotalLength(), N = 240; threadLUT = [];
   for (let k = 0; k <= N; k++) { const pt = threadLine.getPointAtLength((k / N) * len); threadLUT.push([pt.y, k / N]); }
   for (let k = 1; k <= N; k++) threadLUT[k][0] = Math.max(threadLUT[k][0], threadLUT[k - 1][0]);   // keep it monotonic
   svcAt = pts.map(([, y]) => y);
+  const R = w > 700 ? 9.5 : 6, count = Math.ceil(len / 16); pour = [];
+  for (let k = 0; k <= count; k++) { const pt = threadLine.getPointAtLength((k / count) * len); pour.push([pt.x, Math.max(pt.y, k ? pour[k - 1][1] : -1e9), R * (1 + 0.24 * Math.sin(k * 0.21) + 0.12 * Math.sin(k * 0.53 + 1))]); }
+  for (let n = 0; n < 9; n++) pour = pour.map((p, k) => (k && k < pour.length - 1 ? [(pour[k - 1][0] + p[0] * 2 + pour[k + 1][0]) / 4, (pour[k - 1][1] + p[1] * 2 + pour[k + 1][1]) / 4, p[2]] : p));   // liquid has no elbows
+  streamKey = "";
+  pools = pts.map(([x, y], i) => ({ x, y, r: svcBadges[i].offsetWidth / 2 + 3, s: pools[i]?.s ?? 0, v: 0 }));
 };
 const threadAtY = (y) => {
-  if (y <= 0) return 0; if (y >= threadH) return 1;
+  if (y <= -streamUp) return 0; if (y >= threadH) return 1;
   let lo = 0, hi = threadLUT.length - 1;
   while (hi - lo > 1) { const m = (lo + hi) >> 1; threadLUT[m][0] < y ? (lo = m) : (hi = m); }
   const [y0, p0] = threadLUT[lo], [y1, p1] = threadLUT[hi];
   return y1 > y0 ? p0 + (p1 - p0) * (y - y0) / (y1 - y0) : p1;
 };
 let threadShown = -1;
-const stepThread = () => {
+// the milk: everything already poured, a fat drop at the tip, and a pool that swells round each badge it reaches
+const drawStream = (r, tipY, dt) => {
+  let moving = 0;
+  pools.forEach((q, i) => {
+    const to = tipY >= svcAt[i] - 4 ? 1 : 0;
+    if (reduce) q.s = to; else { q.v += (to - q.s) * 190 * dt; q.v *= Math.exp(-13 * dt); q.s += q.v * dt; }
+    moving += Math.abs(q.v) + Math.abs(to - q.s);
+  });
+  const c = streamCv.getBoundingClientRect(), top = c.top - r.top, L = mat.M.lightAt(vw / 2, vh / 2, light);
+  const key = [top.toFixed(1), tipY.toFixed(1), c.width, Math.round(L[0] * 40), Math.round(L[1] * 40), moving > 0.004 ? performance.now() : 0].join();
+  if (key === streamKey) return; streamKey = key;
+  const P = [], tip = Math.min(tipY, threadH);
+  for (let k = 0; k < pour.length; k++) {
+    const [x, y, w] = pour[k], thin = 0.62 + 0.38 * clamp((tip - y) / 150);
+    if (y > tip) { const [ax, ay] = pour[k - 1] || pour[0], t = y > ay ? clamp((tip - ay) / (y - ay)) : 1; if (k) P.push(ax + (x - ax) * t, ay + (y - ay) * t, w * 0.7); break; }
+    P.push(x, y, w * thin);
+  }
+  const n = P.length, drop = n && tip < threadH ? [[P[n - 3], P[n - 2], P[n - 1] * 2.1]] : [];
+  mat.M.drawStream(P, [...pools.map((q) => [q.x, q.y, q.r * Math.max(0, q.s)]), ...drop], top, c.width, c.height, reduce ? [0, 0] : L);
+};
+const stepThread = (dt) => {
   const r = threads.getBoundingClientRect();
   if (r.bottom < -vh || r.top > vh * 2) return;                          // far off screen: nothing to do
   const tipY = reduce ? threadH : vh * 0.8 - r.top;
   const p = threadAtY(tipY);
   if (Math.abs(p - threadShown) > 0.0005) { threadLine.style.strokeDashoffset = (1 - p).toFixed(4); threadShown = p; }
+  if (mat) drawStream(r, tipY, dt);
   svcs.forEach((el, i) => {
     const on = tipY >= svcAt[i] - 4;
     if (on !== el.classList.contains("service-visible")) { el.classList.toggle("service-visible", on); if (on) Sound.pop(1.2); }
@@ -286,37 +325,27 @@ else new IntersectionObserver(([e]) => { e.isIntersecting ? heroVideo.play().cat
 /* ================================================================== process, marquee, cta */
 const cards = $$(".card");
 const rows = [$(".mrow.one"), $(".mrow.two")];
-rows[0].innerHTML = Array(6).fill(`<span>go off script</span><b></b>`).join("");
-rows[1].innerHTML = Array(6).fill(`<span>off skript</span><b></b>`).join("");
+rows[0].innerHTML = Array(6).fill(`<span><i class="mw">go off script</i></span><b></b>`).join("");
+rows[1].innerHTML = Array(6).fill(`<span><i class="mw">off skript</i></span><b></b>`).join("");
 const mq = [{ x: 0, dir: -1 }, { x: -200, dir: 1 }];
-const btn = $("#startBtn"), blobPath = $("#startBtn path");
-const blob = (t, amp) => {
-  const n = 8, pts = [];
-  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, r = 88 + Math.sin(t * 1.3 + i * 1.9) * amp + Math.cos(t * 0.9 + i * 2.7) * amp * 0.6; pts.push([100 + Math.cos(a) * r, 100 + Math.sin(a) * r]); }
-  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-  for (let i = 0; i < n; i++) {
-    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
-    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
-  }
-  return d + "Z";
-};
-let btnHover = 0, btnAmp = 6;
+const btn = $("#startBtn");
+let btnHover = 0, btnAmp = 4;
 btn.addEventListener("pointerenter", () => (btnHover = 1));
 btn.addEventListener("pointerleave", () => (btnHover = 0));
 
 /* scribble transition (round strokes only) */
-const scribble = $(".scribble path"), toast = $(".toast");
+const scribble = $(".scribble"), toast = $(".toast");
 const animate = (dur, fn) => new Promise((res) => { const t0 = performance.now(); const f = (now) => { const k = clamp((now - t0) / (dur * 1000)); fn(k); k < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
 const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 btn.addEventListener("click", async (e) => {
   e.preventDefault(); if (btn.busy) return; btn.busy = true;
   Sound.swoosh(0.6, 300, 2600);
   $(".scribble").classList.add("on");
-  if (!reduce) await animate(0.65, (k) => (scribble.style.strokeDashoffset = 1 - ease(k)));
+  if (!reduce) await animate(0.65, (k) => (scribble.style.setProperty("--off", 1 - ease(k))));
   toast.classList.add("show");
   location.href = btn.href;                                           // opens their mail app
-  if (!reduce) await animate(0.65, (k) => (scribble.style.strokeDashoffset = -ease(k)));
-  scribble.style.strokeDashoffset = 1;
+  if (!reduce) await animate(0.65, (k) => (scribble.style.setProperty("--off", -ease(k))));
+  scribble.style.setProperty("--off", 1);
   $(".scribble").classList.remove("on");
   setTimeout(() => toast.classList.remove("show"), 4000);
   btn.busy = false;
@@ -344,6 +373,10 @@ const frame = (now) => {
   mouse.sx = lerp(mouse.sx, mouse.x, 0.2); mouse.sy = lerp(mouse.sy, mouse.y, 0.2);
   cur.style.transform = `translate(${mouse.sx}px, ${mouse.sy}px)`;
 
+  // the light leans toward the pointer and rests when there isn't one (so an idle page redraws nothing)
+  light.x = lerp(light.x, mouse.on ? (mouse.x / vw) * 2 - 1 : -0.2, 0.06);
+  light.y = lerp(light.y, mouse.on ? 1 - (mouse.y / vh) * 2 : 0.3, 0.06);
+
   // theme: which section is under the nav (pills) and under the middle (GL trail)
   let navTh = "dark", midTh = "dark";
   for (const s of sections) {
@@ -351,7 +384,8 @@ const frame = (now) => {
     if (r.top <= 40 && r.bottom > 40) navTh = s.theme;
     if (r.top <= vh * 0.5 && r.bottom > vh * 0.5) midTh = s.theme;
   }
-  nav.classList.toggle("light", navTh === "light" || navTh === "coral");
+  nav.classList.toggle("light", navTh === "light");
+  if (mat) for (const it of mat.nav) mat.M.set(it, { dark: navTh === "light" ? 0 : 1 });
 
   // hero: the lockup lifts and shrinks away as you leave
   const hp = clamp(sy / vh);
@@ -375,11 +409,11 @@ const frame = (now) => {
   {
     const r = strikeSec.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh));
     track.style.transform = `translateX(${-p * (track.scrollWidth - vw)}px)`;
-    bar.style.transform = `scaleX(${p})`;
+    if (mat) mat.M.set(mat.bar, { fill: Math.round(p * 1000) / 1000 }); else bar.style.transform = `scaleX(${p})`;
     notes.forEach((n, i) => {
       const nr = n.getBoundingClientRect(), k = clamp((vw * 0.82 - (nr.left + nr.width / 2)) / (vw * 0.32));
       const path = $(".old-wrap path", n), neu = $(".new", n), kk = clamp(k / 0.55);
-      path.style.strokeDashoffset = (1 - kk).toFixed(3); path.style.opacity = kk > 0 ? 1 : 0;
+      if (mat) strikeLine(mat.strikes[i], i, kk); else { path.style.strokeDashoffset = (1 - kk).toFixed(3); path.style.opacity = kk > 0 ? 1 : 0; }
       const q = easeOut(clamp((k - 0.5) / 0.5));
       neu.style.opacity = q.toFixed(3); neu.style.transform = `translateY(${(1 - q) * 30}px) rotate(${-3 + q * 3}deg)`;
       if (k > 0.05 && !struck[i]) { struck[i] = true; Sound.swoosh(0.25, 1800, 3200, 0.08); } if (k <= 0) struck[i] = false;
@@ -387,7 +421,7 @@ const frame = (now) => {
   }
 
   typeStep(dt);
-  stepThread();
+  stepThread(dt);
 
   cards.forEach((c, i) => {
     const next = cards[i + 1]; if (!next) return;
@@ -404,11 +438,11 @@ const frame = (now) => {
     el.style.transform = `translateX(${m.x}px) skewX(${clamp(-vel * 0.25, -8, 8)}deg)`;
   });
 
-  btnAmp = lerp(btnAmp, btnHover ? 13 : 6, 0.08);
-  blobPath.setAttribute("d", blob(now / 1000 * (btnHover ? 2.2 : 1), btnAmp));
+  btnAmp = lerp(btnAmp, btnHover ? 7.5 : 4, 0.08); if (mat) mat.drop.wob = btnAmp;
   { const r = btn.getBoundingClientRect(), dx = mouse.sx - (r.left + r.width / 2), dy = mouse.sy - (r.top + r.height / 2), pull = touch ? 0 : clamp(1 - Math.hypot(dx, dy) / 260) * 0.35; btn.style.transform = `translate(${dx * pull}px, ${dy * pull}px)`; }
 
-  if (gl) { gl.setMouse(mouse.x, mouse.y, mouse.on); gl.update(dt, { scrollVel: vel, dark: midTh === "dark" ? 1 : 0 }); }
+  mat?.M.update(dt, light, reduce);
+  if (gl) { gl.setMouse(mouse.x, mouse.y, mouse.on); gl.update(dt, { light, scrollVel: vel, dark: midTh === "dark" ? 1 : 0 }); }
   requestAnimationFrame(frame);
 };
 
@@ -432,6 +466,7 @@ const boot = async () => {
   if (!useGL) pAssets = 1;
   glReady.then(() => (pAssets = 1));
   document.fonts.ready.then(() => (pFonts = 1));
+  if (!/[?&]nogl/.test(location.search)) document.fonts.ready.then(() => skin({ projects: PROJECTS })).then((s) => { mat = s; window.__os.mat = s; }).catch((e) => console.warn("materials off:", e));
   const t0 = performance.now(), CAP = 2200;                           // the loader never holds the door longer than this
   await new Promise((res) => {
     const tick = () => {

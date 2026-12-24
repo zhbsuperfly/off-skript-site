@@ -24,7 +24,7 @@
 <body class="loading">
   <a href="#manifesto" class="skip">skip to content</a>
   <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="cursor" aria-hidden="true"><span></span></div>
+  <div class="cursor" aria-hidden="true"><div class="bead"></div><span></span></div>
 
   <!-- loader: the os mark is drawn as line art over the hero mark's spot (src/intro.js), with an honest count
        underneath, then it pours solid and hands over to the hero -->
@@ -33,7 +33,7 @@
   </div>
 
   <nav class="nav" aria-label="Main">
-    <a href="#top" class="pill logo-pill" data-cursor="hi!"><img src="/brand/mark-milk.webp" alt="" class="logo-mark" /><span>off skript</span></a>
+    <a href="#top" class="pill logo-pill" data-cursor="hi!"><img src="/brand/mark-milk.webp" alt="" class="logo-mark on-dark" /><img src="/brand/mark-glass.webp" alt="" class="logo-mark on-light" /><span>off skript</span></a>
     <div class="nav-links">
       <a href="#work" class="pill ghost hide-m" data-cursor="look">work</a>
       <a href="#strike" class="pill ghost hide-m" data-cursor="read">approach</a>
@@ -95,7 +95,7 @@
     <!-- SELECTED WORK (Lusion-style grid, our build) -->
     <section class="sheet work" id="work" data-theme="light">
       <div class="work-head">
-        <h2 class="work-title" aria-label="selected work"><span class="split">selected work</span><span class="work-count" aria-hidden="true"></span></h2>
+        <h2 class="work-title" aria-label="selected work"><span class="split">selected</span> <em>work</em><span class="work-count" aria-hidden="true"></span></h2>
         <p class="work-note">an unsolicited concept we made end to end. client work lands here next.</p>
       </div>
       <div class="project-list"></div>
@@ -107,29 +107,30 @@
         <h2>what we <em>make</em></h2>
         <p>five things, all pointed at one job: getting your launch seen and sold.</p>
       </div>
-      <!-- a thread draws itself down the section as you scroll (src/main.js builds it through each badge);
-           each service springs in as the thread reaches it -->
+      <!-- milk pours down the section as you scroll and pools round each badge (path: src/main.js, look: src/material.js);
+           each service springs in as the milk reaches it. The svg line is the no-WebGL fallback -->
       <div class="threads">
-        <svg class="thread" aria-hidden="true"><path class="thread-ghost" /><path class="thread-line" pathLength="1" /></svg>
+        <div class="stream" aria-hidden="true"><canvas></canvas></div>
+        <svg class="thread" aria-hidden="true"><path class="thread-line" pathLength="1" /></svg>
         <ol class="svc-list">
           <li class="svc" style="--tilt:-3deg">
-                        <span class="svc-badge b-coral" aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="4" /><path d="M3.5 9 H 20.5" /><circle cx="6.6" cy="6.8" r=".4" /><circle cx="8.8" cy="6.8" r=".4" /><path d="M7.5 13.5 H 13 M7.5 16 H 11" /></svg></span></span>
+            <span class="svc-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="4" /><path d="M3.5 9 H 20.5" /><circle cx="6.6" cy="6.8" r=".4" /><circle cx="8.8" cy="6.8" r=".4" /><path d="M7.5 13.5 H 13 M7.5 16 H 11" /></svg></span></span>
             <div class="svc-body"><span class="svc-num">01</span><h3 class="svc-name">landing pages</h3><p class="svc-pill">one page built to sell the launch, not just to look good.</p></div>
           </li>
           <li class="svc" style="--tilt:4deg">
-                        <span class="svc-badge b-lime" aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4.5" /><path d="M10.2 9.4 L 14.6 12 L 10.2 14.6 Z" /></svg></span></span>
+            <span class="svc-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4.5" /><path d="M10.2 9.4 L 14.6 12 L 10.2 14.6 Z" /></svg></span></span>
             <div class="svc-body"><span class="svc-num">02</span><h3 class="svc-name">video ads</h3><p class="svc-pill">short ads made for the feed, directed by people.</p></div>
           </li>
           <li class="svc" style="--tilt:-3deg">
-                        <span class="svc-badge b-milk" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 3.5 H 16 Q 17 3.5 17 4.5 V 6 Q 17 7 16.4 7.6 L 16 8 V 19.5 Q 16 20.5 15 20.5 H 9 Q 8 20.5 8 19.5 V 8 L 7.6 7.6 Q 7 7 7 6 V 4.5 Q 7 3.5 8 3.5 Z" /><path d="M8 11 H 16 M8 16 H 16" /></svg></span></span>
+            <span class="svc-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 3.5 H 16 Q 17 3.5 17 4.5 V 6 Q 17 7 16.4 7.6 L 16 8 V 19.5 Q 16 20.5 15 20.5 H 9 Q 8 20.5 8 19.5 V 8 L 7.6 7.6 Q 7 7 7 6 V 4.5 Q 7 3.5 8 3.5 Z" /><path d="M8 11 H 16 M8 16 H 16" /></svg></span></span>
             <div class="svc-body"><span class="svc-num">03</span><h3 class="svc-name">product films</h3><p class="svc-pill">your product, lit and moving, before the first batch ships.</p></div>
           </li>
           <li class="svc" style="--tilt:4deg">
-                        <span class="svc-badge b-coral" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M4 10.5 Q 4 9.5 5 9.5 H 8 L 16 5 Q 17 4.6 17 5.6 V 18.4 Q 17 19.4 16 19 L 8 14.5 H 5 Q 4 14.5 4 13.5 Z" /><path d="M8 14.5 L 9.4 19 M19.5 9.5 Q 21 12 19.5 14.5" /></svg></span></span>
+            <span class="svc-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M4 10.5 Q 4 9.5 5 9.5 H 8 L 16 5 Q 17 4.6 17 5.6 V 18.4 Q 17 19.4 16 19 L 8 14.5 H 5 Q 4 14.5 4 13.5 Z" /><path d="M8 14.5 L 9.4 19 M19.5 9.5 Q 21 12 19.5 14.5" /></svg></span></span>
             <div class="svc-body"><span class="svc-num">04</span><h3 class="svc-name">launch campaigns</h3><p class="svc-pill">one idea that ties the page, the ads and the posts together.</p></div>
           </li>
           <li class="svc" style="--tilt:-3deg">
-                        <span class="svc-badge b-lime" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M14.5 5.5 L 18.5 9.5 L 9 19 L 4.5 19.5 L 5 15 Z" /><path d="M12.5 7.5 L 16.5 11.5" /></svg></span></span>
+            <span class="svc-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M14.5 5.5 L 18.5 9.5 L 9 19 L 4.5 19.5 L 5 15 Z" /><path d="M12.5 7.5 L 16.5 11.5" /></svg></span></span>
             <div class="svc-body"><span class="svc-num">05</span><h3 class="svc-name">conversion copy</h3><p class="svc-pill">words that earn the click, in your voice.</p></div>
           </li>
         </ol>
@@ -151,7 +152,7 @@
     </section>
 
     <!-- MARQUEE -->
-    <section class="sheet marquee" data-theme="coral" aria-hidden="true">
+    <section class="sheet marquee" data-theme="dark" aria-hidden="true">
       <div class="mrow one"></div>
       <div class="mrow two"></div>
     </section>
@@ -164,7 +165,6 @@
       <h2>got a script?<br />let's go <span class="off">off</span> it.</h2>
       <a href="mailto:zach@offskript.studio" class="cta-email" data-cursor="mail">zach@offskript.studio</a>
       <a href="mailto:zach@offskript.studio?subject=New%20project" class="blob-btn" id="startBtn" data-cursor="go!">
-        <svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><path d="" /></svg>
         <span>start a project</span>
       </a>
     </section>
@@ -188,7 +188,7 @@
   <div class="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
     <button class="pill solid case-close" data-cursor="back">close</button>
     <div class="case-inner">
-      <span class="label case-tag">case study</span>
+      <span class="label"><span class="case-tag">case study</span></span>
       <h2 id="caseTitle" class="case-title"></h2>
       <p class="case-meta"></p>
       <p class="case-copy">this is where the story goes: the brief, the script everyone expected, the line we struck and what we made instead. send the real project and it drops straight in.</p>
@@ -201,6 +201,9 @@
 
   <svg class="scribble" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
     <path d="M-80 120 C 200 40, 420 260, 700 120 S 1100 60, 1080 260 C 900 300, 300 260, -60 380 S 400 560, 1080 470 C 1000 620, 200 560, -60 700 S 600 860, 1080 760 C 900 900, 300 880, -80 980" pathLength="1" />
+    <path class="s2" d="M-80 120 C 200 40, 420 260, 700 120 S 1100 60, 1080 260 C 900 300, 300 260, -60 380 S 400 560, 1080 470 C 1000 620, 200 560, -60 700 S 600 860, 1080 760 C 900 900, 300 880, -80 980" pathLength="1" />
+    <path class="s4" d="M-80 120 C 200 40, 420 260, 700 120 S 1100 60, 1080 260 C 900 300, 300 260, -60 380 S 400 560, 1080 470 C 1000 620, 200 560, -60 700 S 600 860, 1080 760 C 900 900, 300 880, -80 980" pathLength="1" />
+    <path class="s3" d="M-80 120 C 200 40, 420 260, 700 120 S 1100 60, 1080 260 C 900 300, 300 260, -60 380 S 400 560, 1080 470 C 1000 620, 200 560, -60 700 S 600 860, 1080 760 C 900 900, 300 880, -80 980" pathLength="1" />
   </svg>
   <div class="toast" role="status">opening your email… or write to <a href="mailto:zach@offskript.studio">zach@offskript.studio</a></div>
 
