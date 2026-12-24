@@ -2,7 +2,7 @@
 // Bakes lettering into maps for src/material.js: red + green = surface direction, blue = distance to the edge.
 // Each word is inflated like a balloon (Poisson), so strokes come out round, the way the logo is.
 const WORDS = [["script", "italic", 560, -0.025], ["make", "italic", 560, -0.025], ["off script", "italic", 560, -0.025], ["off", "italic", 560, -0.025], ["work", "italic", 560, -0.04],
-  ["go off script", "normal", 600, -0.03], ["off skript", "italic", 600, -0.03]];
+  ["go off script", "normal", 600, -0.03], ["off skript", "italic", 600, -0.03], ["rewatch.", "italic", 560, -0.02], ["person.", "italic", 560, -0.02], ["cast.", "italic", 560, -0.02], ["rules.", "italic", 560, -0.02], ["studio.", "italic", 560, -0.02]];
 const PAD = 0.42, EM = 176, S = 2;                       // pad in em, output px per em, supersampling
 const uri = async (u) => new Promise(async (r) => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(await (await fetch(u)).blob()); });
 function edt(d, w, h) { const INF = 1e12, pass = (n, get, set) => { const f = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1); for (let i = 0; i < n; i++) f[i] = get(i); let k = 0; z[0] = -INF; z[1] = INF;

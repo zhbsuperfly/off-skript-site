@@ -21,13 +21,14 @@ export async function skin({ projects }) {
   $$(".tag-pill").forEach((el) => add(el, { mat: "milk", shadow: 7, b: 15 }));
   $$(".toast").forEach((el) => add(el, { mat: "milk", shadow: 10, b: 20 }));
 
-  M.stream(document.querySelector(".stream canvas"));                    // path and progress come from main.js
+  const st = document.querySelector(".stream canvas"); if (st) M.stream(st);   // path and progress come from main.js
 
   // the hero design agent: a liquid arrow and tag, and a glass palette with three finish orbs
   const ARROW = [7, 6, 0, 7, 37, 0, 15.5, 29.5, 0, 30, 28.5, 0, 7, 6, 0].map((v, i) => (i % 3 === 2 ? 5.2 : v));
+  parts.tags = [];
   $$(".crew-c").forEach((c) => { const m = c.dataset.m;
     add(c.querySelector(".crew-arrow"), { mat: m, shape: 1, pts: ARROW, blobs: [[13, 23, 7.5]], shadow: 5, pad: 14, calm: 0.4 });
-    add(c.querySelector(".crew-tag"), { mat: m, b: 13, shadow: 6, calm: 0.6 }); });
+    parts.tags.push(add(c.querySelector(".crew-tag"), { mat: c.dataset.tag || m, hover: c.dataset.to || null, b: 13, shadow: 6, calm: 0.6 })); });
   $$(".crew-pal").forEach((el) => add(el, { mat: "glass", b: 14, shadow: 10 }));
   $$(".crew-pal i").forEach((el) => add(el, { mat: el.dataset.fin, shadow: 4, calm: 0.3 }));
   $$(".hl-old").forEach((el) => (parts.heroStrike = add(el, { mat: "coral", shape: 1, over: true, shadow: 4, pad: 26, pts: [] })));
@@ -54,15 +55,27 @@ export async function skin({ projects }) {
   parts.pours = $$(".pour-c").map((c) => M.stream(c, { mat: c.dataset.mat, dark: c.dataset.mat === "milk" ? 1 : 0, whole: true, seed: 11, live: c.dataset.mat === "milk" }));
   parts.orbs = $$(".num").map((el, i) => add(el, { mat: "glass", shadow: 14, level: [0.24, 0.47, 0.7, 0.96][i] ?? 0.5, live: true, dmax: 1.5, seed: 3 + i * 2.1 }));
 
+  // about page: the cast cards (a glass pane over each portrait, milk stand-in figures), the struck job titles,
+  // the rules (won'ts struck in coral, wills as milk pills) and the studio facts in glass orbs that fill on scroll
+  $$(".cast-card").forEach((el, i) => add(el, { mat: "milk", r: 44, b: 40, wob: 3, shadow: 24, seed: 4 + i * 1.7 }));
+  $$(".cast-photo").forEach((el, i) => add(el, { mat: "glass", over: true, r: 30, b: 28, shadow: 0, seed: 8 + i }));
+  $$(".ph-head").forEach((el, i) => add(el, { mat: "milk", shape: 3, wob: 2.5, shadow: 16, b: 60, live: true, calm: 0.5, seed: 3 + i }));
+  $$(".ph-body").forEach((el, i) => add(el, { mat: "milk", b: 60, wob: 3, shadow: 16, seed: 6 + i }));
+  $$(".cast-orb").forEach((el, i) => add(el, { mat: el.dataset.fin, shadow: 6, calm: 0.4, seed: 3 + i }));
+  parts.roles = $$(".role-old").map((el, i) => add(el, { mat: "coral", shape: 1, over: true, shadow: 4, pad: 26, pts: [], seed: i + 5 }));
+  parts.wont = $$(".wont .rl").map((el, i) => add(el, { mat: "coral", shape: 1, over: true, shadow: 5, pad: 34, pts: [], seed: i + 11 }));
+  $$(".will .pl").forEach((el, i) => add(el, { mat: "milk", b: 20, shadow: 10, seed: 2 + i }));
+  parts.facts = $$(".fact-orb").map((el, i) => add(el, { mat: "glass", shadow: 16, level: 0.001, live: true, dmax: 1.5, seed: 2 + i * 1.3 }));
+
   // accent words, marquee and footage: these need a texture, fetched after everything above has painted
   const word = async (el, file, o = {}) => { const img = await M.image(`/mat/word-${file}.webp`); return add(el, { mat: "coral", shape: 2, word: { ...img, pad: 0.42 }, shadow: 7, ...o }); };
   parts.late = (async () => {
     for (const el of $$(".project-media")) { const p = projects[+el.closest(".project").dataset.index]; if (!p?.media) continue; const img = await M.image(p.media.poster); add(el, { mat: "glass", img, video: el.querySelector("video"), live: true, r: 72, b: 46, wob: 5, shadow: 30, dmax: 1.5 }); }
     for (const el of $$(".hl-new")) await word(el, "i-rewatch", { shadow: 6 });
-    for (const [s, f] of [[".work-title em", "i-work"], [".make h2 em", "i-make"], [".process h2 em", "i-off-script"], [".ol-line .hop", "i-off"], [".cta .off", "i-off"]]) for (const el of $$(s)) await word(el, f);
+    for (const [s, f] of [[".work-title em", "i-work"], [".make h2 em", "i-make"], [".process h2 em", "i-off-script"], [".ol-line .hop", "i-off"], [".cta .off", "i-off"], [".ab-title em", "i-person"], [".cast h2 em", "i-cast"], [".rules h2 em", "i-rules"], [".facts h2 em", "i-studio"]]) for (const el of $$(s)) await word(el, f);
     for (const [s, f, mat, bead] of [[".mrow.one", "n-go-off-script", "milk", "coral"], [".mrow.two", "i-off-skript", "coral", "glass"]]) {
       const twin = (els) => els.slice(1).map((e) => { const c = document.createElement("canvas"); c.className = "mat-c"; e.classList.add("mat-host"); e.prepend(c); return c; });
-      const w = $$(s + " .mw"), b = $$(s + " b");
+      const w = $$(s + " .mw"), b = $$(s + " b"); if (!w.length) continue;
       await word(w[0], f, { mat, still: true, clones: twin(w), shadow: 0, dmax: 1.25 });
       add(b[0], { mat: bead, still: true, clones: twin(b), shadow: 0, pad: 4 });
     }

@@ -18,7 +18,7 @@ in vec2 a; uniform vec4 uQuad; void main(){ gl_Position = vec4(mix(uQuad.xy, uQu
 const FRAG = /* glsl */ `
 precision highp float;
 uniform vec2 uSize, uL, uOrg, uVp; uniform float uH, uDpr, uR, uB, uMat, uMat2, uMix, uSeed, uWob, uShadow, uDark, uCalm, uLevel, uTime, uImgAsp, uEm, uSlosh, uPool;
-uniform sampler2D uCaps, uTex; uniform vec3 uPts[${MAXP}]; uniform int uN; uniform vec3 uBlob[4]; uniform int uNB;
+uniform sampler2D uCaps, uTex; uniform vec3 uPts[${MAXP}]; uniform int uN; uniform vec3 uBlob[4]; uniform int uNB; uniform float uBK;
 out vec4 o;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p), u = f*f*(3.-2.*f); return mix(mix(hash(i), hash(i+vec2(1,0)), u.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y); }
@@ -36,7 +36,7 @@ vec2 field(vec2 p){
 #elif SHAPE == 1                                 // poured line, with pools
   float d = 1e4, r = uB;
   for(int i = 0; i < uN-1; i++){ vec2 a = uPts[i].xy, pa = p-a, ba = uPts[i+1].xy-a; float h = clamp(dot(pa, ba)/max(dot(ba, ba), 1e-3), 0., 1.), rr = mix(uPts[i].z, uPts[i+1].z, h), e = length(pa-ba*h)-rr; if(e < d){ d = e; r = rr; } }
-  for(int i = 0; i < uNB; i++){ float br = uBlob[i].z; if(br < 1.) continue; float e = length(p-uBlob[i].xy)-br, k = 34., h = clamp(.5+.5*(e-d)/k, 0., 1.); d = mix(e, d, h)-k*h*(1.-h); r = mix(br, r, h); }
+  for(int i = 0; i < uNB; i++){ float br = uBlob[i].z; if(br < 1.) continue; float e = length(p-uBlob[i].xy)-br, k = uBK, h = clamp(.5+.5*(e-d)/k, 0., 1.); d = mix(e, d, h)-k*h*(1.-h); r = mix(br, r, h); }
   if(uPool > 0.){ float e = surf(p.x)-p.y, k = 26., h = clamp(.5+.5*(e-d)/k, 0., 1.); d = mix(e, d, h)-k*h*(1.-h); r = mix(30., r, h); }
   return vec2(d, r);
 #elif SHAPE == 2                                 // lettering, from a baked map
@@ -242,7 +242,7 @@ export class Material {
       if (v && v.readyState >= 2 && !v.paused && v.videoWidth) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v); it.asp = v.videoWidth / v.videoHeight; }
       gl.uniform1f(u.uImgAsp, it.asp || it.img.w / it.img.h);
     }
-    if (it.shape === 1) { const P = it.pts || [], B = it.blobs || []; gl.uniform1i(u.uN, P.length / 3); gl.uniform1i(u.uNB, B.length); if (B.length) gl.uniform3fv(u.uBlob, B.flat()); if (P.length) gl.uniform3fv(u.uPts, P); }
+    if (it.shape === 1) { const P = it.pts || [], B = it.blobs || []; gl.uniform1f(u.uBK, it.bk || 34); gl.uniform1i(u.uN, P.length / 3); gl.uniform1i(u.uNB, B.length); if (B.length) gl.uniform3fv(u.uBlob, B.flat()); if (P.length) gl.uniform3fv(u.uPts, P); }
     gl.uniform4f(u.uQuad, -1, -1, 1, 1);
     if (it.shape !== 1 || it.pts?.length) gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     this.queue.push([it.x, w, h, ...this.at, () => this._after(it, w, h)]);
@@ -260,7 +260,7 @@ export class Material {
     const d = (s.d = Math.min(this.dpr, 1.5)), pw = Math.ceil(w * d), ph = Math.ceil(h * d); if (!pw || !ph) return;
     if (s.c.width !== pw || s.c.height !== ph) { s.c.width = pw; s.c.height = ph; }
     s.w = w; s.h = h;
-    const gl = this.gl, u = this._begin(s, pw, ph, L), step = 48; gl.uniform2f(u.uSize, w, h); gl.uniform2f(u.uOrg, 0, top);
+    const gl = this.gl, u = this._begin(s, pw, ph, L), step = 48; gl.uniform1f(u.uBK, 34); gl.uniform2f(u.uSize, w, h); gl.uniform2f(u.uOrg, 0, top);
     const n = pts.length / 3; let i0 = 0;
     if (s.whole) {
       const bl = blobs.filter((b) => b[2] > 1).slice(0, 4);

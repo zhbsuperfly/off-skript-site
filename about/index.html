@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>about — the people behind off skript</title>
+  <meta name="description" content="the small team behind off skript: a creative studio for independent drinks and skincare brands." />
+  <meta name="theme-color" content="#0b0b0b" />
+  <link rel="canonical" href="https://offskript.studio/about/" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://offskript.studio/about/" />
+  <meta property="og:site_name" content="off skript" />
+  <meta property="og:title" content="about — the people behind off skript" />
+  <meta property="og:description" content="behind every cursor, a person." />
+  <meta property="og:image" content="https://offskript.studio/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- STAND-IN BUILD: team cards are placeholders until Zach sends names, roles and photos. Copy is draft (QUESTIONS.md Q10). -->
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="stylesheet" href="/src/about.css" />
+</head>
+<body class="ready about-page">
+  <a href="#cast" class="skip">skip to content</a>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"><div class="bead"></div><span></span></div>
+
+  <nav class="nav" aria-label="Main">
+    <a href="/" class="pill logo-pill" data-cursor="home"><img src="/brand/mark-milk.webp" alt="" class="logo-mark on-dark" /><img src="/brand/mark-glass.webp" alt="" class="logo-mark on-light" /><span>off skript</span></a>
+    <div class="nav-links">
+      <a href="/#work" class="pill ghost hide-m" data-cursor="look">work</a>
+      <a href="/#manifesto" class="pill ghost hide-m" data-cursor="read">approach</a>
+      <a href="/#make" class="pill ghost hide-m" data-cursor="look">services</a>
+      <a href="/about/" class="pill ghost hide-m" aria-current="page" data-cursor="hi!">about</a>
+      <button class="pill ghost sound" data-cursor="psst" aria-pressed="false"><span class="dot"></span><span class="sound-label">sound off</span></button>
+      <a href="#talk" class="pill solid" data-cursor="yes!">let's talk</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- HERO: the cursors from the home page arrive with their agent tags, tap them, and the tags soak into names -->
+    <section class="ab-hero" data-theme="dark" aria-labelledby="abTitle">
+      <div class="ab-hero-in">
+        <span class="label">about us</span>
+        <h1 id="abTitle" class="ab-title">behind every cursor,<br />a <em>person.</em></h1>
+        <p class="ab-sub">a small studio for independent drinks and skincare brands that are done reading from the script.</p>
+      </div>
+      <div class="crew ab-crew" aria-hidden="true">
+        <i class="crew-ring"></i>
+        <div class="crew-c" data-m="milk" data-tag="glass" data-to="milk"><i class="crew-arrow"></i><span class="crew-tag"><b class="t-role">design agent</b><b class="t-name">zach</b></span></div>
+        <div class="crew-c" data-m="coral" data-tag="glass" data-to="coral"><i class="crew-arrow"></i><span class="crew-tag"><b class="t-role">copy agent</b><b class="t-name">name</b></span></div>
+        <div class="crew-c" data-m="lime" data-tag="glass" data-to="lime"><i class="crew-arrow"></i><span class="crew-tag"><b class="t-role">motion agent</b><b class="t-name">name</b></span></div>
+      </div>
+    </section>
+
+    <!-- THE CAST: dealt from a deck as you scroll. Each stock title is struck in coral and the real role lands as a sticker.
+         Stand-ins: a milk figure where the portrait goes. Add a person by copying one <article>; photos go in /public/about/. -->
+    <section class="sheet cast" id="cast" data-theme="light" aria-labelledby="castTitle">
+      <div class="cast-pin">
+        <div class="sec-head">
+          <h2 id="castTitle">the <em>cast.</em></h2>
+          <p>every script comes with a cast list. here's ours, with the job titles crossed out.</p>
+        </div>
+        <div class="cast-deck">
+          <article class="cast-card" data-fin="milk">
+            <div class="cast-photo stand-in"><i class="ph-head"></i><i class="ph-body"></i><span class="ph-note">photo soon</span></div>
+            <div class="cast-meta">
+              <i class="cast-orb" data-fin="milk"></i>
+              <h3 class="cast-name">zach</h3>
+              <p class="cast-role"><span class="role-old">creative director</span><span class="role-new"><span class="stk-in" data-mat="coral">real role here</span></span></p>
+              <p class="cast-line">one honest line about zach goes here.</p>
+            </div>
+          </article>
+          <article class="cast-card" data-fin="coral">
+            <div class="cast-photo stand-in"><i class="ph-head"></i><i class="ph-body"></i><span class="ph-note">photo soon</span></div>
+            <div class="cast-meta">
+              <i class="cast-orb" data-fin="coral"></i>
+              <h3 class="cast-name">name</h3>
+              <p class="cast-role"><span class="role-old">copywriter</span><span class="role-new"><span class="stk-in" data-mat="milk">real role here</span></span></p>
+              <p class="cast-line">one honest line about them goes here.</p>
+            </div>
+          </article>
+          <article class="cast-card" data-fin="glass">
+            <div class="cast-photo stand-in"><i class="ph-head"></i><i class="ph-body"></i><span class="ph-note">photo soon</span></div>
+            <div class="cast-meta">
+              <i class="cast-orb" data-fin="glass"></i>
+              <h3 class="cast-name">name</h3>
+              <p class="cast-role"><span class="role-old">motion designer</span><span class="role-new"><span class="stk-in" data-mat="lime">real role here</span></span></p>
+              <p class="cast-line">one honest line about them goes here.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE RULES: what we won't do gets struck, what we will pours in. Draft lists (Q3, Q8, Q10). -->
+    <section class="sheet rules" id="rules" data-theme="dark" aria-labelledby="rulesTitle">
+      <div class="sec-head">
+        <h2 id="rulesTitle">the <em>rules.</em></h2>
+        <p>the short list of things we won't do, and the things we'll do instead.</p>
+      </div>
+      <div class="rules-cols">
+        <div class="rule-col">
+          <span class="label">we won't</span>
+          <ul class="wont">
+            <li><span class="rl">make a logo and leave</span></li>
+            <li><span class="rl">write a brand book nobody opens</span></li>
+            <li><span class="rl">sell you general consulting</span></li>
+            <li><span class="rl">do what worked last time</span></li>
+          </ul>
+        </div>
+        <div class="rule-col">
+          <span class="label">we will</span>
+          <ul class="will">
+            <li><span class="pl">build a page that sells the launch</span></li>
+            <li><span class="pl">make ads people rewatch</span></li>
+            <li><span class="pl">light your product and make it move</span></li>
+            <li><span class="pl">tie it all to one idea</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE STUDIO: plain facts, each in a glass orb that fills as you scroll past -->
+    <section class="sheet facts" id="studio" data-theme="light" aria-labelledby="factsTitle">
+      <div class="sec-head">
+        <h2 id="factsTitle">the <em>studio.</em></h2>
+        <p>the facts, nothing rounded up.</p>
+      </div>
+      <ul class="fact-row">
+        <li><i class="fact-orb"><b>2026</b></i><span>founded</span></li>
+        <li><i class="fact-orb"><b>city</b></i><span>where we work from</span></li>
+        <li><i class="fact-orb"><b>5–7</b></i><span>days for a launch sprint</span></li>
+        <li><i class="fact-orb"><b>2</b></i><span>things we love: drinks and skincare</span></li>
+      </ul>
+    </section>
+
+    <section class="cta" id="talk" data-theme="dark">
+      <div class="mark-slot cta-mark" data-gl="mark" data-finish="coral" data-src="/brand/mark-coral.webp">
+        <img class="fallback" src="/brand/mark-coral.webp" alt="" />
+      </div>
+      <h2>got a script?<br />let's go <span class="off">off</span> it.</h2>
+      <a href="mailto:zach@offskript.studio" class="cta-email" data-cursor="mail">zach@offskript.studio</a>
+      <a href="mailto:zach@offskript.studio?subject=New%20project" class="blob-btn" id="startBtn" data-cursor="go!">
+        <span>start a project</span>
+      </a>
+    </section>
+    <footer class="footer">
+      <img src="/brand/lockup-milk.webp" alt="off skript" class="footer-lockup" />
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/#work" class="pill ghost" data-cursor="look">work</a>
+        <a href="/#manifesto" class="pill ghost" data-cursor="read">approach</a>
+        <a href="/#make" class="pill ghost" data-cursor="look">services</a>
+        <a href="/#process" class="pill ghost" data-cursor="read">process</a>
+        <a href="/about/" class="pill ghost" data-cursor="hi!">about</a>
+      </nav>
+      <div class="footer-row">
+        <span class="pill ghost">© 2026 off skript</span>
+        <a href="mailto:zach@offskript.studio" class="pill ghost" data-cursor="mail">zach@offskript.studio</a>
+        <a href="#top" class="pill ghost" data-cursor="up">back to the top</a>
+      </div>
+    </footer>
+  </main>
+
+  <svg class="scribble" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-80 120 C 200 40, 420 260, 700 120 S 1100 60, 1080 260 C 900 300, 300 260, -60 380 S 400 560, 1080 470 C 1000 620, 200 560, -60 700 S 600 860, 1080 760 C 900 900, 300 880, -80 980" pathLength="1" />
+    <path class="s2" d="M-80 120 C 200 40, 420 260, 700 120 S 1100 60, 1080 260 C 900 300, 300 260, -60 380 S 400 560, 1080 470 C 1000 620, 200 560, -60 700 S 600 860, 1080 760 C 900 900, 300 880, -80 980" pathLength="1" />
+    <path class="s4" d="M-80 120 C 200 40, 420 260, 700 120 S 1100 60, 1080 260 C 900 300, 300 260, -60 380 S 400 560, 1080 470 C 1000 620, 200 560, -60 700 S 600 860, 1080 760 C 900 900, 300 880, -80 980" pathLength="1" />
+    <path class="s3" d="M-80 120 C 200 40, 420 260, 700 120 S 1100 60, 1080 260 C 900 300, 300 260, -60 380 S 400 560, 1080 470 C 1000 620, 200 560, -60 700 S 600 860, 1080 760 C 900 900, 300 880, -80 980" pathLength="1" />
+  </svg>
+  <div class="toast" role="status">opening your email… or write to <a href="mailto:zach@offskript.studio">zach@offskript.studio</a></div>
+
+  <script type="module" src="/src/about.js"></script>
+</body>
+</html>

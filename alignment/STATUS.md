@@ -72,9 +72,22 @@ Local page order: hero, manifesto line (manifesto and "strike the script" are no
 - **Checked:** Chrome at 1440 and 390 wide, reduced motion and no-WebGL; WebKit (Safari's engine) at desktop and iPhone 14 size; Firefox desktop. Every section holds 60 fps on Zach's Mac (materials 2 to 7.5 ms a frame, median; the milk pour about 6.5 ms). **Not checked:** a real phone.
 - **Without WebGL:** card 04 pours and fills with CSS milk, and the hero strike is a plain line.
 
+## Built locally, not deployed: the about page, "the cast" (2026-12-24)
+
+- **URL (local):** http://localhost:4320/about/ (run `npm run dev -- --port 4320`). A separate page, `about/index.html` with `src/about.js` and `src/about.css`. It reuses the material system, the sound toggle and the contact section.
+- **Hero:** "behind every cursor, a person." Three agent cursors (milk, coral, lime) fly in and tap their glass tags. Each tag soaks from glass into that person's finish and turns from the role (design agent, copy agent, motion agent) into a name.
+- **The cast:** as you scroll, three team cards are dealt from a deck and fan out (on a phone they stack in a column). On each card a stock title is struck in coral ink and the real role lands as a sticker. When real photos arrive, hovering the portrait shows a candid shot.
+- **Rules:** four "we won'ts" get struck in coral ink with small drips, and four "we wills" pop in as milk pills.
+- **Studio facts:** four glass orbs fill with coral as they arrive.
+- **Stand-ins:** the team cards are placeholders: "name", "real role here", "photo soon" and a milk figure. Only "zach" is real. The page is set to noindex and isn't in the sitemap.
+- **Heads-up:** the home nav and footer now link to `/about/`. Deploying the home page as it is would put the stand-in page live. Either fill in the team first, or I take the link out before the next deploy.
+- **Draft copy:** all the about-page copy is Claude's draft (QUESTIONS.md Q10).
+- **Checked:** Chrome at 1440 and 390 wide; WebKit (Safari's engine) at desktop and iPhone 14 size; Firefox desktop; reduced motion; no-WebGL. No console errors anywhere. 60 fps in every section, materials 2 to 4.5 ms a frame (median). **Not checked:** a real phone.
+- **Shared change:** the material shader's drip blend can now be set per object, so ink on small text gets thin drips. The home page looks the same (default 34).
+
 ## Live vs local
 
-Everything on `main` is live (last deployed 2026-12-24: lens alignment, CSS milk fallback, www redirect fix). The dashboard is local only.
+Everything on `main` is live except the about page and the nav/footer links to it (last deployed 2026-12-24: lens alignment, CSS milk fallback, www redirect fix). The dashboard is local only.
 
 ## Broken or unfinished
 
@@ -86,8 +99,8 @@ Everything on `main` is live (last deployed 2026-12-24: lens alignment, CSS milk
 
 ## Next (in order)
 
-1. Approve or rewrite the draft copy (Q9 and Q8), then a check on a real iPhone and Android phone, and the about / team page.
-1. Get the draft services copy approved or rewritten (Q8), then redeploy with the final wording.
+1. Fill in the about page (team names, roles, photos, city) and approve its copy (Q10), then deploy it.
+1. Approve or rewrite the draft copy (Q9 and Q8), redeploy with the final wording, then check on a real iPhone and Android phone.
 2. Build the offer section and swap in new copy once `/alignment/copy/` has it. The page structure is ready for this.
 3. Add the 4 real projects next to the G-Star concept (needs the assets listed below; work cards can already play video).
 4. Add social links, then analytics and a privacy note.
@@ -105,6 +118,7 @@ Everything on `main` is live (last deployed 2026-12-24: lens alignment, CSS milk
 - **Buttons:** wording for the nav button ("let's talk") and the contact section ("got a script? let's go off it.").
 
 **From Zach:**
+- **About page:** for each team member: name, real role, one honest line, and 2 photos (a portrait and a candid, at least 1200 px wide). Plus the city you work from. Photos go in `public/about/`.
 - **Project assets:** for each of the 4 projects, 1–3 images (at least 1600 px wide) or the ad videos (MP4, under about 10 MB each, or a link), plus the client's OK to show the work.
 - **Wordmark:** a decision on "Offskript" vs the current "off skript" artwork (see QUESTIONS.md).
 - **Footer:** your LinkedIn URL and any other social links.

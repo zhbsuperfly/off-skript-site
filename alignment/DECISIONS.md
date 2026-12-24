@@ -69,3 +69,7 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2026-12-24 · Zach**
 **Decision:** Deploy the material system, hero design agent, one-line manifesto, work logos and process pours now, with the hero line, card 02 tags and card 01 script lines still in draft.
 **Reason:** Zach reviewed it locally and wants it live. The copy can be swapped once approved.
+
+**2026-12-24 · Zach**
+**Decision:** Build the about page as "the cast" at `/about/`: cursors that turn into names, team cards dealt from a deck with stock titles struck out, won't/will rules, and studio facts in glass orbs. Use stand-in team cards until the real details arrive, and keep it local until then.
+**Reason:** The site is built around AI agents, so the about page shows the people behind every cursor. Same material system, no flat UI.

@@ -72,3 +72,16 @@ Claude wrote these as drafts to make the animations work. Zach deployed them bef
 3. **Card 02 (find the cliché), the tags it searches:** bold, innovative, next-level, game-changing, authentic, seamless. "game-changing" is the one it rings, and card 03 strikes the same word.
 
 Replacements need to fit their spaces: the hero line must stay on one line, script lines are about 30 characters, and tags are 1–2 words.
+
+## Q10 · @growth-lead @zach · Draft copy on the new about page (local only, not deployed)
+
+Claude built `/about/` ("the cast") with draft copy and stand-in team cards. It is not live, it's set to noindex, and it isn't in the sitemap. Please approve or rewrite:
+
+1. **Hero:** "behind every cursor, a person." Sub: "a small studio for independent drinks and skincare brands that are done reading from the script."
+2. **The cast intro:** "every script comes with a cast list. here's ours, with the job titles crossed out." Each card strikes a stock title (creative director, copywriter, motion designer are stand-ins), then puts the real role on as a sticker. Each card also has one honest line about the person.
+3. **Rules intro:** "the short list of things we won't do, and the things we'll do instead."
+   - We won't: make a logo and leave / write a brand book nobody opens / sell you general consulting / do what worked last time.
+   - We will: build a page that sells the launch / make ads people rewatch / light your product and make it move / tie it all to one idea.
+4. **Studio facts:** "the facts, nothing rounded up." 2026 (founded) / city (where we work from) / 5–7 (days for a launch sprint) / 2 (things we love: drinks and skincare). Check that "5–7 days" matches the Sprint offer.
+
+**Zach, to finish the page:** team names, real roles, one line each, and 2 photos per person (a portrait and a candid, at least 1200px wide), plus the city. Won't-lines must fit on one line (about 30 characters). Will-pills work best under 35 characters.

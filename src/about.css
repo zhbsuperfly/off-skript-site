@@ -1,0 +1,80 @@
+/* about page: the cast. Shares style.css (tokens, nav, pills, sheets, cta, footer); every object is skinned in src/skin.js.
+   The --m-* gradients here are only the no-WebGL fallback. */
+
+/* ------------------------------------------------------------------ hero: cursors that turn out to be people */
+.ab-hero { position: relative; min-height: 100svh; display: grid; align-content: center; padding: 18vh 6vw 16vh; background:
+  radial-gradient(80% 60% at 70% 30%, rgba(255, 107, 91, .10), transparent 60%), radial-gradient(70% 70% at 20% 90%, rgba(255, 255, 255, .06), transparent 60%), var(--ink); overflow: clip; }
+.ab-hero-in { position: relative; z-index: 2; display: grid; gap: 4vh; justify-items: start; max-width: 1400px; }
+.ab-title { font-size: clamp(56px, 9.6vw, 184px); line-height: .9; letter-spacing: -.03em; font-weight: 560; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.ab-title em { display: inline-block; white-space: nowrap; font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; color: var(--coral); }
+.ab-sub { max-width: 34ch; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.4; color: #cfcac2; }
+.ab-crew { z-index: 3 !important; }
+.ab-crew .crew-tag { color: var(--milk); background: var(--m-glass); transition: color .5s; }
+.ab-crew .crew-tag b { font-weight: 650; transition: opacity .35s, transform .45s var(--squish); }
+.ab-crew .crew-tag .t-name { position: absolute; left: 16px; opacity: 0; transform: translateY(8px); }
+.ab-crew .named .crew-tag { color: var(--ink); }
+.ab-crew .named .t-role { position: absolute; left: 16px; opacity: 0; transform: translateY(-8px); }
+.ab-crew .named .t-name { position: static; opacity: 1; transform: none; }
+.ab-crew .named[data-to=milk] .crew-tag:not(.matted) { background: var(--m-milk); }
+.ab-crew .named[data-to=coral] .crew-tag:not(.matted) { background: var(--m-coral); }
+.ab-crew .named[data-to=lime] .crew-tag:not(.matted) { background: var(--m-lime); }
+
+/* ------------------------------------------------------------------ the cast: a deck dealt as you scroll */
+.cast { height: 330vh; background: var(--paper); color: var(--ink); }
+.cast-pin { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: auto 1fr; padding-top: 15vh; }
+.cast .sec-head h2 { max-width: none; }
+.cast-deck { position: relative; }
+.cast-card { position: absolute; left: 50%; top: 50%; width: min(24vw, 340px); padding: 16px 16px 22px; border-radius: 44px; display: grid; gap: 14px;
+  background: var(--m-milk); box-shadow: var(--m-edge); transform: translate(-50%, 120vh); will-change: transform; }
+.cast-photo { position: relative; aspect-ratio: 4 / 4.4; border-radius: 30px; overflow: hidden; background: radial-gradient(90% 80% at 40% 20%, #34302c, #121110 70%); }
+.cast-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cast-photo .candid { clip-path: circle(0% at var(--hx, 50%) var(--hy, 50%)); transition: clip-path .9s cubic-bezier(.65, 0, .35, 1); }
+.cast-card:hover .cast-photo .candid, .cast-card:focus-within .cast-photo .candid { clip-path: circle(150% at var(--hx, 50%) var(--hy, 50%)); }
+.cast-photo > .mat-c { z-index: 3; }
+/* stand-in: a milk figure where the portrait goes */
+.ph-head { position: absolute; left: 50%; top: 22%; width: 36%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: var(--m-milk); }
+.ph-body { position: absolute; left: 14%; right: 14%; bottom: -14%; height: 40%; border-radius: 999px 999px 40px 40px; background: var(--m-milk); }
+.ph-note { position: absolute; left: 12px; top: 12px; z-index: 4; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #cfcac2; background: rgba(0, 0, 0, .35); }
+.cast-meta { position: relative; display: grid; gap: 8px; padding: 0 6px; }
+.cast-orb { position: absolute; right: 6px; top: 4px; width: 30px; height: 30px; border-radius: 50%; background: var(--m-glass); }
+.cast-orb[data-fin=milk]:not(.matted) { background: var(--m-milk); } .cast-orb[data-fin=coral]:not(.matted) { background: var(--m-coral); }
+.cast-name { font-size: clamp(30px, 2.6vw, 44px); line-height: .95; letter-spacing: -.02em; }
+.cast-role { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 40px; font-family: var(--serif); font-size: clamp(16px, 1.25vw, 19px); }
+.role-old { position: relative; color: #8d877e; }
+.role-new { display: inline-block; transform: scale(0) rotate(-4deg); transform-origin: 20% 60%; }
+.role-new .stk-in { display: inline-block; padding: 6px 12px; border-radius: 999px; font-family: var(--serif); font-style: italic; font-size: .95em; white-space: nowrap; color: var(--ink); background: var(--m-milk); box-shadow: var(--m-edge); }
+.role-new .stk-in[data-mat=coral]:not(.matted) { background: var(--m-coral); } .role-new .stk-in[data-mat=lime]:not(.matted) { background: var(--m-lime); }
+.cast-line { font-size: 14px; line-height: 1.4; color: #5e5952; }
+
+/* ------------------------------------------------------------------ the rules */
+.rules { padding: 22vh 0 24vh; background: var(--ink); }
+.rules-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; padding: 10vh 6vw 0; }
+.rule-col { display: grid; align-content: start; justify-items: start; gap: 4vh; }
+.wont, .will { list-style: none; display: grid; gap: 3.2vh; }
+.wont li { font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 72; font-size: clamp(26px, 2.6vw, 46px); line-height: 1.05; letter-spacing: -.015em; color: #9a958c; }
+.wont .rl { position: relative; display: inline; white-space: nowrap; }
+.wont li.struck { color: #5f5b55; transition: color .5s; }
+.will li { transform: scale(0); transform-origin: 0 50%; }
+.will .pl { display: inline-flex; align-items: center; min-height: 60px; padding: 10px 26px; border-radius: 999px; font-size: clamp(17px, 1.5vw, 23px); font-weight: 600; color: var(--ink); background: var(--m-milk); box-shadow: var(--m-edge); }
+
+/* ------------------------------------------------------------------ the studio, in facts */
+.facts { padding: 22vh 0 26vh; background: var(--paper); color: var(--ink); }
+.fact-row { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3vw; padding: 12vh 6vw 0; }
+.fact-row li { display: grid; justify-items: center; gap: 2.4vh; text-align: center; }
+.fact-orb { position: relative; width: min(17vw, 230px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(to top, rgba(244, 87, 74, .8) var(--lvl, 0%), transparent calc(var(--lvl, 0%) + 1%)), var(--m-glass); box-shadow: var(--m-edge); }
+.fact-orb b { position: relative; z-index: 2; font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 144; font-size: clamp(34px, 3.8vw, 66px); font-weight: 560; letter-spacing: -.03em; }
+.fact-row span { max-width: 18ch; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.35; color: #5e5952; }
+
+/* ------------------------------------------------------------------ phones: no pin, the deck becomes a column */
+@media (max-width: 760px) {
+  .wont li { font-size: clamp(18px, 5.3vw, 26px); }
+  .ab-hero { padding: 16vh 6vw 14vh; }
+  .cast { height: auto; padding-bottom: 14vh; }
+  .cast-pin { position: relative; height: auto; padding-top: 16vh; }
+  .cast-deck { display: grid; gap: 7vh; padding: 8vh 6vw 0; justify-items: center; }
+  .cast-card { position: relative; left: auto; top: auto; width: min(86vw, 380px); transform: none; }
+  .rules-cols { grid-template-columns: 1fr; gap: 10vh; }
+  .fact-row { grid-template-columns: 1fr 1fr; row-gap: 7vh; }
+  .fact-orb { width: 38vw; }
+}
+@media (prefers-reduced-motion: reduce) { .role-new, .will li { transform: none; } }
