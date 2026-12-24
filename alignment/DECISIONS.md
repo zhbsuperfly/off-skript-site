@@ -45,3 +45,7 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2026-12-23 · Claude**
 **Decision:** The back-office dashboard (pipeline and outreach) is a separate Next.js app in `dashboard/`, built on SmoothUI's dashboard template. It runs locally on sample data and isn't deployed.
 **Reason:** SmoothUI is React + Tailwind and the live site is plain Vite with no React, so keeping them apart leaves the site's speed alone. It stays local until it has real data and a real login.
+
+**2026-12-24 · Zach**
+**Decision:** Deploy the landing page refresh (hero video, services thread, G-Star concept as the work) now, with Claude's draft services copy, rather than wait for Q8.
+**Reason:** Start driving traffic. The copy can be swapped once the Growth Lead and Zach settle Q8.

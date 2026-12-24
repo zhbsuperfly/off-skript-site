@@ -10,7 +10,7 @@ Written by Claude (site build). Rewritten in full at the end of every work sessi
   - **Zach:** to turn on deploy-on-push, open Vercel → project `off-skript-site` → Settings → Git, and connect the repo.
 - **Not published:** `/alignment` is not part of the website build. Drafts, pricing and notes in here never go live by accident.
 
-## What's live (https://offskript.studio, last deployed 2026-12-21)
+## What's live (https://offskript.studio, last deployed 2026-12-24)
 
 - **Page sections, in order:** hero, manifesto, "strike the script", selected work, "what we make" (draggable service bubbles), process, marquee, contact.
 - **Work section:** **still 6 placeholder projects**, labelled as placeholders on the page.
@@ -37,22 +37,23 @@ Written by Claude (site build). Rewritten in full at the end of every work sessi
 - **Checked 2026-12-23:** all three screens work on desktop and at phone width, with a clean console. The type check and production build pass. Lint flags 19 issues, all in SmoothUI's own components and the template's shell and settings screens, none in the Offskript screens.
 - **Not safe to put online yet:** the sign-in screens are template UI with no real login behind them. Before real leads go in, it needs a real data source (CRM, Notion or a sheet) and real auth, or it stays local.
 
-## Built locally, not deployed: landing page refresh (2026-12-24)
+## Landing page refresh (live since 2026-12-24)
 
-Committed to `main`, checked on desktop and phone, production build passes. **Not live** until Zach says deploy.
+Deployed by Zach's call on 2026-12-24, before the draft copy was approved (Q8 is still open). The sections below override the older description above where they differ.
 
 - **Hero:** a 10 s product loop (drinks can + skincare bottle) plays behind the mark, muted and on repeat, under a dark wash. WebM 307 KB / MP4 542 KB, in `public/media/`. It pauses when scrolled away. With reduced motion it shows a still instead.
 - **Services ("what we make"):** the drag-and-throw bubbles are gone. Now five rows zig-zag down the page while a coral thread draws itself through them as you scroll, and each service springs in when the thread reaches it. No animation library: plain rAF and SVG stroke drawing.
 - **Selected work:** the 6 placeholder projects are gone. The only card is the G-Star RAW × Marshall concept, playing its teaser loop. It opens a case study labelled "concept", with a "see the full pitch" button to `/p/gstar-x-marshall/`.
-- **Draft copy (Claude's, needs approval before deploy):** the five service names and lines, the services intro, the work note and the G-Star case-study text. See Q8 in QUESTIONS.md.
+- **Draft copy (Claude's, live but still awaiting approval):** the five service names and lines, the services intro, the work note and the G-Star case-study text. See Q8 in QUESTIONS.md.
 
 ## Live vs local
 
-The live site is the 2026-12-21 version plus the pitch page. The landing page refresh above and the dashboard are local only.
+Everything on `main` that belongs to the website is live. The dashboard is local only.
 
 ## Broken or unfinished
 
-- **Placeholder work:** live, the 6 made-up projects still show. Locally they're replaced by the G-Star concept; the 4 real client projects are still needed.
+- **Work section:** only the G-Star concept shows. The 4 real client projects are still needed.
+- **www redirect:** www.offskript.studio redirects every path except the homepage, which serves the page itself (the canonical tag points to offskript.studio, so search engines get the right address). The fix is an explicit `/` rule in `vercel.json`, which takes another deploy.
 - **Copy:** the hero and the rest of the page don't match the locked decisions. It says "off skript" (two words) and "a creative agency", and the service bubbles list brand identity, naming, packaging and strategy. It has no offer, no pricing, and no mention of drinks or skincare brands.
 - **Footer:** no social links yet.
 - **Analytics and privacy:** no analytics and no privacy note.
@@ -60,7 +61,7 @@ The live site is the 2026-12-21 version plus the pitch page. The landing page re
 
 ## Next (in order)
 
-1. Get the draft services copy approved (Q8) and deploy the landing page refresh.
+1. Get the draft services copy approved or rewritten (Q8), then redeploy with the final wording.
 2. Build the offer section and swap in new copy once `/alignment/copy/` has it. The page structure is ready for this.
 3. Add the 4 real projects next to the G-Star concept (needs the assets listed below; work cards can already play video).
 4. Add social links, then analytics and a privacy note.
