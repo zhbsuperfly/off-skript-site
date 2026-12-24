@@ -16,7 +16,7 @@ Written by Claude (site build). Rewritten in full at the end of every work sessi
 - **Work section:** the G-Star RAW × Marshall concept (the placeholders are gone).
 - **Loader intro:** the "os" mark draws itself as line art, then becomes the solid 3D mark.
 - **Contact:** zach@offskript.studio, used in the nav button, the "start a project" button, the contact section and the footer.
-- **Plumbing:** share image and tags, favicons, robots.txt, sitemap and a 404 page. www redirects to the main domain.
+- **Plumbing:** share image and tags, favicons, robots.txt, sitemap and a 404 page. www redirects every path (homepage included) to the main domain with a 308.
 - **Speed:** the first screen loads 47 KB of JavaScript. The 3D effects load later in the background. Fonts are served by the site itself, with no Google request.
 - **Accessibility:** keyboard focus rings, a skip link, a reduced-motion mode, and a no-WebGL fallback.
 
@@ -53,7 +53,7 @@ Zach's biggest visual issue was flat, paper-like elements next to a glass and mi
 - **Finishes:** milk, clear glass, coral glass, lime glass. The milk and coral shading is sampled from the logo artwork (`public/mat/caps.webp`).
 - **What changed:** nav, labels, sticker, cursor, strike cards and their strike lines, progress bar, accent words, footage frame, process cards, number orbs (they fill with coral from step 1 to step 4), marquee, contact button, toast. The services thread is now poured milk that pools round each icon. The marquee section is dark instead of flat coral.
 - **Code:** `src/material.js` (renderer), `src/skin.js` (which object gets which finish), `tools/` (baking).
-- **Checked:** headless Chrome at 1440 and 390 wide, reduced motion, no-WebGL fallback, case study, hover. Materials cost about 3 to 9 ms a frame on Zach's Mac. **Not checked:** Safari, Firefox or a real phone.
+- **Checked:** headless Chrome at 1440 and 390 wide, reduced motion, no-WebGL fallback, case study, hover. Materials cost about 3 to 9 ms a frame on Zach's Mac. Also checked in WebKit (Safari's engine) at desktop and iPhone 14 size, and in Firefox: WebGL2 works and every section renders with no console errors. **Not checked:** a real iPhone or Android phone.
 - **Weight:** about 730 KB of lettering maps, fetched after the first screen.
 
 ## Live: hero, one-line manifesto, work logos, process pours (deployed 2026-12-24)
@@ -68,18 +68,17 @@ Local page order: hero, manifesto line (manifesto and "strike the script" are no
 - **Process cards, one pour per verb:** each card plays its verb while it is fully in view, before the next card covers it. read (a glass lens magnifies a script line), find (one hand-drawn ring of coral ink round "game-changing"), strike (a coral line cuts the word, drips hang from it, and the struck letters sag and grey). pour: the G-Star × Marshall teaser plays in the dark tray as the card arrives, then the card stays pinned while the scroll pours milk in and fills the tray to the brim. The milk is a live pool with slow swells and the window's glints, and the 04 orb fills to the top.
 - **Work card:** the G-Star RAW wordmark × the brass Marshall script (the same logos as the pitch page) slide in over the footage, bottom left, as the card arrives. The poster is a knobs frame with no logo, so nothing doubles up.
 - **Earlier today, also local:** the "est. 2026" sticker is gone; the manifesto rises over the hero as a milk sheet while the hero blurs behind it; the number orbs have liquid that sloshes when you scroll.
-- **Draft copy, needs approval:** the headline "launch ads people skip → rewatch.", the tag words on card 02 (bold, innovative, seamless, next-level, game-changing, authentic) and the small script lines on card 01.
-- **Checked:** headless Chrome at 1440 and 390 wide, reduced motion, no-WebGL fallback. Every section holds 60 fps on Zach's Mac (materials 2 to 7.5 ms a frame, median; the milk pour about 6.5 ms). **Not checked:** Safari, Firefox or a real phone.
-- **Known small issues:** the lens magnification sits slightly off the line under it. Without WebGL, the pour tray plays the footage with no milk and the hero strike is a plain line.
+- **Draft copy, needs approval (QUESTIONS.md Q9):** the headline "launch ads people skip → rewatch.", the tag words on card 02 (bold, innovative, seamless, next-level, game-changing, authentic) and the small script lines on card 01.
+- **Checked:** Chrome at 1440 and 390 wide, reduced motion and no-WebGL; WebKit (Safari's engine) at desktop and iPhone 14 size; Firefox desktop. Every section holds 60 fps on Zach's Mac (materials 2 to 7.5 ms a frame, median; the milk pour about 6.5 ms). **Not checked:** a real phone.
+- **Without WebGL:** card 04 pours and fills with CSS milk, and the hero strike is a plain line.
 
 ## Live vs local
 
-Everything on `main` is live as of commit 7f33eab (deployed 2026-12-24). The dashboard is local only.
+Everything on `main` is live (last deployed 2026-12-24: lens alignment, CSS milk fallback, www redirect fix). The dashboard is local only.
 
 ## Broken or unfinished
 
 - **Work section:** only the G-Star concept shows. The 4 real client projects are still needed.
-- **www redirect:** www.offskript.studio redirects every path except the homepage, which serves the page itself (the canonical tag points to offskript.studio, so search engines get the right address). The fix is an explicit `/` rule in `vercel.json`, which takes another deploy.
 - **Copy:** the hero and the rest of the page don't match the locked decisions. It says "off skript" (two words) and "a creative agency", and the service bubbles list brand identity, naming, packaging and strategy. It has no offer, no pricing, and no mention of drinks or skincare brands.
 - **Footer:** no social links yet.
 - **Analytics and privacy:** no analytics and no privacy note.
@@ -87,7 +86,7 @@ Everything on `main` is live as of commit 7f33eab (deployed 2026-12-24). The das
 
 ## Next (in order)
 
-1. Approve or rewrite the draft copy listed above (headline, card 02 tags, card 01 script lines), then a real-phone and Safari check, and the about / team page.
+1. Approve or rewrite the draft copy (Q9 and Q8), then a check on a real iPhone and Android phone, and the about / team page.
 1. Get the draft services copy approved or rewritten (Q8), then redeploy with the final wording.
 2. Build the offer section and swap in new copy once `/alignment/copy/` has it. The page structure is ready for this.
 3. Add the 4 real projects next to the G-Star concept (needs the assets listed below; work cards can already play video).
