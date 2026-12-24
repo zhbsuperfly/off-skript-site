@@ -48,3 +48,17 @@ You have six traits and want five. From what's built, the site already reads Pla
 ## Q7 · @zach · Domain auto-renew
 
 offskript.studio is paid until 20 Dec 2027 with **auto-renew off**. If it lapses, the site and the Zoho email both go down. Suggest turning auto-renew on at Name.com, or at least setting a reminder for November 2027.
+
+## Q8 · @growth-lead @zach · Draft services copy on the landing page
+
+The bubbles are replaced by five services, written by Claude as a draft from the locked offer. Please approve or rewrite before this deploys:
+
+1. **landing pages:** one page built to sell the launch, not just to look good.
+2. **video ads:** short ads made for the feed, directed by people.
+3. **product films:** your product, lit and moving, before the first batch ships.
+4. **launch campaigns:** one idea that ties the page, the ads and the posts together.
+5. **conversion copy:** words that earn the click, in your voice.
+
+Intro line: "five things, all pointed at one job: getting your launch seen and sold." Work note: "an unsolicited concept we made end to end. client work lands here next."
+
+"directed by people" is a placeholder for the AI line in Q4. The layout fits 4–6 services; names work best at 1–3 words.

@@ -11,19 +11,20 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const touch = matchMedia("(hover: none)").matches;
 let vw = innerWidth, vh = innerHeight;
-let seed = 11;
-const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
 /* ================================================================== projects
-   Each project: id, name, tags, mark (image), bg (3 colours). Optional for the case study: client, year, story.
-   placeholder: true shows the "placeholder" labels; drop it once the real work is in. */
+   Each project: id, name, tags. Either mark + bg (3 colours) for the WebGL liquid card, or media (poster + video)
+   for real footage, shown as a DOM card. Optional for the case study: client, year, story, link.
+   placeholder: true shows the "placeholder" labels. */
 const PROJECTS = [
-  { id: "milk-run", name: "milk run", tags: "brand • identity • motion", mark: "/brand/mark-milk.webp", bg: ["#1d1b19", "#4a433c", "#8d877f"], placeholder: true },
-  { id: "coral-reef", name: "coral reef", tags: "campaign • film • social", mark: "/brand/mark-coral.webp", bg: ["#fde9e3", "#ffb3a5", "#d8f25c"], placeholder: true },
-  { id: "glass-house", name: "glass house", tags: "web • 3d • development", mark: "/brand/mark-glass.webp", bg: ["#0e1620", "#28405a", "#ff6b5b"], placeholder: true },
-  { id: "soft-serve", name: "soft serve", tags: "packaging • brand", mark: "/brand/mark-milk.webp", bg: ["#ff6b5b", "#ff9a8a", "#ffd9cf"], placeholder: true },
-  { id: "night-shift", name: "night shift", tags: "campaign • ooh • motion", mark: "/brand/mark-coral.webp", bg: ["#0b0b0b", "#2e1613", "#ff6b5b"], placeholder: true },
-  { id: "loop-the-loop", name: "loop the loop", tags: "naming • identity • web", mark: "/brand/mark-glass.webp", bg: ["#1b1530", "#3d2b6b", "#d8f25c"], placeholder: true },
+  {
+    id: "gstar-x-marshall", name: "g-star raw × marshall", tags: "concept • product renders • film • pitch page",
+    client: "self-initiated concept", year: "2026", tag: "concept",
+    media: { poster: "/p/gstar-x-marshall/img/still-34-1280.webp", video: "/p/gstar-x-marshall/media/teaser-loop.mp4" },
+    bg: ["#0b0b0b", "#2a2620", "#b8954f"],
+    story: "a special-edition marshall speaker dressed in g-star raw denim, pitched to both brands without a brief. we made all of it: the idea, the product renders, an 8-second film and the pitch page. it's a concept, not affiliated with either brand.",
+    link: "/p/gstar-x-marshall/",
+  },
 ];
 const list = $(".project-list");
 PROJECTS.forEach((p, i) => {
@@ -34,7 +35,9 @@ PROJECTS.forEach((p, i) => {
     return `<span class="l" style="transition-delay:${(Math.abs(k - mid) / arr.length * 0.5).toFixed(3)}s">${ch === " " ? " " : ch}</span>`;
   }).join("");
   a.innerHTML = `
-    <div class="project-media" style="--bgA:${p.bg[0]}"><div class="fallback"><img src="${p.mark}" alt="" /></div></div>
+    <div class="project-media" style="--bgA:${p.bg[0]}">${p.media
+      ? `<div class="shot"><img src="${p.media.poster}" alt="" loading="lazy" /><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" src="${p.media.video}"></video></div>`
+      : `<div class="fallback"><img src="${p.mark}" alt="" /></div>`}</div>
     <div class="project-foot">
       <div class="line-1">${p.placeholder ? `<span class="ph">placeholder</span>` : ""}<span class="tags" data-text="${p.tags}"></span></div>
       <div class="line-2"><svg class="arrow" viewBox="0 0 24 24"><path d="M3 12 H 19 M13 6 Q 16 9 20 12 Q 16 15 13 18" /></svg><span class="name" aria-label="${p.name}">${letters}</span></div>
@@ -42,6 +45,13 @@ PROJECTS.forEach((p, i) => {
   list.appendChild(a);
 });
 const projectEls = $$(".project");
+if (PROJECTS.length === 1) list.classList.add("solo");
+// real footage cards: the loop plays only while the card is on screen
+const shotIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+  const v = $("video", e.target); if (!v || reduce) return;
+  if (e.isIntersecting) v.play().then(() => v.classList.add("on")).catch(() => {}); else v.pause();
+}), { threshold: 0.25 });
+projectEls.forEach((el, i) => { if (PROJECTS[i].media) shotIO.observe(el); });
 $(".work-count").textContent = `(${String(PROJECTS.length).padStart(2, "0")})`;
 if (PROJECTS.some((p) => p.placeholder)) $(".work-note").prepend("placeholder projects until the real work lands. ");
 
@@ -151,7 +161,8 @@ const typeStep = (dt) => {
 };
 
 /* ================================================================== case study */
-const caseEl = $(".case"), caseTitle = $(".case-title"), caseMeta = $(".case-meta"), caseTag = $(".case-tag"), caseCopy = $(".case-copy");
+const caseEl = $(".case"), caseTitle = $(".case-title"), caseMeta = $(".case-meta"), caseTag = $(".case-tag"), caseCopy = $(".case-copy"), caseLink = $(".case-link");
+if (PROJECTS.length < 2) $(".case-next").hidden = true;
 const CASE_COPY_DEFAULT = caseCopy.textContent;
 let caseIndex = -1, caseBusy = false, wantClose = false, caseGL = null;   // caseGL: whether this case opened through WebGL
 const openCase = async (i) => {
@@ -159,19 +170,22 @@ const openCase = async (i) => {
   const p = PROJECTS[i];
   if (location.hash !== `#work/${p.id}`) history.pushState({ case: i }, "", `#work/${p.id}`);
   caseTitle.textContent = p.name;
-  caseTag.textContent = p.placeholder ? "placeholder case study" : "case study";
+  caseTag.textContent = p.tag || (p.placeholder ? "placeholder case study" : "case study");
+  caseEl.classList.toggle("media", !!p.media);
   caseMeta.textContent = [p.client, p.year, p.tags].filter(Boolean).join(" • ");
   caseCopy.textContent = p.story || CASE_COPY_DEFAULT;
+  caseLink.hidden = !p.link; if (p.link) caseLink.href = p.link;
   lenis.stop(); Sound.swoosh(0.9, 200, 1800);
   caseEl.hidden = false;
-  caseGL = gl;
+  caseGL = gl && gl.cards.some((c) => c.index === i) ? gl : null;    // footage cards open through the DOM
   if (caseGL) {
     canvas.classList.add("front");
     const done = caseGL.open(i);
     setTimeout(() => caseEl.classList.add("open"), 700);
     await done;
   } else {
-    caseEl.style.background = p.bg[0]; caseEl.classList.add("open");
+    caseEl.style.background = p.media ? `${p.bg[0]} url("${p.media.poster}") center / cover no-repeat` : p.bg[0];
+    caseEl.classList.add("open");
   }
   caseBusy = false;
   if (wantClose) { wantClose = false; return closeCase(); }          // close clicked mid-open: honour it now
@@ -199,7 +213,7 @@ $(".case-next").addEventListener("click", async () => {
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeCase();
   if (e.key === "Tab" && caseIndex >= 0) {                              // keep focus inside the open case study
-    const f = $$("button", caseEl), first = f[0], end = f[f.length - 1];
+    const f = $$("button:not([hidden]), a[href]:not([hidden])", caseEl), first = f[0], end = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); end.focus(); }
     else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
   }
@@ -213,63 +227,61 @@ addEventListener("popstate", () => {                                   // browse
 const strikeSec = $(".strike"), track = $(".track"), notes = $$(".note"), bar = $(".progress i");
 const struck = notes.map(() => false);
 
-/* ================================================================== bubbles */
-const tank = $(".tank");
-const SERVICES = [
-  ["brand identity", "b-milk", 1.25], ["campaigns", "b-coral", 1.1], ["motion", "b-glass", 0.95], ["social", "b-lime", 0.85],
-  ["naming", "b-milk", 0.8], ["film", "b-coral", 0.75], ["web & 3d", "b-glass", 1.05], ["strategy", "b-milk", 1.05],
-  ["packaging", "b-lime", 0.9], ["launches", "b-coral", 0.85], ["ideas nobody asked for", "b-glass", 1.3], ["os", "b-milk", 0.6],
-];
-let bubbles = [], tankW = 0, tankH = 0, tankOn = false, tankStarted = false;
-const buildBubbles = () => {
-  tank.querySelectorAll(".bubble").forEach((b) => b.remove());
-  tankW = tank.clientWidth; tankH = tank.clientHeight;
-  const base = clamp(Math.min(tankW, 1400) / 11, 50, 118);
-  bubbles = SERVICES.map(([t, c, k], i) => {
-    const r = base * k, el = document.createElement("div");
-    el.className = `bubble ${c}`; el.textContent = t; el.style.width = el.style.height = `${r * 2}px`;
-    el.style.fontSize = `${clamp(r / (t.length > 12 ? 4.4 : 3.2), 14, 42)}px`;
-    tank.appendChild(el);
-    const b = { el, r, x: r + rand() * (tankW - 2 * r), y: -r - i * 90 - rand() * 60, vx: (rand() - 0.5) * 4, vy: 0, drag: false, rot: 0 };
-    el.addEventListener("pointerdown", (e) => { b.drag = true; b.px = e.clientX; b.py = e.clientY; el.setPointerCapture(e.pointerId); Sound.pop(b.r / 60); });
-    el.addEventListener("pointermove", (e) => { if (!b.drag) return; const dx = e.clientX - b.px, dy = e.clientY - b.py; b.px = e.clientX; b.py = e.clientY; b.x += dx; b.y += dy; b.vx = dx; b.vy = dy; });
-    const up = () => (b.drag = false); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
-    return b;
+/* ================================================================== services: the thread
+   A curve is built through every badge (on resize). On scroll its tip follows a line at 80% of the screen
+   height, and each service springs in once the tip passes its badge. Pure rAF + stroke-dashoffset. */
+const threads = $(".threads"), threadSvg = $(".thread"), threadLine = $(".thread-line"), threadGhost = $(".thread-ghost");
+const svcs = $$(".svc"), svcBadges = svcs.map((el) => $(".svc-badge", el));
+let threadLUT = [], threadH = 1, svcAt = [];
+const buildThread = () => {
+  const box = threads.getBoundingClientRect(), w = box.width, h = threads.offsetHeight;
+  threadH = h; threadSvg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  // badge centres, read without their entrance transform (scale doesn't move the centre)
+  const pts = svcBadges.map((b) => { const r = b.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; });
+  // between two rows the thread drops out of a badge, crosses over in the gap between the rows, and drops into
+  // the next badge, so it never runs through a heading. On phones the badges share a column: a straight run.
+  const rows = svcs.map((el) => { const r = el.getBoundingClientRect(); return [r.top - box.top, r.bottom - box.top]; });
+  const [x0] = pts[0];
+  let d = `M ${x0} 0 L ${x0} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x1] = pts[i - 1], [x2, y2] = pts[i], gap = (rows[i - 1][1] + rows[i][0]) / 2;
+    d += ` C ${x1} ${gap}, ${x2} ${gap}, ${x2} ${y2}`;
+  }
+  const [xl, yl] = pts[pts.length - 1];
+  d += ` L ${xl} ${Math.max(yl, h)}`;
+  threadLine.setAttribute("d", d); threadGhost.setAttribute("d", d);
+  // y -> share of the length, sampled once so the scroll handler never measures the path
+  const len = threadLine.getTotalLength(), N = 240; threadLUT = [];
+  for (let k = 0; k <= N; k++) { const pt = threadLine.getPointAtLength((k / N) * len); threadLUT.push([pt.y, k / N]); }
+  for (let k = 1; k <= N; k++) threadLUT[k][0] = Math.max(threadLUT[k][0], threadLUT[k - 1][0]);   // keep it monotonic
+  svcAt = pts.map(([, y]) => y);
+};
+const threadAtY = (y) => {
+  if (y <= 0) return 0; if (y >= threadH) return 1;
+  let lo = 0, hi = threadLUT.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; threadLUT[m][0] < y ? (lo = m) : (hi = m); }
+  const [y0, p0] = threadLUT[lo], [y1, p1] = threadLUT[hi];
+  return y1 > y0 ? p0 + (p1 - p0) * (y - y0) / (y1 - y0) : p1;
+};
+let threadShown = -1;
+const stepThread = () => {
+  const r = threads.getBoundingClientRect();
+  if (r.bottom < -vh || r.top > vh * 2) return;                          // far off screen: nothing to do
+  const tipY = reduce ? threadH : vh * 0.8 - r.top;
+  const p = threadAtY(tipY);
+  if (Math.abs(p - threadShown) > 0.0005) { threadLine.style.strokeDashoffset = (1 - p).toFixed(4); threadShown = p; }
+  svcs.forEach((el, i) => {
+    const on = tipY >= svcAt[i] - 4;
+    if (on !== el.classList.contains("service-visible")) { el.classList.toggle("service-visible", on); if (on) Sound.pop(1.2); }
   });
 };
-const stepBubbles = () => {
-  const tr = tank.getBoundingClientRect(), mx = mouse.x - tr.left, my = mouse.y - tr.top;
-  for (const b of bubbles) {
-    if (!b.drag) {
-      b.vy += 0.45; b.vx *= 0.995; b.vy *= 0.995;
-      const dx = b.x - mx, dy = b.y - my, d = Math.hypot(dx, dy);
-      if (mouse.on && d < b.r + 30 && d > 0) { const f = (b.r + 30 - d) / (b.r + 30) * 2.2; b.vx += dx / d * f; b.vy += dy / d * f; }
-      b.x += b.vx; b.y += b.vy;
-    }
-    if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * 0.6; }
-    if (b.x > tankW - b.r) { b.x = tankW - b.r; b.vx = -Math.abs(b.vx) * 0.6; }
-    if (b.y > tankH - b.r) { if (b.vy > 4) Sound.pop(b.r / 60); b.y = tankH - b.r; b.vy = -Math.abs(b.vy) * 0.45; b.vx *= 0.96; }
-  }
-  for (let it = 0; it < 3; it++) for (let i = 0; i < bubbles.length; i++) for (let j = i + 1; j < bubbles.length; j++) {
-    const a = bubbles[i], c = bubbles[j], dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy) || 0.01, min = a.r + c.r;
-    if (d >= min) continue;
-    const nx = dx / d, ny = dy / d, o = (min - d) / 2, wa = a.drag ? 0 : c.drag ? 1 : 0.5, wc = 1 - wa;
-    a.x -= nx * o * 2 * wa; a.y -= ny * o * 2 * wa; c.x += nx * o * 2 * wc; c.y += ny * o * 2 * wc;
-    const rv = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
-    if (rv < 0) {
-      if (rv < -5 && it === 0) Sound.pop((a.r + c.r) / 120);
-      const imp = -rv * 0.75;
-      if (!a.drag) { a.vx -= nx * imp * wa * 2; a.vy -= ny * imp * wa * 2; }
-      if (!c.drag) { c.vx += nx * imp * wc * 2; c.vy += ny * imp * wc * 2; }
-    }
-  }
-  for (const b of bubbles) {
-    b.rot += b.vx * 0.6;
-    const sp = Math.min(Math.hypot(b.vx, b.vy) * 0.012, 0.14);
-    b.el.style.transform = `translate(${b.x - b.r}px, ${b.y - b.r}px) rotate(${b.rot * 0.2}deg) scale(${1 + sp}, ${1 - sp})`;
-  }
-};
-new IntersectionObserver(([e]) => { tankOn = e.isIntersecting; if (tankOn) tankStarted = true; }, { threshold: 0.25 }).observe(tank);
+$(".svc-list").classList.add("armed");
+new ResizeObserver(() => { buildThread(); threadShown = -1; }).observe(threads);   // fonts, images, rotation                                  // without JS the services simply show
+
+/* ================================================================== hero film */
+const heroVideo = $(".hero-video");
+if (reduce) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); heroVideo.poster = "/media/hero-still.jpg"; heroVideo.preload = "none"; }
+else new IntersectionObserver(([e]) => { e.isIntersecting ? heroVideo.play().catch(() => {}) : heroVideo.pause(); }).observe($(".hero"));
 
 /* ================================================================== process, marquee, cta */
 const cards = $$(".card");
@@ -316,7 +328,7 @@ const heroStage = $(".hero-stage"), heroSub = $(".hero-sub"), floatMark = $(".fl
 const measure = () => {
   vw = innerWidth; vh = innerHeight;
   sections = $$("main > section").map((el) => ({ el, theme: el.dataset.theme }));
-  if (!tankStarted || Math.abs(tank.clientWidth - tankW) > 40) buildBubbles(); else { tankW = tank.clientWidth; tankH = tank.clientHeight; }
+  buildThread(); threadShown = -1;
   gl?.resize();
 };
 addEventListener("resize", measure);
@@ -375,7 +387,7 @@ const frame = (now) => {
   }
 
   typeStep(dt);
-  if (tankStarted && (tankOn || bubbles.some((b) => Math.abs(b.vy) > 0.5))) stepBubbles();
+  stepThread();
 
   cards.forEach((c, i) => {
     const next = cards[i + 1]; if (!next) return;
@@ -409,7 +421,7 @@ const boot = async () => {
   // the os mark draws itself over the hero mark's spot while everything loads (see intro.js)
   const film = intro({ loader: loaderEl, target: $(".hero-mark"), src: "/brand/mark-milk.webp", reduce });
   let pAssets = 0, pFonts = 0, shown = 0;
-  const urls = [...new Set([...$$("[data-gl=mark]").map((e) => e.dataset.src), ...PROJECTS.map((p) => p.mark)])];
+  const urls = [...new Set([...$$("[data-gl=mark]").map((e) => e.dataset.src), ...PROJECTS.map((p) => p.mark)].filter(Boolean))];
   // WebGL: fetch three.js + textures in the background. If it isn't ready by the cap, the page opens on the
   // DOM fallback and WebGL takes over once it lands.
   const glReady = !useGL ? Promise.resolve(null) : import("./gl.js").then(async ({ GL }) => {
@@ -438,7 +450,7 @@ const boot = async () => {
   const attachGL = (g) => {
     if (!g) return;
     $$("[data-gl=mark]").forEach((el) => g.addMark(el));
-    projectEls.forEach((el, i) => g.addCard(el, PROJECTS[i], i));
+    projectEls.forEach((el, i) => { if (!PROJECTS[i].media) g.addCard(el, PROJECTS[i], i); });
     g.resize();
     g.warm();                                                         // compile shaders now, not mid-scroll
     gl = g;
