@@ -1,65 +1,110 @@
-# Handover: off skript site (as of 2026-12-21)
+# Handover: Offskript site (as of 2026-12-26)
 
-Paste this file into a new Claude session to pick up where we left off.
+For whoever picks this up next: Claude, Codex, Lovable or a person. Read `AGENTS.md` first (the rules), then this file (how it works), then `alignment/STATUS.md` (what's live and what's next).
 
 ## Where things are
 
-- **Live site:** https://offskript.studio (also www.). Hosted on Vercel, team `blueberry-ed60`, project `off-skript-site`.
-- **Code:** `/Users/zachary/Documents/Zach/OFFSkript/site2`
-  - `06_Personal_Brand/recovered-offskript/site2` is only a shortcut (symlink) to this folder.
-- **GitHub:** https://github.com/zhbsuperfly/off-skript-site (private)
-  - `launch-prep` and `main` are in sync. The live site was last deployed from `launch-prep` before 2026-12-21.
-- **Stack:** Vite + three.js (WebGL) + Lenis. No framework.
-  - `index.html`: all copy and sections
-  - `src/main.js`: motion. The `PROJECTS` array at the top drives the work grid.
-  - `src/gl.js`: WebGL
-  - `src/style.css`: styles
-- **Contact:** zach@offskript.studio, with email hosted on Zoho.
-- **DNS:** at name.com. A `@` → `76.76.21.21`, CNAME `www` → `77c5e425dc4531bb.vercel-dns-017.com`.
-  - Keep name.com's nameservers. Moving the DNS to Vercel would break the Zoho email.
+- **Live site:** https://offskript.studio. www redirects to it with a 308.
+- **Hosting:** Vercel, team `blueberry-ed60`, project `off-skript-site`. The CLI is logged in as `zhbsuperfly`.
+- **Code:** GitHub `zhbsuperfly/off-skript-site` (private), branch `main`. Locally at `/Users/zachary/Documents/Zach/OFFSkript/site2`.
+- **Contact:** zach@offskript.studio (email hosted on Zoho).
+- **DNS:** at name.com. `@` A → `76.76.21.21`, `www` CNAME → Vercel. **Keep name.com's nameservers.** Moving DNS to Vercel would break the Zoho email.
+- **Backend:** none. The site is static: contact is `mailto:` links, with no forms, database or API routes. `dashboard/` is a separate Next.js back-office app that only runs locally on sample data (see below).
 
 ## Run, build, deploy
 
 ```bash
-cd /Users/zachary/Documents/Zach/OFFSkript/site2
 npm install
-npm run dev                       # http://localhost:4320
-npm run build                     # outputs dist/
-npx vercel@latest deploy --prod -y --scope blueberry-ed60   # update the live site
+npm run dev        # http://localhost:4320 (fixed port)
+npm run build      # outputs dist/ (all three pages)
+npx vercel@latest deploy --prod -y --scope blueberry-ed60   # live site, only when Zach asks
 ```
 
-The Vercel CLI is logged in as `zhbsuperfly`. Git commits use `zhbsuperfly <zhbsuperfly@users.noreply.github.com>`, set for this repo only.
+Pushing to GitHub doesn't deploy, because Vercel isn't connected to the repo yet. Zach can connect it in Vercel → project → Settings → Git. After that, every push to `main` goes live.
 
-## Done so far
+## Pages
 
-- Contact email wired into the "start a project" button, the contact section, the footer, and the pop-up message.
-- Share tags and a 1200×630 share image (`public/og-image.png`). Favicons, `robots.txt`, `sitemap.xml` and `404.html` added.
-- Brand images converted to WebP: 4.1 MB down to 0.56 MB. Full-size PNG originals are in `brand-source/`.
-- UX sweep fixes:
-  - The closed case study no longer leaks its subtitle onto the page.
-  - Browser Back closes an open case study.
-  - `#work/<id>` links open that case study directly.
-  - Keyboard focus rings, a skip link, and focus stays inside the open case study.
-  - The nav logo is visible over light sections.
-  - Footer section links added.
-- See `LAUNCH_TODO.md` for the full checklist.
+| URL | File | Script / styles | State |
+|---|---|---|---|
+| `/` | `index.html` | `src/main.js`, `src/style.css` | live |
+| `/about/` | `about/index.html` | `src/about.js`, `src/about.css` (plus `style.css`) | **local only**, stand-in team, noindex |
+| `/p/gstar-x-marshall/` | `p/gstar-x-marshall/index.html` | `src/pitch/gstar.js`, `src/pitch/gstar.css` | live, unlisted (noindex) |
 
-## Next steps (in order)
+To add a page: create `<name>/index.html` and add it to `rollupOptions.input` in `vite.config.js`. Pitch pages go in `p/<slug>/`, with media in `public/p/<slug>/`.
 
-1. **Add real projects.** Zach will send these last. For each project: name, tags, an image or video, and the client, year and story for the case study.
-   - Replace the `PROJECTS` array in `src/main.js`. Each entry takes optional `client`, `year` and `story`, which the case study reads.
-   - Drop `placeholder: true` from each entry. Once none are left, all the "placeholder" wording disappears by itself. The work count `(06)` is computed automatically.
-   - Video thumbnails aren't supported yet. The WebGL card uses `mark` as an image texture.
-2. **Deploy** when Zach asks. `main` and `launch-prep` are in sync (merged 2026-12-21).
-3. **Connect GitHub in Vercel** (Settings → Git) so each push deploys automatically. Zach has to do this in the dashboard, because Vercel's GitHub app isn't installed yet.
-4. **Still open (waiting on Zach):**
-   - Social links (LinkedIn URL) for the footer.
-   - Analytics: Plausible or Vercel Web Analytics, plus a privacy note.
+## Code map
 
-Done 2026-12-21: www → main domain redirect (`vercel.json`), three.js lazy-loaded (first-screen JS is 41 KB), the loader capped at 2.2 s, self-hosted fonts, a shorter bubbles area on mobile, and case studies that read from each project.
+- **`src/material.js`**: the material renderer. One WebGL2 context draws every "object" (pills, cards, orbs, strikes, liquid) as lit milk, glass, coral or lime. Each object gets its own 2D canvas (`.mat-c`) inside its element. Shapes: 0 slab, 1 line + blobs (ink, liquid), 2 baked word, 3 drop.
+- **`src/skin.js`**: the design system for materials. It maps CSS selectors to finishes. **To make a new element look real, add its selector here.** Don't use CSS gradients. Example: `$$(".my-pill").forEach((el) => add(el, { mat: "glass", b: 15, shadow: 4 }));`
+- **`src/gl.js`**: three.js logo marks (the 3D "os" logo in the hero, CTA and loader). Loaded lazily after the first screen.
+- **`src/main.js`**: home page motion, all in one rAF loop: loader, hero, manifesto line, work card, services thread, process cards and pour, marquee, CTA. The `PROJECTS` array at the top drives the work section.
+- **`src/cursors.js`**: the hero's design-agent cursor (taps the logo, changes its finish, strikes "skip." → "rewatch.").
+- **`src/intro.js`, `src/mark-path.js`**: the loader, where the logo draws itself as line art.
+- **`src/sound.js`**: the optional sound toggle (shared by home and about).
+- **`src/about.js`**: about-page motion (cursors become names, cards dealt from a deck, strikes, pills, orbs).
+- **`public/mat/`**: material data. `caps.webp` holds the light/shading sampled from the logo, and `word-*.webp` are baked accent words. New accent words: see `tools/README.md`.
+- **`public/brand/`**: web logos. Full-size originals are in `brand-source/`.
+- **`alignment/`**: shared with the Growth Lead (copy, decisions, questions, status). Not part of the website build.
 
-## Notes for the next Claude
+Every page also works without WebGL (`?nogl`) and with reduced motion. Keep both working.
 
-- Draft external content for Zach to review. Don't publish anything external without asking.
-- Deploy to production only when Zach asks.
-- If the local dev server hangs at "0" on the loader, the Vite cache is stale: run `npm run dev -- --force`.
+## Common jobs
+
+### Add the real team to the about page
+
+1. Put photos in `public/about/`: `<name>.jpg` (portrait) and `<name>-candid.jpg`. Use 3:4 or square, at least 1200 px wide, and compress to about 150 KB or less (WebP or JPG).
+2. In `about/index.html`, replace each card's stand-in photo block:
+   ```html
+   <!-- before -->
+   <div class="cast-photo stand-in"><i class="ph-head"></i><i class="ph-body"></i><span class="ph-note">photo soon</span></div>
+   <!-- after -->
+   <div class="cast-photo"><img src="/about/zach.jpg" alt="Zach" /><img class="candid" src="/about/zach-candid.jpg" alt="" /></div>
+   ```
+   The glass pane, the hover wipe (desktop) and tap-to-flip (phones) are already wired up. This was tested with sample images on 2026-12-26.
+3. In the same card, fill in `.cast-name`, the `.stk-in` sticker (real role), `.role-old` (the stock title that gets struck) and `.cast-line`. In the hero, fill in each `.crew-c`'s `.t-role` / `.t-name`. In the facts, replace "city".
+4. When it's ready to go live: remove `<meta name="robots" content="noindex" />` from `about/index.html`, add `/about/` to `public/sitemap.xml`, and deploy.
+
+The about link is already in the home nav and footer. **Don't deploy the home page until the about page is filled in**, or the stand-in page goes live.
+
+### Add a project to the work section
+
+Add an entry to `PROJECTS` in `src/main.js`: `id`, `name`, `tags`, `client`, `year`, `tag`, `media: { poster, video }`, `bg` (3 colours), `story` (40–80 words), and an optional `link`. Media goes in `public/`. Videos: MP4, muted loop, under about 10 MB. Get the client's OK before showing their work.
+
+### Swap draft copy for approved copy
+
+Copy lives in the HTML files (`index.html`, `about/index.html`) and in `PROJECTS`. Only use copy from `alignment/copy/` marked `Status: approved`. The open drafts are listed in `alignment/QUESTIONS.md` (Q8, Q9, Q10), including their length limits. The hero "rewatch." and the accent words are baked images: changing those words means re-baking (see `tools/README.md`).
+
+## Checking your work
+
+- **Desktop:** `npm run dev`, then open http://localhost:4320.
+- **Phones:** `tools/qa/mobile-audit.mjs` scrolls a page at phone size in WebKit (Safari's engine), screenshots each screen and lists problems: sideways scroll, tap targets that are too small, tiny text, console errors and failed requests.
+  ```bash
+  npm i --no-save playwright && npx playwright install webkit
+  node tools/qa/mobile-audit.mjs /about/ 360     # path, width; screenshots go to /tmp/offskript-qa/
+  ```
+  The last audit (2026-12-26) was clean on all three pages at 320, 360 and 390 wide. The only flags left were the small "(01)" work count and the "photo soon" stand-in note.
+- **Speed:** materials cost about 2–7 ms a frame, and every section holds 60 fps on Zach's Mac. If you add objects, keep an eye on that.
+- **Still never tested:** a real iPhone or Android phone.
+
+## Dashboard (separate app, local only)
+
+`dashboard/` is a Next.js + SmoothUI back office: pipeline, outreach and KPIs. Run it with `npm --prefix dashboard run dev -- -p 4330`. It builds cleanly (checked 2026-12-26). **All data is sample data**, in `dashboard/components/smoothui/dashboard-template/pipeline-data.ts`, and the sign-in screens have no real auth behind them. Don't put it online until it has a real data source and login. It has its own `dashboard/AGENTS.md`.
+
+## Notes for Lovable and Codex
+
+- **Codex:** reads `AGENTS.md` automatically. It's the better fit for this repo as it is.
+- **Lovable:** works best with React + Tailwind projects. This site is vanilla JS + WebGL on purpose. If you use Lovable, tell it at the start: "Keep the existing Vite vanilla-JS setup. Don't convert to React or Tailwind. Don't replace the WebGL materials with CSS. Read AGENTS.md." Check the diff after every change, because a "cleanup" that removes `src/skin.js` entries makes things look flat.
+- **Either:** after any visual change, check `?nogl` and phone width too.
+
+## Open items (waiting on people)
+
+- **Zach:**
+  - about-page team details and photos, and the city
+  - real projects and assets for the work section
+  - LinkedIn and socials for the footer
+  - analytics choice (Vercel Web Analytics or Plausible), plus a privacy note
+  - connect GitHub in Vercel
+  - confirm the gary@offskript.studio mailbox exists in Zoho (the pitch page uses it)
+  - domain auto-renew (Q7)
+- **Growth Lead:** approve or rewrite the draft copy in Q8 (services), Q9 (hero and process cards) and Q10 (about page), plus the hero, offer and pricing copy.
+- See `alignment/STATUS.md` → "Next" for the order.

@@ -19,7 +19,7 @@
   --squish: cubic-bezier(.34, 1.4, .64, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; } /* on html, not just body: iOS ignores body overflow, so wide moving pieces could scroll the page sideways */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
@@ -429,3 +429,5 @@ main > section > *, main > footer > * { position: relative; z-index: 2; }
 .crew-pal i.hov { transform: scale(1.12); }
 .crew-tag { transition: opacity .3s; }
 @media (max-width: 760px) { .crew-tag { height: 28px; padding: 0 11px; font-size: 12.5px; left: 24px; top: 30px; } .crew-arrow { width: 32px; height: 37px; } .crew-pal i { width: 32px; height: 32px; } }
+/* phones: bigger hit area for text links */
+.cta-email { display: inline-block; padding: 12px 0; margin: -12px 0; }

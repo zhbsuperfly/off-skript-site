@@ -98,6 +98,8 @@ const heroFilm = async () => {
 
 /* ------------------------------------------------------------------ the cast */
 const castSec = $(".cast"), cards = $$(".cast-card"), N = cards.length, roleNew = $$(".role-new");
+// phones have no hover: a tap on the photo flips between portrait and candid
+cards.forEach((c) => $(".cast-photo .candid", c) && $(".cast-photo", c).addEventListener("click", (e) => { const ph = e.currentTarget, r = ph.getBoundingClientRect(); ph.style.setProperty("--hx", `${e.clientX - r.left}px`); ph.style.setProperty("--hy", `${e.clientY - r.top}px`); c.classList.toggle("show-candid"); }));
 cards.forEach((c) => { const ph = $(".cast-photo", c); c.addEventListener("pointermove", (e) => { const r = ph.getBoundingClientRect(); ph.style.setProperty("--hx", `${e.clientX - r.left}px`); ph.style.setProperty("--hy", `${e.clientY - r.top}px`); }); });
 const dealt = cards.map(() => false), named = cards.map(() => false);
 const stepCast = () => {

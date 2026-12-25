@@ -1,6 +1,6 @@
 # Site status
 
-Written by Claude (site build). Rewritten in full at the end of every work session. Last update: **2026-12-24**.
+Written by Claude (site build). Rewritten in full at the end of every work session. Last update: **2026-12-26**.
 
 ## Repo and deploys
 
@@ -85,9 +85,16 @@ Local page order: hero, manifesto line (manifesto and "strike the script" are no
 - **Checked:** Chrome at 1440 and 390 wide; WebKit (Safari's engine) at desktop and iPhone 14 size; Firefox desktop; reduced motion; no-WebGL. No console errors anywhere. 60 fps in every section, materials 2 to 4.5 ms a frame (median). **Not checked:** a real phone.
 - **Shared change:** the material shader's drip blend can now be set per object, so ink on small text gets thin drips. The home page looks the same (default 34).
 
+## Mobile pass and handoff (2026-12-26, local, not deployed)
+
+- **Phone audit** of all three pages in WebKit (Safari's engine) at 320, 360 and 390 wide. Fixed: on the about page, the cursors flying in could scroll the page sideways on iPhones (iOS ignores `overflow-x` on body, so it's now also set on `html`). Fixed: email and logo links were too small to tap comfortably (bigger hit areas, no visual change). Fixed: the "we will" pills were too wide at 360. No console errors, no failed requests. The only flags left are the small "(01)" work count and the "photo soon" stand-in note.
+- **About page:** on phones, tapping a team photo flips between the portrait and the candid (no hover on touch). Tested with sample photos.
+- **Build and backend:** the site has no backend (static pages, `mailto:` contact). `npm run build` passes, and the dashboard (`dashboard/`, Next.js) builds cleanly. Live: `/`, the pitch page, robots, sitemap and the share image return 200, and www redirects with a 308.
+- **Handoff for other tools:** `AGENTS.md` now holds the rules for every agent (Codex reads it automatically, and `CLAUDE.md` imports it). `HANDOVER.md` is rewritten: code map, common jobs (adding the team photos, projects, copy), checks, and notes for Lovable/Codex. `tools/qa/mobile-audit.mjs` is the phone check.
+
 ## Live vs local
 
-Everything on `main` is live except the about page and the nav/footer links to it (last deployed 2026-12-24: lens alignment, CSS milk fallback, www redirect fix). The dashboard is local only.
+Everything on `main` is live except the about page, the nav/footer links to it and the 2026-12-26 mobile fixes (last deployed 2026-12-24: lens alignment, CSS milk fallback, www redirect fix). The dashboard is local only.
 
 ## Broken or unfinished
 
