@@ -73,5 +73,5 @@ Sheet reads are cached for about 60 seconds.
 ## Notes
 
 - Brand theme (coral, ink, Figtree) lives at the end of `app/globals.css`.
-- `npm run lint` may still flag issues inside SmoothUI's own components. Those files are upstream.
+- `npm run lint` checks the Offskript screens and pipeline code. SmoothUI's vendor components are left as shipped.
 - Profile and Settings are still template screens. They do not show pipeline numbers.

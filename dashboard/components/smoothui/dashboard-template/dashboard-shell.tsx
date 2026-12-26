@@ -121,11 +121,11 @@ export const SCREEN_TITLE: Record<AppScreen, string> = {
  * moment the template is installed. Swap it for your theme hook if you have one.
  */
 const useDocumentTheme = () => {
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-  }, []);
+  const [isDark, setIsDark] = useState(
+    () =>
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("dark"),
+  );
 
   const toggle = () => {
     const next = !document.documentElement.classList.contains("dark");

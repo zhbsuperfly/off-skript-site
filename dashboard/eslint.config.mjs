@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // SmoothUI ships these as upstream template code. Lint the Offskript
+    // screens in dashboard-template, not the vendor chart and UI kit.
+    "components/smoothui/**",
+    "!components/smoothui/dashboard-template/**",
   ]),
 ]);
 
