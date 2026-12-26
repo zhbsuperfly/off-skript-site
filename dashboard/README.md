@@ -1,31 +1,77 @@
 # Offskript back office
 
-Pipeline and outreach dashboard for Offskript, built on SmoothUI's dashboard template (Next.js, React, Tailwind). It's separate from the website in the repo root and never ships with it.
+Pipeline dashboard for Offskript. It reads the **Tilt State Pipeline** Google Sheet and never writes back. The sheet stays the source of truth; the growth agent keeps adding leads there.
 
-## Run it
+This app is separate from the marketing site in the repo root. Deploy it as its own Vercel project with **Root Directory** `dashboard`. Do not point the existing `off-skript-site` project at this folder.
+
+## Run it locally
 
 ```bash
+cd dashboard
+cp .env.example .env.local
+# Demo without Google credentials:
+#   PIPELINE_USE_FIXTURE=1
 npm install
 npm run dev -- -p 4330
 ```
 
 Then open http://localhost:4330.
 
-## What's in it
+Without credentials and without fixture mode, the screens load a clear **not connected** state.
 
-- **Overview:** KPIs, the sales funnel from prospect to won, follow-ups due, drinks vs skincare, and sequence health.
-- **Pipeline:** every lead, with stage tabs, search, a vertical filter and row actions.
-- **Outreach:** sequence stats, the outreach funnel, what goes out next, and sequence cards you can pause.
-- **Profile, Settings and sign-in screens:** from the template. The sign-in screens are UI only; there's no real login.
+## What it shows
 
-## Data
+- **Overview:** open pipeline value, booked and paid revenue from Wins, leads by stage, leads by channel, next steps, latest weekly targets.
+- **Pipeline:** every lead, filterable by stage and channel. Read-only.
+- **Weekly:** targets vs actuals by channel, plus channel status from the Channels tab.
 
-Everything comes from `components/smoothui/dashboard-template/pipeline-data.ts`, and **all of it is sample data**: every brand, contact and number is made up. `IS_SAMPLE` drives the "Sample data" badges. The offer, the price ladder and the target customers are real, taken from `alignment/DECISIONS.md`.
+Column positions are not hardcoded. The app reads the header row at runtime and matches names such as `Value ($)` and `Booked ($)`.
 
-Before real leads go in, swap that module for a real source (a CRM, Notion or a sheet) and add real auth. Don't deploy it publicly until then.
+## Connect the real sheet
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create or pick a project.
+2. Enable the **Google Sheets API**.
+3. Create a **service account**. Create a JSON key and copy `client_email` and `private_key`.
+4. Open the [Tilt State Pipeline sheet](https://docs.google.com/spreadsheets/d/1uUsH_j1kRpP1anSZJYMe5JiaHC3G-Te-Pnn4cBlFRUg) and share it with the service account email as **Viewer**.
+5. Set the env vars below.
+
+Keep the private key on one line in Vercel, with `\n` for line breaks. The app turns those back into a real key.
+
+## Env vars
+
+| Name | Required | Purpose |
+|---|---|---|
+| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | for live data | Service account email |
+| `GOOGLE_PRIVATE_KEY` | for live data | Service account private key |
+| `PIPELINE_SHEET_ID` | for live data | `1uUsH_j1kRpP1anSZJYMe5JiaHC3G-Te-Pnn4cBlFRUg` |
+| `PIPELINE_USE_FIXTURE` | no | `1` to demo with made-up rows shaped like the real tabs |
+| `DASHBOARD_USER` | no | Basic-auth username. Defaults to `offskript` |
+| `DASHBOARD_PASSWORD` | yes on Vercel | Shared password. Production refuses to serve the dashboard if this is empty |
+
+Never commit `.env.local` or a service-account JSON file.
+
+## Protect the dashboard
+
+The template sign-in screens were UI only. This app uses HTTP basic auth in `proxy.ts`.
+
+- Locally, if `DASHBOARD_PASSWORD` is empty, the dashboard stays open so you can demo fixtures.
+- On Vercel (`NODE_ENV=production` or `VERCEL=1`), a missing password returns 503 and no pipeline data.
+- Sign out hits `/logout`, which returns 401 so the browser drops the basic-auth prompt.
+
+Client names and deal values are private. Do not deploy this app without `DASHBOARD_PASSWORD`.
+
+## Deploy on Vercel
+
+1. Create a **new** Vercel project for the dashboard. Leave the marketing site on `off-skript-site`.
+2. Set **Root Directory** to `dashboard`.
+3. Framework: Next.js. Build command `npm run build`.
+4. Add the env vars above for Production and Preview.
+5. Deploy. Optional: attach a subdomain such as `admin.offskript.studio`. Do not replace `offskript.studio`.
+
+Sheet reads are cached for about 60 seconds.
 
 ## Notes
 
 - Brand theme (coral, ink, Figtree) lives at the end of `app/globals.css`.
-- `npm run lint` flags issues inside SmoothUI's own components. They're upstream code, left as shipped; `next build` passes.
-- Read `AGENTS.md` before changing Next.js code: this Next.js version differs from older docs.
+- `npm run lint` may still flag issues inside SmoothUI's own components. Those files are upstream.
+- Profile and Settings are still template screens. They do not show pipeline numbers.

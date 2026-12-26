@@ -9,7 +9,7 @@ For whoever picks this up next: Claude, Codex, Lovable or a person. Read `AGENTS
 - **Code:** GitHub `zhbsuperfly/off-skript-site` (private), branch `main`. Locally at `/Users/zachary/Documents/Zach/OFFSkript/site2`.
 - **Contact:** zach@offskript.studio (email hosted on Zoho).
 - **DNS:** at name.com. `@` A → `76.76.21.21`, `www` CNAME → Vercel. **Keep name.com's nameservers.** Moving DNS to Vercel would break the Zoho email.
-- **Backend:** none. The site is static: contact is `mailto:` links, with no forms, database or API routes. `dashboard/` is a separate Next.js back-office app that only runs locally on sample data (see below).
+- **Backend:** none on the marketing site. Contact is `mailto:` links, with no forms, database or API routes. `dashboard/` is a separate Next.js back-office app that reads the Tilt State Pipeline sheet (see below).
 
 ## Run, build, deploy
 
@@ -88,7 +88,7 @@ Copy lives in the HTML files (`index.html`, `about/index.html`) and in `PROJECTS
 
 ## Dashboard (separate app, local only)
 
-`dashboard/` is a Next.js + SmoothUI back office: pipeline, outreach and KPIs. Run it with `npm --prefix dashboard run dev -- -p 4330`. It builds cleanly (checked 2026-12-26). **All data is sample data**, in `dashboard/components/smoothui/dashboard-template/pipeline-data.ts`, and the sign-in screens have no real auth behind them. Don't put it online until it has a real data source and login. It has its own `dashboard/AGENTS.md`.
+`dashboard/` is a Next.js + SmoothUI back office that reads the Tilt State Pipeline Google Sheet. Run it with `npm --prefix dashboard run dev -- -p 4330`. Setup, env vars and Vercel steps are in `dashboard/README.md`. It has its own `dashboard/AGENTS.md`. Deploy it as a separate Vercel project with root directory `dashboard`; do not attach it to the marketing site.
 
 ## Notes for Lovable and Codex
 

@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Offskript · Back office",
-  description: "Internal pipeline and outreach.",
+  description: "Internal sales pipeline.",
   robots: { follow: false, index: false },
 };
 

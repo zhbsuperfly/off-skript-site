@@ -2,47 +2,38 @@
 
 import Toaster from "@/components/smoothui/toast";
 import { cn } from "@/lib/utils";
+import type { PipelineSnapshot } from "@/lib/pipeline/types";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { DURATION_INSTANT, EASE_OUT } from "@/components/smoothui/lib/animation";
-import { CredentialsScreen, ForgotPasswordScreen } from "./auth-screens";
 import {
   type AppScreen,
   type DashboardScreen,
-  isAuthScreen,
 } from "./dashboard-data";
 import { DashboardShell } from "./dashboard-shell";
-import { OutreachScreen } from "./outreach-screen";
 import { OverviewScreen } from "./overview-screen";
 import { PipelineScreen } from "./pipeline-screen";
 import { ProfileScreen } from "./profile-screen";
 import { SettingsScreen } from "./settings-screen";
+import { WeeklyScreen } from "./weekly-screen";
 
 const SCREEN_FADE = { duration: 0.2, ease: EASE_OUT };
 
 export interface DashboardTemplateProps {
   className?: string;
-  /** Which screen opens first. Defaults to the overview. */
+  snapshot: PipelineSnapshot;
   defaultScreen?: DashboardScreen;
-  /** Called on every navigation, so you can mirror it into your router. */
   onScreenChange?: (screen: DashboardScreen) => void;
-  /** Controlled screen. Pair with `onScreenChange`. */
   screen?: DashboardScreen;
 }
 
 /**
- * Offskript's internal back office: pipeline overview with a sales funnel, the
- * lead table, outreach sequences, plus profile and settings behind
- * a collapsible sidebar, plus sign in, sign up and password reset in front of it.
- *
- * There is no backend. Every number comes from `dashboard-data.ts` and every
- * submit resolves on a timer, so each screen and each of its states can be seen
- * without an API. Navigation is one piece of state rather than a router, so the
- * template drops into any framework; map `screen` onto your routes when you wire
- * it up.
+ * Offskript's internal back office. Pipeline numbers are read on the server
+ * from the Tilt State Pipeline sheet and passed in as `snapshot`.
  */
 const DashboardTemplate = ({
   className,
+  snapshot,
   defaultScreen = "overview",
   onScreenChange,
   screen: screenProp,
@@ -52,14 +43,19 @@ const DashboardTemplate = ({
   const screen = screenProp ?? internalScreen;
   const shouldReduceMotion = useReducedMotion();
 
-  // Always update internal state, then tell the listener: a consumer that only
-  // listens still gets a working template.
   const navigate = (next: DashboardScreen) => {
     setInternalScreen(next);
     onScreenChange?.(next);
   };
 
   const transition = shouldReduceMotion ? DURATION_INSTANT : SCREEN_FADE;
+  const appScreen: AppScreen =
+    screen === "pipeline" ||
+    screen === "weekly" ||
+    screen === "profile" ||
+    screen === "settings"
+      ? screen
+      : "overview";
 
   return (
     <Toaster>
@@ -70,44 +66,31 @@ const DashboardTemplate = ({
         )}
       >
         <AnimatePresence initial={false} mode="wait">
-          {isAuthScreen(screen) ? (
-            <motion.div
-              animate={{ opacity: 1 }}
-              className="flex min-h-0 w-full"
-              exit={{ opacity: 0 }}
-              initial={{ opacity: 0 }}
-              // Sign in and sign up share a key: AuthForm animates between them.
-              key={screen === "forgot-password" ? "forgot" : "credentials"}
-              transition={transition}
+          <motion.div
+            animate={{ opacity: 1 }}
+            className="flex min-h-0 w-full"
+            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }}
+            key="app"
+            transition={transition}
+          >
+            <DashboardShell
+              onNavigate={navigate}
+              onSignOut={() => {
+                // Full navigation so the browser drops HTTP basic auth.
+                // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+                window.location.href = "/logout";
+              }}
+              screen={appScreen}
+              snapshot={snapshot}
             >
-              {screen === "forgot-password" ? (
-                <ForgotPasswordScreen onNavigate={navigate} />
-              ) : (
-                <CredentialsScreen
-                  mode={screen}
-                  onAuthenticated={() => navigate("overview")}
-                  onNavigate={navigate}
-                />
-              )}
-            </motion.div>
-          ) : (
-            <motion.div
-              animate={{ opacity: 1 }}
-              className="flex min-h-0 w-full"
-              exit={{ opacity: 0 }}
-              initial={{ opacity: 0 }}
-              key="app"
-              transition={transition}
-            >
-              <DashboardShell
-                onNavigate={navigate}
-                onSignOut={() => navigate("sign-in")}
-                screen={screen}
-              >
-                <AppScreenView navigate={navigate} screen={screen} />
-              </DashboardShell>
-            </motion.div>
-          )}
+              <AppScreenView
+                navigate={navigate}
+                screen={appScreen}
+                snapshot={snapshot}
+              />
+            </DashboardShell>
+          </motion.div>
         </AnimatePresence>
       </div>
     </Toaster>
@@ -117,26 +100,32 @@ const DashboardTemplate = ({
 const AppScreenView = ({
   navigate,
   screen,
+  snapshot,
 }: {
   navigate: (screen: DashboardScreen) => void;
   screen: AppScreen;
+  snapshot: PipelineSnapshot;
 }) => {
   switch (screen) {
     case "pipeline":
-      return <PipelineScreen />;
-    case "outreach":
-      return <OutreachScreen />;
+      return <PipelineScreen snapshot={snapshot} />;
+    case "weekly":
+      return <WeeklyScreen snapshot={snapshot} />;
     case "profile":
       return <ProfileScreen onNavigate={navigate} />;
     case "settings":
       return (
         <SettingsScreen
           onNavigate={navigate}
-          onSignOut={() => navigate("sign-in")}
+          onSignOut={() => {
+            // Full navigation so the browser drops HTTP basic auth.
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+            window.location.href = "/logout";
+          }}
         />
       );
     default:
-      return <OverviewScreen onNavigate={navigate} />;
+      return <OverviewScreen onNavigate={navigate} snapshot={snapshot} />;
   }
 };
 

@@ -53,8 +53,8 @@ import {
   useState,
 } from "react";
 import { DURATION_INSTANT, SPRING_DEFAULT } from "@/components/smoothui/lib/animation";
+import type { PipelineSnapshot } from "@/lib/pipeline/types";
 import { type AppScreen, VIEWER, WORKSPACE } from "./dashboard-data";
-import { DEALS, IS_SAMPLE, isOpen, SEQUENCES } from "./pipeline-data";
 import { OffskriptLogo } from "./offskript-logo";
 
 interface NavItem {
@@ -65,7 +65,9 @@ interface NavItem {
   label: string;
 }
 
-const NAV_GROUPS: { items: NavItem[]; label: string }[] = [
+const navGroups = (
+  snapshot: PipelineSnapshot,
+): { items: NavItem[]; label: string }[] => [
   {
     items: [
       {
@@ -74,16 +76,16 @@ const NAV_GROUPS: { items: NavItem[]; label: string }[] = [
         label: "Overview",
       },
       {
-        count: DEALS.filter(isOpen).length,
+        count: snapshot.openLeadCount,
         icon: <Filter aria-hidden="true" />,
         id: "pipeline",
         label: "Pipeline",
       },
       {
-        count: SEQUENCES.filter((sequence) => sequence.active).length,
+        count: snapshot.weekly.length,
         icon: <Send aria-hidden="true" />,
-        id: "outreach",
-        label: "Outreach",
+        id: "weekly",
+        label: "Weekly",
       },
     ],
     label: "Workspace",
@@ -105,10 +107,8 @@ const NAV_GROUPS: { items: NavItem[]; label: string }[] = [
   },
 ];
 
-const NAV = NAV_GROUPS.flatMap((group) => group.items);
-
 export const SCREEN_TITLE: Record<AppScreen, string> = {
-  outreach: "Outreach",
+  weekly: "Weekly",
   overview: "Overview",
   pipeline: "Pipeline",
   profile: "Profile",
@@ -141,6 +141,7 @@ export interface DashboardShellProps {
   onNavigate: (screen: AppScreen) => void;
   onSignOut: () => void;
   screen: AppScreen;
+  snapshot: PipelineSnapshot;
 }
 
 export const DashboardShell = ({
@@ -148,6 +149,7 @@ export const DashboardShell = ({
   onNavigate,
   onSignOut,
   screen,
+  snapshot,
 }: DashboardShellProps) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -222,6 +224,7 @@ export const DashboardShell = ({
       onOpenSearch={() => setIsPaletteOpen(true)}
       screen={screen}
       showNews={showNews}
+      snapshot={snapshot}
     />
   );
 
@@ -288,7 +291,9 @@ export const DashboardShell = ({
         <CommandList>
           <CommandEmpty>Nothing matches that.</CommandEmpty>
           <CommandGroup heading="Go to">
-            {NAV.map((item) => (
+            {navGroups(snapshot)
+              .flatMap((group) => group.items)
+              .map((item) => (
               <CommandItem
                 key={item.id}
                 onSelect={() => go(item.id)}
@@ -349,6 +354,7 @@ interface NavPaneProps {
   onOpenSearch: () => void;
   screen: AppScreen;
   showNews: boolean;
+  snapshot: PipelineSnapshot;
 }
 
 const NavPane = ({
@@ -359,8 +365,10 @@ const NavPane = ({
   onOpenSearch,
   screen,
   showNews,
+  snapshot,
 }: NavPaneProps) => {
   const { collapsed } = useSidebar();
+  const groups = navGroups(snapshot);
 
   return (
     <>
@@ -416,7 +424,7 @@ const NavPane = ({
       </SidebarHeader>
 
       <SidebarContent className="gap-5 px-3 pt-3">
-        {NAV_GROUPS.map((group) => (
+        {groups.map((group) => (
           <div key={group.label}>
             {collapsed ? null : (
               <p className="px-2.5 pb-1.5 font-medium text-muted-foreground text-xs">
@@ -460,7 +468,10 @@ const NavPane = ({
               onClick={() =>
                 toast("Where the data lives", {
                   description:
-                    "dashboard/components/smoothui/dashboard-template/pipeline-data.ts",
+                    snapshot.source === "sheet"
+                      ? "Tilt State Pipeline Google Sheet, read-only."
+                      : snapshot.message ??
+                        "Connect the sheet with the env vars in dashboard/.env.example.",
                 })
               }
             >
@@ -469,10 +480,18 @@ const NavPane = ({
           </SidebarMenuItem>
         </SidebarMenu>
 
-        {showNews && !collapsed && IS_SAMPLE ? (
+        {showNews &&
+        !collapsed &&
+        (snapshot.source === "fixture" ||
+          snapshot.source === "disconnected" ||
+          snapshot.source === "error") ? (
           <div className="rounded-xl bg-muted/70 p-4">
             <div className="flex items-start justify-between gap-2">
-              <p className="font-medium text-sm">Sample data</p>
+              <p className="font-medium text-sm">
+                {snapshot.source === "fixture"
+                  ? "Fixture data"
+                  : "Sheet not connected"}
+              </p>
               <SmoothButton
                 aria-label="Dismiss notice"
                 className="-mt-1 -mr-1 text-muted-foreground"
@@ -485,8 +504,7 @@ const NavPane = ({
               </SmoothButton>
             </div>
             <p className="mt-1 text-pretty text-muted-foreground text-sm">
-              Every brand, contact and number here is made up. Swap in the
-              real pipeline before reading anything into it.
+              {snapshot.message}
             </p>
           </div>
         ) : null}

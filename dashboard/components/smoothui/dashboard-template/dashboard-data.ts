@@ -13,7 +13,7 @@ import { landscapes } from "@/lib/smoothui-data/scenes";
 export type DashboardScreen =
   | "overview"
   | "pipeline"
-  | "outreach"
+  | "weekly"
   | "profile"
   | "settings"
   | "sign-in"
@@ -22,7 +22,7 @@ export type DashboardScreen =
 
 export type AppScreen = Extract<
   DashboardScreen,
-  "overview" | "pipeline" | "outreach" | "profile" | "settings"
+  "overview" | "pipeline" | "weekly" | "profile" | "settings"
 >;
 
 export type AuthScreen = Exclude<DashboardScreen, AppScreen>;
