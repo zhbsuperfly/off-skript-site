@@ -442,7 +442,7 @@ const PasswordSettings = ({ onSignOut }: { onSignOut: () => void }) => {
         }
         description={
           <>
-            We'll alert you at{" "}
+            We&apos;ll alert you at{" "}
             <span className="font-medium text-foreground">{VIEWER.email}</span>{" "}
             if there is unusual activity on your account.
           </>
@@ -746,7 +746,7 @@ const NotificationSettings = () => {
         >
           <Radio value="email">Email only</Radio>
           <Radio value="push">Email and mobile push</Radio>
-          <Radio value="none">Don't send urgent alerts</Radio>
+          <Radio value="none">Don&apos;t send urgent alerts</Radio>
         </RadioGroup>
       </FormRow>
     </Section>

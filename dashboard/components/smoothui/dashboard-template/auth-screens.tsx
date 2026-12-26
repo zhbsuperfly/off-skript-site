@@ -27,7 +27,6 @@ import {
   WORKSPACE,
 } from "./dashboard-data";
 import { OffskriptLogo } from "./offskript-logo";
-import { fmtUsd, PIPELINE_KPIS } from "./pipeline-data";
 
 const SUBMIT_DELAY_MS = 1100;
 const SUCCESS_HOLD_MS = 700;
@@ -36,8 +35,6 @@ const CODE_LENGTH = 6;
 /* -------------------------------------------------------------------------- */
 /*                                   Layout                                   */
 /* -------------------------------------------------------------------------- */
-
-const [PIPELINE] = PIPELINE_KPIS;
 
 /**
  * Form on one side, a live material on the other. The liquid metal panel is
@@ -56,7 +53,7 @@ export const AuthLayout = ({ children }: { children: ReactNode }) => (
         {children}
       </div>
       <p className="text-muted-foreground text-sm">
-        © 2026 {WORKSPACE.name}. Demo data.
+        © 2026 {WORKSPACE.name}. Internal.
       </p>
     </div>
 
@@ -77,10 +74,7 @@ export const AuthLayout = ({ children }: { children: ReactNode }) => (
         <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="text-muted-foreground text-sm">
-              {PIPELINE.label} (sample)
-            </p>
-            <p className="mt-1 font-semibold text-3xl tabular-nums tracking-tight">
-              {fmtUsd(PIPELINE.value)}
+              Access is gated by the dashboard password.
             </p>
           </div>
         </div>

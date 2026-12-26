@@ -32,10 +32,10 @@ Written by Claude (site build). Rewritten in full at the end of every work sessi
 
 - **Where:** `dashboard/`, a separate Next.js app (SmoothUI + Tailwind). It isn't part of the website build and never ships with it.
 - **Run it:** `npm --prefix dashboard run dev -- -p 4330`, then open http://localhost:4330.
-- **Screens:** Overview (KPIs, sales funnel, follow-ups, drinks vs skincare, sequences), Pipeline (deal table with stage tabs, search, vertical filter and row actions), Outreach (sequence stats, outreach funnel, next sends, sequence cards with pause switches), plus Profile and Settings from the template.
-- **Data:** **all sample data**, in `dashboard/components/smoothui/dashboard-template/pipeline-data.ts`. Every brand, contact and number is made up, and each screen shows a "Sample data" badge. Only the offer, the price ladder and the target customers are real (from DECISIONS.md).
-- **Checked 2026-12-23:** all three screens work on desktop and at phone width, with a clean console. The type check and production build pass. Lint flags 19 issues, all in SmoothUI's own components and the template's shell and settings screens, none in the Offskript screens.
-- **Not safe to put online yet:** the sign-in screens are template UI with no real login behind them. Before real leads go in, it needs a real data source (CRM, Notion or a sheet) and real auth, or it stays local.
+- **Screens:** Overview (pipeline value, booked revenue, stages, channels, next steps), Pipeline (leads by stage), Weekly (targets vs actuals), plus Profile and Settings from the template.
+- **Data:** reads the Tilt State Pipeline Google Sheet on the server. Fixture mode (`PIPELINE_USE_FIXTURE=1`) uses made-up rows shaped like the real tabs. Without credentials it shows a not-connected state.
+- **Auth:** HTTP basic auth via `DASHBOARD_PASSWORD`. Production refuses to serve the dashboard if that password is missing.
+- **Not live yet:** deploy as its own Vercel project with root directory `dashboard`. Do not attach it to `off-skript-site`.
 
 ## Landing page refresh (live since 2026-12-24)
 
@@ -94,7 +94,7 @@ Local page order: hero, manifesto line (manifesto and "strike the script" are no
 
 ## Live vs local
 
-Everything on `main` is live except the about page, the nav/footer links to it and the 2026-12-26 mobile fixes (last deployed 2026-12-24: lens alignment, CSS milk fallback, www redirect fix). The dashboard is local only.
+Everything on `main` is live except the about page, the nav/footer links to it and the 2026-12-26 mobile fixes (last deployed 2026-12-24: lens alignment, CSS milk fallback, www redirect fix). The dashboard is local only until it is deployed as its own Vercel project.
 
 ## Broken or unfinished
 
@@ -112,7 +112,7 @@ Everything on `main` is live except the about page, the nav/footer links to it a
 3. Add the 4 real projects next to the G-Star concept (needs the assets listed below; work cards can already play video).
 4. Add social links, then analytics and a privacy note.
 5. Run Lighthouse on the live site and test on real iPhone and Android phones. Then launch.
-6. Dashboard (separate track): once Zach picks where the real pipeline lives, connect it and add a real login.
+6. Dashboard (separate track): share the Tilt State Pipeline sheet with the service account, set the Vercel env vars, and deploy the dashboard as its own project.
 
 ## What I need
 
@@ -132,4 +132,4 @@ Everything on `main` is live except the about page, the nav/footer links to it a
 - **Analytics:** Vercel Web Analytics (one switch in the dashboard) or Plausible (about $9/mo).
 - **GitHub:** connect it in Vercel (see above).
 - **Pitch page:** confirm gary@offskript.studio exists in Zoho.
-- **Dashboard:** where the real pipeline should live (a CRM, Notion or a Google Sheet) so the dashboard can read it instead of sample data.
+- **Dashboard:** create the Google service account, share the Tilt State Pipeline sheet with it as Viewer, and set the env vars listed in `dashboard/README.md`.
