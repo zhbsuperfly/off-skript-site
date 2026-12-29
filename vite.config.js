@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         about: resolve(__dirname, "about/index.html"),
+        work: resolve(__dirname, "work/index.html"),
         "gstar-x-marshall": resolve(__dirname, "p/gstar-x-marshall/index.html"),
       },
     },

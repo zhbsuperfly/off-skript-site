@@ -73,3 +73,7 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2026-12-24 · Zach**
 **Decision:** Build the about page as "the cast" at `/about/`: cursors that turn into names, team cards dealt from a deck with stock titles struck out, won't/will rules, and studio facts in glass orbs. Use stand-in team cards until the real details arrive, and keep it local until then.
 **Reason:** The site is built around AI agents, so the about page shows the people behind every cursor. Same material system, no flat UI.
+
+**2026-12-29 · site build (from Zach's request)**
+**Decision:** Replace the single Marshall × G-Star work card with Zach's published Upwork portfolio. Home shows 8 featured pieces led by product films, launch loops and landing pages. The other 3 live on `/work/`. Copy is short titles, one-line descriptions and tags from the Upwork text. No dates, metrics or "concept" labels. Brand name on the cards is G-Star, not G-Star RAW. African Extracts and A Taste From Heaven stay off the grid until there are assets.
+**Reason:** The work section needed the real pieces. The locked Selected Work list still names two projects that are not in the Upwork pack.

@@ -85,3 +85,13 @@ Claude built `/about/` ("the cast") with draft copy and stand-in team cards. It 
 4. **Studio facts:** "the facts, nothing rounded up." 2026 (founded) / city (where we work from) / 5–7 (days for a launch sprint) / 2 (things we love: drinks and skincare). Check that "5–7 days" matches the Sprint offer.
 
 **Zach, to finish the page:** team names, real roles, one line each, and 2 photos per person (a portrait and a candid, at least 1200px wide), plus the city. Won't-lines must fit on one line (about 30 characters). Will-pills work best under 35 characters.
+
+## Q11 · @zach · Work section: featured set, casino work, missing pieces
+
+The home grid now shows 8 Upwork pieces: sapsucker, flag hill farm, marshall × g-star, onebet film, car lover club, kinetic type, lekkerai, cara saven. `/work/` adds the studio site, the OneBet lobby and the kinetic breakdown.
+
+Please confirm:
+1. Is OneBet OK on the public studio site, given the offer is drinks and skincare launches?
+2. African Extracts and A Taste From Heaven are still on the locked Selected Work list, but there are no assets. Leave them off until you send images or films?
+3. The pitch page still says "G-Star RAW". The work cards say "g-star". Should the pitch page match?
+4. Live URLs for OneBet, the films and the kinetic pieces, if you want those case studies to link out.

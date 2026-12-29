@@ -1,4 +1,4 @@
-# Handover: Offskript site (as of 2026-12-26)
+# Handover: Offskript site (as of 2026-12-29)
 
 For whoever picks this up next: Claude, Codex, Lovable or a person. Read `AGENTS.md` first (the rules), then this file (how it works), then `alignment/STATUS.md` (what's live and what's next).
 
@@ -16,7 +16,7 @@ For whoever picks this up next: Claude, Codex, Lovable or a person. Read `AGENTS
 ```bash
 npm install
 npm run dev        # http://localhost:4320 (fixed port)
-npm run build      # outputs dist/ (all three pages)
+npm run build      # outputs dist/ (home, work, about, pitch)
 npx vercel@latest deploy --prod -y --scope blueberry-ed60   # live site, only when Zach asks
 ```
 
@@ -27,6 +27,7 @@ Pushing to GitHub doesn't deploy, because Vercel isn't connected to the repo yet
 | URL | File | Script / styles | State |
 |---|---|---|---|
 | `/` | `index.html` | `src/main.js`, `src/style.css` | live |
+| `/work/` | `work/index.html` | `src/work-page.js`, `src/work-grid.js`, `src/projects.js` | on the portfolio branch, not deployed |
 | `/about/` | `about/index.html` | `src/about.js`, `src/about.css` (plus `style.css`) | **local only**, stand-in team, noindex |
 | `/p/gstar-x-marshall/` | `p/gstar-x-marshall/index.html` | `src/pitch/gstar.js`, `src/pitch/gstar.css` | live, unlisted (noindex) |
 
@@ -37,7 +38,11 @@ To add a page: create `<name>/index.html` and add it to `rollupOptions.input` in
 - **`src/material.js`**: the material renderer. One WebGL2 context draws every "object" (pills, cards, orbs, strikes, liquid) as lit milk, glass, coral or lime. Each object gets its own 2D canvas (`.mat-c`) inside its element. Shapes: 0 slab, 1 line + blobs (ink, liquid), 2 baked word, 3 drop.
 - **`src/skin.js`**: the design system for materials. It maps CSS selectors to finishes. **To make a new element look real, add its selector here.** Don't use CSS gradients. Example: `$$(".my-pill").forEach((el) => add(el, { mat: "glass", b: 15, shadow: 4 }));`
 - **`src/gl.js`**: three.js logo marks (the 3D "os" logo in the hero, CTA and loader). Loaded lazily after the first screen.
-- **`src/main.js`**: home page motion, all in one rAF loop: loader, hero, manifesto line, work card, services thread, process cards and pour, marquee, CTA. The `PROJECTS` array at the top drives the work section.
+- **`src/main.js`**: home page motion, all in one rAF loop: loader, hero, manifesto line, work grid, services thread, process cards and pour, marquee, CTA.
+- **`src/projects.js`**: every portfolio piece. `featured: true` is the home grid; `/work/` shows the full list.
+- **`src/work-grid.js`**: cards, muted loops, typing tags and the case overlay. Used by the home page and `/work/`.
+- **`src/work-page.js`**: the all-work page.
+- **`public/work/`**: webp stills and short mp4 loops.
 - **`src/cursors.js`**: the hero's design-agent cursor (taps the logo, changes its finish, strikes "skip." → "rewatch.").
 - **`src/intro.js`, `src/mark-path.js`**: the loader, where the logo draws itself as line art.
 - **`src/sound.js`**: the optional sound toggle (shared by home and about).
@@ -68,7 +73,7 @@ The about link is already in the home nav and footer. **Don't deploy the home pa
 
 ### Add a project to the work section
 
-Add an entry to `PROJECTS` in `src/main.js`: `id`, `name`, `tags`, `client`, `year`, `tag`, `media: { poster, video }`, `bg` (3 colours), `story` (40–80 words), and an optional `link`. Media goes in `public/`. Videos: MP4, muted loop, under about 10 MB. Get the client's OK before showing their work.
+Add an entry to `PROJECTS` in `src/projects.js`: `id`, `name`, `tags`, `desc`, `role`, `media: { poster, video }`, `bg` (3 colours), `story`, and an optional `link`. Set `featured: true` to put it on the home grid. Media goes in `public/work/<id>/`. Videos: MP4, muted loop, under about 10 MB. Do not invent dates, metrics or results.
 
 ### Swap draft copy for approved copy
 
@@ -82,7 +87,7 @@ Copy lives in the HTML files (`index.html`, `about/index.html`) and in `PROJECTS
   npm i --no-save playwright && npx playwright install webkit
   node tools/qa/mobile-audit.mjs /about/ 360     # path, width; screenshots go to /tmp/offskript-qa/
   ```
-  The last audit (2026-12-26) was clean on all three pages at 320, 360 and 390 wide. The only flags left were the small "(01)" work count and the "photo soon" stand-in note.
+  The last audit (2026-12-29) of `/` and `/work/` at 360 and 390 wide was clean apart from the small "(08)" / "(11)" work count. Earlier audits of the about page still flag the "photo soon" stand-in note.
 - **Speed:** materials cost about 2–7 ms a frame, and every section holds 60 fps on Zach's Mac. If you add objects, keep an eye on that.
 - **Still never tested:** a real iPhone or Android phone.
 
@@ -100,7 +105,8 @@ Copy lives in the HTML files (`index.html`, `about/index.html`) and in `PROJECTS
 
 - **Zach:**
   - about-page team details and photos, and the city
-  - real projects and assets for the work section
+  - review the portfolio work section on the pull request, then deploy if he wants it live
+  - assets for African Extracts and A Taste From Heaven, if those should join the grid
   - LinkedIn and socials for the footer
   - analytics choice (Vercel Web Analytics or Plausible), plus a privacy note
   - connect GitHub in Vercel
