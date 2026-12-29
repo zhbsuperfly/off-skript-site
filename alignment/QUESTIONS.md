@@ -88,10 +88,11 @@ Claude built `/about/` ("the cast") with draft copy and stand-in team cards. It 
 
 ## Q11 · @zach · Work section: featured set, casino work, missing pieces
 
-The home grid now shows 8 Upwork pieces: sapsucker, flag hill farm, marshall × g-star, onebet film, car lover club, kinetic type, lekkerai, cara saven. `/work/` adds the studio site, the OneBet lobby and the kinetic breakdown.
+The home grid now shows 8 Upwork pieces: sapsucker, flag hill farm, marshall × g-star, onebet film, onebet lobby, car lover club, kinetic type, lekkerai. `/work/` adds the studio site, cara saven and the kinetic breakdown.
 
 Please confirm:
 1. Is OneBet OK on the public studio site, given the offer is drinks and skincare launches?
+   **RESOLVED 2026-12-29:** Zach confirmed OneBet stays. Both the film and the lobby are on the home grid.
 2. African Extracts and A Taste From Heaven are still on the locked Selected Work list, but there are no assets. Leave them off until you send images or films?
 3. The pitch page still says "G-Star RAW". The work cards say "g-star". Should the pitch page match?
 4. Live URLs for OneBet, the films and the kinetic pieces, if you want those case studies to link out.

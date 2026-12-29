@@ -17,8 +17,9 @@ The live site still has the previous selected-work card (Marshall × G-Star). Th
 
 - **Home work section:** 8 featured projects from Zach's published Upwork portfolio. No placeholders.
 - **All work:** `/work/` lists all 11 pieces, with the same cards, loops and case overlay.
-- **Featured, in order:** sapsucker (3d product loop), flag hill farm (cider landing page), marshall × g-star (renders, film, pitch page), onebet film (3d brand film), car lover club (3d gallery), kinetic type (explainer series), lekkerai (wallpaper preview site), cara saven (wallpaper visualiser).
-- **On `/work/` only:** off skript site, onebet lobby, type breakdown.
+- **Featured, in order:** sapsucker (3d product loop), flag hill farm (cider landing page), marshall × g-star (renders, film, pitch page), onebet film (3d brand film), onebet lobby (casino and sportsbook web app), car lover club (3d gallery), kinetic type (explainer series), lekkerai (wallpaper preview site).
+- **On `/work/` only:** off skript site, cara saven, type breakdown.
+- **OneBet:** Zach confirmed both OneBet pieces stay. The lobby now sits next to the film on the home grid. Cara Saven moved to `/work/` to keep the home grid at 8.
 - **Media:** webp stills in `public/work/`. Four muted loops (sapsucker, onebet film, kinetic type, type breakdown) plus the existing Marshall teaser. Videos load when a card is on screen. Cards and the case overlay play them with a poster, `playsinline`, muted and looping.
 - **Copy:** short titles, one-line descriptions and tags drawn from the Upwork text. No dates, metrics, testimonials or invented results. Case studies are labelled "selected work".
 - **Not used:** African Extracts and A Taste From Heaven. Draft case copy was in the asset pack, but there are no images or films for them, and they are not in the 11 Upwork pieces.
@@ -55,7 +56,6 @@ Live is still the 2026-12-24 deploy. This branch adds the real work section and 
 ## What I need
 
 **From Zach:**
-- OK to show OneBet (casino / sportsbook) on a studio site aimed at drinks and skincare brands.
 - Whether African Extracts and A Taste From Heaven should join the grid once assets exist.
 - Whether the Marshall pitch page should drop "RAW" to match the work cards.
 - Live page URLs for OneBet, the films and the kinetic pieces, if he wants "see the live page" buttons.
