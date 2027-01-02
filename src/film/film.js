@@ -5,8 +5,9 @@ import { FPS, FRAMES, FORMATS } from "./timeline.js";
 import { Material } from "../material.js";
 import { GL } from "../gl.js";
 import * as strike from "./shots/strike.js";
+import * as pour from "./shots/pour.js";
 
-const SHOT_MODULES = [strike];
+const SHOT_MODULES = [strike, pour];
 const GL_URLS = ["/brand/mark-glass.webp", "/brand/mark-milk.webp"];
 
 const q = new URLSearchParams(location.search);
@@ -32,9 +33,9 @@ async function build() {
   M = await new Material().ready(); M.fixed = true;
   gl = new GL(glCanvas); await gl.load(GL_URLS); gl.fixed = true; gl.resize();
   const add = (el, o) => { el.classList.add("mat-host"); return M.add(el, { dark: 1, ...o }); };
-  const ctx = { root, fmt, format, M, gl, add };
+  const ctx = { root, fmt, format, M, gl, add, shots: {} };   // shots: what each earlier shot hands on (by id)
   runs = [];
-  for (const mod of SHOT_MODULES) runs.push(await mod.make(ctx));
+  for (const mod of SHOT_MODULES) { const r = await mod.make(ctx); ctx.shots[mod.ID] = r; runs.push(r); }
   frame = -1;
 }
 
@@ -48,7 +49,7 @@ async function step(f) {
 }
 
 let chain = Promise.resolve();
-const ready = (async () => { await document.fonts.ready; await document.fonts.load('150px "Fraunces Variable"'); await build(); })();
+const ready = (async () => { await document.fonts.ready; await document.fonts.load('140px "Fraunces Variable"'); await build(); })();
 
 window.film = {
   ready, format, frames: FRAMES, fps: FPS,

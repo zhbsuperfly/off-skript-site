@@ -2,6 +2,7 @@
 import { HEADLINE, typedAt, span, ease } from "../timeline.js";
 import { strikePts } from "../../ink.js";
 
+export const ID = "strike";
 export const LINES = ["launch ads", "people skip."];
 export const STRIKE = { t0: 1.2, t1: 1.75 };
 

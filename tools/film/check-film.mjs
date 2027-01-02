@@ -15,6 +15,13 @@ async function diff(browser, a, b) {
   await p.close(); return d;
 }
 
+// pixels that read as the coral ink (red high, green and blue well below it)
+async function coralPx(browser, png) {
+  const p = await browser.newPage();
+  const n = await p.evaluate(async (s) => { const bm = await createImageBitmap(await (await fetch("data:image/png;base64," + s)).blob()); const c = new OffscreenCanvas(bm.width, bm.height), x = c.getContext("2d"); x.drawImage(bm, 0, 0); const d = x.getImageData(0, 0, bm.width, bm.height).data; let k = 0; for (let i = 0; i < d.length; i += 4) k += d[i] > 180 && d[i + 1] < 160 && d[i] - d[i + 2] > 60; return k; }, png.toString("base64"));
+  await p.close(); return n;
+}
+
 export async function film(browser, url, only, ok) {
   for (const f of only ? [only] : Object.keys(FORMATS)) {
     const fmt = FORMATS[f], page = await browser.newPage({ viewport: { width: fmt.w, height: fmt.h } });
@@ -26,6 +33,12 @@ export async function film(browser, url, only, ok) {
     ok(`${f}: fonts + assets ready`, (await page.evaluate(() => document.fonts.check('118px "Fraunces Variable"'))) && bad.length === 0, bad.slice(0, 3).join(" | "));
     ok(`${f}: frames`, (await page.evaluate(() => window.film.frames)) === 450);
 
+    // a direct seek (no paint between the stepped frames), screenshotted straight away as the render does: the strike shows
+    await page.evaluate(() => window.film.seek(55));
+    const clip = await page.evaluate(() => { const r = document.querySelector(".w-skip").getBoundingClientRect(); return { x: r.left, y: r.top, width: r.width, height: r.height }; });
+    const coral = await coralPx(browser, await page.screenshot({ clip }));
+    ok(`${f}: strike drawn on a direct seek`, coral > 500, coral + " coral px");
+    await page.reload({ waitUntil: "load" }); await page.evaluate(() => window.film.ready);
     await page.evaluate(() => window.film.seek(60)); const A = await page.screenshot();
     await page.evaluate(() => window.film.seek(90)); await page.evaluate(() => window.film.seek(60)); const B = await page.screenshot();
     const d = await diff(browser, A, B);
@@ -33,7 +46,7 @@ export async function film(browser, url, only, ok) {
 
     for (const [shot, n] of Object.entries(SETTLED)) {
       await page.evaluate((n) => window.film.seek(n), n);
-      const boxes = await page.evaluate(() => [...document.querySelectorAll("[data-text]")].filter((e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.visibility === "visible" && +s.opacity > 0.05 && r.width > 0 && !e.closest("[hidden]"); }).map((e) => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim().slice(0, 24), x0: r.left, x1: r.right, y0: r.top, y1: r.bottom }; }));
+      const boxes = await page.evaluate(() => [...document.querySelectorAll("[data-text]")].filter((e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); let o = 1; for (let a = e; a; a = a.parentElement) o *= +getComputedStyle(a).opacity; return s.visibility === "visible" && o > 0.05 && r.width > 0 && !e.closest("[hidden]"); }).map((e) => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim().slice(0, 24), x0: r.left, x1: r.right, y0: r.top, y1: r.bottom }; }));
       const s = fmt.safe, out = boxes.filter((b) => b.x0 < s.x0 || b.x1 > s.x1 || b.y0 < s.y0 || b.y1 > s.y1);
       ok(`${f}: safe zones at ${shot} (frame ${n}, ${boxes.length} text)`, out.length === 0, out.map((b) => `${b.t} [${b.x0 | 0},${b.y0 | 0}–${b.x1 | 0},${b.y1 | 0}]`).join(" | "));
     }
