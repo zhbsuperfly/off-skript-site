@@ -45,6 +45,10 @@ Marshall × G-STAR carries a "self-initiated concept" label. Text says Offskript
 - Vercel Web Analytics is in the home, work and pitch pages, and turned on for the Vercel project. It counts from the next deploy.
 - Checked in Chrome: menu click and wheel at 1440, menu tap at 390, scroll-away during the strike, the analytics request on all three pages. **Not checked:** WebKit, a real phone, or real visits in the Vercel dashboard.
 
+## Draft copy (2027-01-02, not built)
+
+Hero, offer and contact drafts are in `alignment/copy/`, all `Status: draft`, with open questions in Q13. A working preview of the new offer section was made locally and is kept as a patch in the Claude project's files (`copy-preview/draft-copy-preview.patch`). It is not in this branch.
+
 ## Live vs local
 
 Live is still the 2026-12-24 deploy. This branch adds the real work section and `/work/`. About page, mobile tap-to-flip and the 2026-12-26 phone fixes are still undeployed on `main`.
