@@ -56,7 +56,7 @@ let mat = null;                                                         // the m
 let gl = null;                                                          // set only once WebGL is fully ready; until then the DOM fallback shows
 
 /* ================================================================== work grid + case study */
-const work = mountWork({ projects: PROJECTS, lenis, getGl: () => gl, canvas, reduce, Sound });
+const work = mountWork({ projects: PROJECTS, lenis, getMat: () => mat, reduce, Sound });
 const { projectEls, typeStep, openCase } = work;
 
 /* ================================================================== one line (manifesto + strike the script)
@@ -397,7 +397,7 @@ const boot = async () => {
   if (!useGL) pAssets = 1;
   glReady.then(() => (pAssets = 1));
   document.fonts.ready.then(() => (pFonts = 1));
-  if (!/[?&]nogl/.test(location.search)) document.fonts.ready.then(() => skin({ projects: PROJECTS })).then((s) => { mat = s; window.__os.mat = s; }).catch((e) => console.warn("materials off:", e));
+  if (!/[?&]nogl/.test(location.search)) document.fonts.ready.then(() => skin({ projects: PROJECTS })).then((s) => { mat = s; window.__os.mat = s; work.skinCase(); }).catch((e) => console.warn("materials off:", e));
   const t0 = performance.now(), CAP = 2200;                           // the loader never holds the door longer than this
   await new Promise((res) => {
     const tick = () => {
@@ -416,7 +416,6 @@ const boot = async () => {
   const attachGL = (g) => {
     if (!g) return;
     $$("[data-gl=mark]").forEach((el) => g.addMark(el));
-    projectEls.forEach((el, i) => { if (!PROJECTS[i].media) g.addCard(el, PROJECTS[i], i); });
     g.resize();
     g.warm();                                                         // compile shaders now, not mid-scroll
     gl = g;

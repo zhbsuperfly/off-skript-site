@@ -103,3 +103,7 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2027-01-02 · Zach (site copy)**
 **Decision:** The hero, offer, services, process and contact copy in `alignment/copy/` is approved as drafted. The home page gets an offer section, "the launch sprint", after selected work, showing only the $500 founding price.
 **Reason:** The site didn't say what Offskript sells, to whom, or for how much.
+
+**2027-01-02 · Zach (work pages)**
+**Decision:** Break the work down by category or by company, looking at two26 studio for structure. Claude picked company, with the industry on each card: 11 pieces become 8 companies. Waiting for Zach's review on the pull request.
+**Reason:** One card per company keeps related pieces together (the OneBet film and lobby, the cider film and page). Categories would split them, and most would hold only one or two pieces.

@@ -109,3 +109,11 @@ Zach approved the copy in `alignment/copy/`. These three points are still unansw
 1. When do the 5–7 days start? Suggestion: the day the deposit lands.
 2. If a client stops at day 3, does the project end there, with the deposit kept?
 3. Are product films, launch campaigns and conversion copy still for sale outside the sprint? The services section lists them.
+
+## Q14 · @zach · Work by company: three things to check
+
+1. The cider film says "sapsucker farms" and the landing page says "flag hill farm". Both show the same Sapsucker label, so they are grouped as one company, flag hill farm. Is that right?
+2. The kinetic explainers and the type breakdown have no client named, so they sit under "kinetic type". Was either made for a company?
+3. New lines, all built from existing copy: the industry on each card, the chapter titles (the product film, the landing page, the brand film, the lobby, the explainers, the process breakdown) and the card lines for flag hill farm, onebet and kinetic type.
+
+**Update to Q12:** the board with the "G-STAR RAW x MARSHALL" caption is off the pitch page, and the case-study screenshots are retaken with the G-STAR logo. "RAW" still shows on the strap in the teaser. Newer renders are in the Lovable brand-house project, which needs Zach's sign-in to download.

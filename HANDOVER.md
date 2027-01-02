@@ -39,8 +39,8 @@ To add a page: create `<name>/index.html` and add it to `rollupOptions.input` in
 - **`src/skin.js`**: the design system for materials. It maps CSS selectors to finishes. **To make a new element look real, add its selector here.** Don't use CSS gradients. Example: `$$(".my-pill").forEach((el) => add(el, { mat: "glass", b: 15, shadow: 4 }));`
 - **`src/gl.js`**: three.js logo marks (the 3D "os" logo in the hero, CTA and loader). Loaded lazily after the first screen.
 - **`src/main.js`**: home page motion, all in one rAF loop: loader, hero, manifesto line, work grid, services thread, process cards and pour, marquee, CTA.
-- **`src/projects.js`**: every portfolio piece. `featured: true` is the home grid; `/work/` shows the full list.
-- **`src/work-grid.js`**: cards, muted loops, typing tags and the case overlay. Used by the home page and `/work/`.
+- **`src/projects.js`**: the portfolio, one entry per company. Each company has one or more pieces, which are the chapters of its case study. `featured: true` is the home grid; `/work/` shows every company.
+- **`src/work-grid.js`**: cards, the grid rhythm (wide, 5/7, 7/5), muted loops, typing tags and the scrolling case study, markup included. Used by the home page and `/work/`. Case-study frames get their glass when a case opens and lose it when it closes (`frame` and `pill` in `src/skin.js`, `remove` in `src/material.js`).
 - **`src/work-page.js`**: the all-work page.
 - **`public/work/`**: webp stills and short mp4 loops.
 - **`src/cursors.js`**: the hero's design-agent cursor (taps the logo, changes its finish, strikes "skip." → "rewatch."). It never holds the page: scroll and menu clicks work as soon as the loader lifts.
@@ -74,7 +74,9 @@ Until then the page is hidden (Zach, 2027-01-02): nothing links to it and the bu
 
 ### Add a project to the work section
 
-Add an entry to `PROJECTS` in `src/projects.js`: `id`, `name`, `tags`, `desc`, `role`, `media: { poster, video }`, `bg` (3 colours), `story`, and an optional `link` and `label` (e.g. "self-initiated concept"). Set `featured: true` to put it on the home grid. Media goes in `public/work/<id>/`. Videos: MP4, muted loop, under about 10 MB. Do not invent dates, metrics or results.
+Add a company to `PROJECTS` in `src/projects.js`, or a piece to a company that is already there. The comment at the top of the file lists the fields. Set `featured: true` to put the company on the home grid. Media goes in `public/work/<id>/`. Save films and stills without letterbox bars, and give every gallery image its real `w` and `h`. Videos: MP4, muted loop, under about 10 MB. Do not invent dates, metrics or results.
+
+Each case study has a link: `/work/#work/<company id>`, or `/work/#work/<piece id>` to open at that piece.
 
 ### Swap draft copy for approved copy
 

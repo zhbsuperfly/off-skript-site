@@ -11,6 +11,12 @@ export async function skin({ projects }) {
   const onDark = (el) => (el.closest("[data-theme]")?.dataset.theme === "light" ? 0 : 1);
   const add = (el, o) => { el.classList.add("mat-host"); return M.add(el, { dark: onDark(el), ...o }); };
   const parts = { nav: [], orbs: [], strikes: [], M };
+  // a picture or film sealed in glass: the case-study frames (src/work-grid.js adds them on open, removes them on close)
+  // (its own copy of the texture: a film draws its frames into the one it holds, and the cards hold the same poster)
+  parts.frame = async (el, src, video) => { const url = src + (video?.src ? "#film" : "#still"), img = await M.image(url), small = Math.min(el.offsetWidth, el.offsetHeight) < 320;
+    return add(el, { mat: "glass", img, url, video: video?.src ? video : undefined, live: !!video?.src, r: small ? 34 : 48, b: small ? 20 : 30, wob: small ? 2 : 4, shadow: 24, dmax: 1.5, dark: 1 }); };
+
+  parts.pill = (el) => add(el, { mat: "milk", hover: "coral", shadow: 7, b: 17 });   // a button made after the page was skinned
 
   // pills, labels, tags
   $$(".pill").forEach((el) => {
