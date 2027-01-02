@@ -69,6 +69,6 @@ export const CUES = [
   { t: 2.1, kind: "pour" },
   { t: 3.6, kind: "drop" },
   { t: 5.2, kind: "swell" },
-  { t: 10.6, kind: "drop" },
+  { t: 11.15, kind: "drop" },
   { t: 11.2, kind: "hit" },
 ];
