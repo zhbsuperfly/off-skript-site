@@ -95,3 +95,7 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 - **Car Lover Club:** singular, as the club's own logo and site spell it.
 
 **Reason:** Zach's answers to the open questions after the 2027-01-02 audit.
+
+**2027-01-02 · Zach (scroll fix)**
+**Decision:** The home page scrolls as soon as the loader lifts. This replaces the 2026-12-24 "page holds scroll until the first finish change".
+**Reason:** Menu clicks and scrolling in the first seconds were ignored.

@@ -7,6 +7,7 @@ import { cursors } from "./cursors.js";
 import { Sound } from "./sound.js";
 import { FEATURED as PROJECTS } from "./projects.js";
 import { mountWork } from "./work-grid.js";
+import "./analytics.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -36,7 +37,7 @@ document.addEventListener("pointerover", (e) => {
 
 /* ================================================================== scroll */
 const lenis = new Lenis({ autoRaf: false, lerp: reduce ? 1 : 0.1, wheelMultiplier: 1 });
-lenis.stop();
+lenis.stop();                                                           // only while the loader covers the page; boot() starts it
 window.__os = { lenis };
 $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
   const id = a.getAttribute("href");
@@ -424,9 +425,8 @@ const boot = async () => {
   glReady.then(attachGL);                                             // already loaded: runs before the first frame
   measure();
   requestAnimationFrame((t) => { last = t; frame(t); });
-  // the page waits until the design agent has soaked the mark into glass (capped, in case anything stalls)
-  let freed = false; const free = () => { if (!freed) { freed = true; lenis.start(); } }; setTimeout(free, 4500);
-  heroFilm = cursors({ hero: $(".hero"), reduce, touch, sound: Sound, swapLogo, fin: () => heroFin, onFirst: free,
+  lenis.start();                                                      // scroll and menu clicks work as soon as the loader lifts; the design agent never holds the page
+  heroFilm = cursors({ hero: $(".hero"), reduce, touch, sound: Sound, swapLogo, fin: () => heroFin,
     strike: (k) => { if (mat?.heroStrike) strikeLine(mat.heroStrike, 0, k); else $(".hl-old").style.textDecoration = k > 0.5 ? "line-through var(--coral) .12em" : ""; } });
   loaderEl.classList.add("out");
   document.body.classList.remove("loading");

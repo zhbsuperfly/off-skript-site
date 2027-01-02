@@ -1,5 +1,5 @@
 // The hero's design agent: one cursor that works on the page, where every click changes something.
-//   1. it taps the os mark, a glass palette opens, and it soaks the mark into glass. The page waits for this one.
+//   1. it taps the os mark, a glass palette opens, and it soaks the mark into glass.
 //   2. it pulls a coral strike through "skip.", the letters drop out, and "rewatch." pours in
 //   3. it comes back for one more finish (coral), then leaves
 // While the hero stays on screen it drops by now and then to try the next finish. Visitors can click the mark
@@ -9,7 +9,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ORDER = ["milk", "glass", "coral"];
 
-export function cursors({ hero, reduce, touch, sound, strike, swapLogo, fin, onFirst }) {
+export function cursors({ hero, reduce, touch, sound, strike, swapLogo, fin }) {
   const $ = (s) => hero.querySelector(s);
   const layer = $(".crew"), pal = $(".crew-pal"), orbs = [...pal.children], ring = $(".crew-ring");
   const c = { el: $(".crew-c"), x: innerWidth + 90, y: innerHeight * 0.3, rot: 0 }, arrow = c.el.querySelector(".crew-arrow"), tag = c.el.querySelector(".crew-tag");
@@ -17,8 +17,7 @@ export function cursors({ hero, reduce, touch, sound, strike, swapLogo, fin, onF
   old.innerHTML = [...old.textContent].map((ch) => `<span class="ch">${ch}</span>`).join("");
   const chars = [...old.querySelectorAll(".ch")];
   const reveal = (k) => (neu.style.clipPath = `inset(-60% ${((1 - k) * 100).toFixed(1)}% -60% -30%)`);
-  let first = false; const freed = () => { if (!first) { first = true; onFirst?.(); } };
-  const finish = () => { chars.forEach((ch) => (ch.style.opacity = 0)); old.classList.add("gone"); strike(1); reveal(1); freed(); };
+  const finish = () => { chars.forEach((ch) => (ch.style.opacity = 0)); old.classList.add("gone"); strike(1); reveal(1); };
   if (reduce) { finish(); return { step() {}, resize() {} }; }
 
   // the cursor leans into its direction of travel and its tag stays on screen
@@ -30,7 +29,8 @@ export function cursors({ hero, reduce, touch, sound, strike, swapLogo, fin, onF
   const H = () => hero.getBoundingClientRect();
   const at = (el, fx = 0.5, fy = 0.5) => { const r = el.getBoundingClientRect(), h = H(); return [r.left - h.left + r.width * fx, r.top - h.top + r.height * fy]; };
   let alive = true, shown = 1, hp = 0;
-  const tween = (dur, fn) => new Promise((res) => { const t0 = performance.now(); const f = (now) => { const k = clamp((now - t0) / (dur * 1000)); fn(k); if (alive && k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+  const tween = (dur, fn) => new Promise((res) => { const t0 = performance.now(); const f = (now) => { const k = alive ? clamp((now - t0) / (dur * 1000)) : 1; fn(k);   // retired mid-move: land on the end state, so the line is never left half-swapped
+    if (alive && k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
   const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
   // a gentle arc, a lean that follows the speed, and a small settle on arrival
   const move = ([x, y], dur = 0.9, arc = 1) => { const x0 = c.x, y0 = c.y, bend = (Math.random() < 0.5 ? -1 : 1) * (30 + Math.random() * 40) * arc; let px = x0;
@@ -58,9 +58,9 @@ export function cursors({ hero, reduce, touch, sound, strike, swapLogo, fin, onF
 
   const film = async () => {
     layer.classList.add("on");
-    // 1. the mark, into glass (the page can scroll once the soak is well under way)
+    // 1. the mark, into glass
     const t1 = at(mark, 0.7, 0.34); await move(t1, 1.0); await wait(0.1); tap(t1);
-    const soak = pick("glass", t1); await wait(0.75); freed(); await soak; if (!alive) return;
+    await pick("glass", t1); if (!alive) return;
     // 2. the line: a coral strike pulled through "skip.", the letters drop, "rewatch." pours in
     const [sx, sy] = at(old, -0.06, 0.58), [ex] = at(old, 1.06, 0.58);
     await move([sx, sy], 0.85); press(true); await wait(0.08);
@@ -77,7 +77,7 @@ export function cursors({ hero, reduce, touch, sound, strike, swapLogo, fin, onF
   // later visits: drop in, try the next finish, go
   const visit = async () => { const t = at(mark, 0.3 + Math.random() * 0.4, 0.3 + Math.random() * 0.35); await move(t, 1.0); await wait(0.1); tap(t);
     await pick(ORDER[(ORDER.indexOf(fin()) + 1) % 3], t); await wait(0.3); await leave(); };
-  (async () => { await wait(0.3); await film(); freed(); if (touch) return;
+  (async () => { await wait(0.3); await film(); if (touch) return;
     while (alive) { await wait(9); if (alive && hp < 0.05) await visit(); } })();
   return {
     resize() {},

@@ -43,7 +43,8 @@ To add a page: create `<name>/index.html` and add it to `rollupOptions.input` in
 - **`src/work-grid.js`**: cards, muted loops, typing tags and the case overlay. Used by the home page and `/work/`.
 - **`src/work-page.js`**: the all-work page.
 - **`public/work/`**: webp stills and short mp4 loops.
-- **`src/cursors.js`**: the hero's design-agent cursor (taps the logo, changes its finish, strikes "skip." → "rewatch.").
+- **`src/cursors.js`**: the hero's design-agent cursor (taps the logo, changes its finish, strikes "skip." → "rewatch."). It never holds the page: scroll and menu clicks work as soon as the loader lifts.
+- **`src/analytics.js`**: Vercel Web Analytics, imported once by each page's script. Skipped on localhost. Turned on for the Vercel project on 2027-01-02, so counting starts with the next deploy.
 - **`src/intro.js`, `src/mark-path.js`**: the loader, where the logo draws itself as line art.
 - **`src/sound.js`**: the optional sound toggle (shared by home and about).
 - **`src/about.js`**: about-page motion (cursors become names, cards dealt from a deck, strikes, pills, orbs).
@@ -108,7 +109,7 @@ Copy lives in the HTML files (`index.html`, `about/index.html`) and in `PROJECTS
   - review the portfolio work section on the pull request, then deploy if he wants it live
   - assets for African Extracts and A Taste From Heaven, if those should join the grid
   - LinkedIn and socials for the footer
-  - analytics choice (Vercel Web Analytics or Plausible), plus a privacy note
+  - a privacy note (analytics is Vercel Web Analytics, which is cookieless)
   - connect GitHub in Vercel
   - confirm the gary@offskript.studio mailbox exists in Zoho (the pitch page uses it)
   - domain auto-renew (Q7)

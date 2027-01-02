@@ -5,15 +5,15 @@ Written by the site build. Rewritten in full at the end of every work session. L
 ## Repo and deploys
 
 - **Repo:** `zhbsuperfly/off-skript-site` (private) on GitHub.
-- **Branch:** this work is on `cursor/real-portfolio-work-5a76`, for a pull request against `main`. `launch-prep` is frozen.
+- **Branches:** PR 2 (real work section) and PR 3 (scroll fix, analytics) are approved by Zach and merged into `main` on 2027-01-02. `launch-prep` is frozen.
 - **Deploys:** Vercel is **not** connected to GitHub. Pushing does nothing to the live site. Deploy only when Zach asks. This change is **not deployed**.
 - **Not published:** `/alignment` is not part of the website build.
 
 ## What's live (https://offskript.studio, last deployed 2026-12-24)
 
-The live site still has the previous selected-work card (Marshall × G-Star). The real portfolio grid is on the pull request only.
+The live site still has the previous selected-work card (Marshall × G-Star). The real portfolio grid is on `main`, not deployed.
 
-## Built on this branch, not deployed: real selected work (2026-12-29)
+## On `main`, not deployed: real selected work (2026-12-29)
 
 - **Home work section:** 8 featured projects from Zach's published Upwork portfolio. No placeholders.
 - **All work:** `/work/` lists all 11 pieces, with the same cards, loops and case overlay.
@@ -28,7 +28,7 @@ The live site still has the previous selected-work card (Marshall × G-Star). Th
 ## Also live: the Marshall × G-Star pitch page
 
 - **URL:** https://offskript.studio/p/gstar-x-marshall/ (unlisted, noindex).
-- On this branch the text and logo say G-STAR. "RAW" is still baked into the renders (Q12).
+- On `main` the text and logo say G-STAR. "RAW" is still baked into the renders (Q12).
 
 ## Built locally, not deployed: the about page and the dashboard
 
@@ -36,25 +36,36 @@ Unchanged from 2026-12-26. The about page is now hidden: nothing links to it and
 
 ## Updated 2027-01-02 (Zach's answers)
 
-Marshall × G-STAR carries a "self-initiated concept" label. Text says Offskript, artwork stays "off skript". Process card 04 says launch pages, video ads and film. Fixed the case study's "see the full pitch" / "see the live page" button, which was invisible because setting its text deleted its material. Checked in Chrome at 1440, 390 and 360 wide, plus `?nogl` and reduced motion; not in WebKit or on a real phone. Not merged, not deployed.
+Marshall × G-STAR carries a "self-initiated concept" label. Text says Offskript, artwork stays "off skript". Process card 04 says launch pages, video ads and film. Fixed the case study's "see the full pitch" / "see the live page" button, which was invisible because setting its text deleted its material. Checked in Chrome at 1440, 390 and 360 wide, plus `?nogl` and reduced motion; not in WebKit or on a real phone. Merged, not deployed.
+
+## Scroll fix and analytics (2027-01-02, stacked on PR 2)
+
+- The home page scrolls and menu clicks work as soon as the loader lifts. Before, both were ignored until the design agent had changed the logo (up to 4.5 s).
+- Scrolling away while the agent is rewriting the hero line no longer leaves "rewatch." missing when you come back.
+- Vercel Web Analytics is in the home, work and pitch pages, and turned on for the Vercel project. It counts from the next deploy.
+- Checked in Chrome: menu click and wheel at 1440, menu tap at 390, scroll-away during the strike, the analytics request on all three pages. **Not checked:** WebKit, a real phone, or real visits in the Vercel dashboard.
+
+## Draft copy (2027-01-02, not built)
+
+Hero, offer and contact drafts are in `alignment/copy/`, all `Status: draft`, with open questions in Q13. A working preview of the new offer section was made locally and is kept as a patch in the Claude project's files (`copy-preview/draft-copy-preview.patch`). It is not in the repo.
 
 ## Live vs local
 
-Live is still the 2026-12-24 deploy. This branch adds the real work section and `/work/`. About page, mobile tap-to-flip and the 2026-12-26 phone fixes are still undeployed on `main`.
+Live is still the 2026-12-24 deploy. `main` adds the real work section and `/work/`. About page, mobile tap-to-flip and the 2026-12-26 phone fixes are still undeployed on `main`.
 
 ## Broken or unfinished
 
 - **Copy:** hero, services and about-page drafts still wait on Q8, Q9 and Q10.
 - **Footer:** no social links yet.
-- **Analytics and privacy:** none yet.
+- **Privacy note:** none yet.
 - **About page:** stand-in team.
 
 ## Next (in order)
 
-1. Zach reviews the work section on the pull request, then deploys by hand if he wants it live.
+1. Deploy `main` when Zach says so. Zach also has the draft copy to approve (Q13).
 2. About page: hidden until Zach sends team details. Q10 copy still needs approval.
 3. Approve or rewrite draft copy (Q8, Q9).
-4. Social links, analytics, privacy note.
+4. Social links, privacy note.
 5. Real-phone check after deploy.
 
 ## What I need

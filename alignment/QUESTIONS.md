@@ -102,3 +102,10 @@ Please confirm:
 ## Q12 · @zach · "RAW" baked into the G-STAR renders
 
 The text and the logo now say G-STAR. "RAW" is still inside the pictures: the strap embroidery in the stills, teaser and reveal film, and the caption "G-STAR RAW x MARSHALL" on the first material board. Removing it means new renders. The pitch headline "Raw, amplified." and "raw denim" also stay for now, as they describe the fabric. Re-render, or leave them?
+
+## Q13 · @zach · Before the sprint copy goes live
+
+Drafts are in `alignment/copy/` (hero, offer, cta). Services and process drafts are still Q8 and Q9.
+1. When do the 5–7 days start? Suggestion: the day the deposit lands.
+2. If a client stops at day 3, does the project end there, with the deposit kept?
+3. Are product films, launch campaigns and conversion copy still for sale outside the sprint? The services section lists them.

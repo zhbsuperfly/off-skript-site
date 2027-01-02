@@ -1,4 +1,5 @@
-// G-STAR × Marshall pitch: small, dependency-free behaviour.
+// G-STAR × Marshall pitch: small behaviour, no libraries beyond the visit counter.
+import "../analytics.js";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
