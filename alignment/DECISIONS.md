@@ -99,3 +99,7 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2027-01-02 · Zach (scroll fix)**
 **Decision:** The home page scrolls as soon as the loader lifts. This replaces the 2026-12-24 "page holds scroll until the first finish change".
 **Reason:** Menu clicks and scrolling in the first seconds were ignored.
+
+**2027-01-02 · Zach (site copy)**
+**Decision:** The hero, offer, services, process and contact copy in `alignment/copy/` is approved as drafted. The home page gets an offer section, "the launch sprint", after selected work, showing only the $500 founding price.
+**Reason:** The site didn't say what Offskript sells, to whom, or for how much.

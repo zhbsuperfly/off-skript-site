@@ -49,6 +49,8 @@ export async function skin({ projects }) {
 
   // process: milk slabs, and a glass orb that fills a quarter more at each step
   $$(".card").forEach((el, i) => add(el, { mat: "milk", r: 68, b: 52, wob: 4, shadow: 26, seed: 5 + i * 1.9 }));
+  $$(".offer-slab").forEach((el) => add(el, { mat: "milk", r: 68, b: 52, wob: 4, shadow: 26, seed: 7.3 }));
+  $$(".offer-n").forEach((el, i) => add(el, { mat: "glass", shadow: 10, seed: 3 + i * 2.1 }));
   // process stages: a glass lens, milk tags, and the pours (coral on the light cards, milk into the dark tray)
   $$(".lens").forEach((el) => add(el, { mat: "glass", over: true, shadow: 12, b: 44 }));
   $$(".ctag").forEach((el) => add(el, { mat: "milk", b: 16, shadow: 8, dark: 0 }));
@@ -72,7 +74,7 @@ export async function skin({ projects }) {
   parts.late = (async () => {
     for (const el of $$(".project-media")) { const p = projects[+el.closest(".project").dataset.index]; if (!p?.media) continue; const img = await M.image(p.media.poster); add(el, { mat: "glass", img, video: el.querySelector("video"), live: true, r: 72, b: 46, wob: 5, shadow: 30, dmax: 1.5 }); }
     for (const el of $$(".hl-new")) await word(el, "i-rewatch", { shadow: 6 });
-    for (const [s, f] of [[".work-title em", "i-work"], [".make h2 em", "i-make"], [".process h2 em", "i-off-script"], [".ol-line .hop", "i-off"], [".cta .off", "i-off"], [".ab-title em", "i-person"], [".cast h2 em", "i-cast"], [".rules h2 em", "i-rules"], [".facts h2 em", "i-studio"]]) for (const el of $$(s)) await word(el, f);
+    for (const [s, f] of [[".work-title em", "i-work"], [".make h2 em", "i-make"], [".offer h2 em", "i-sprint"], [".process h2 em", "i-off-script"], [".ol-line .hop", "i-off"], [".cta .off", "i-off"], [".ab-title em", "i-person"], [".cast h2 em", "i-cast"], [".rules h2 em", "i-rules"], [".facts h2 em", "i-studio"]]) for (const el of $$(s)) await word(el, f);
     for (const [s, f, mat, bead] of [[".mrow.one", "n-go-off-script", "milk", "coral"], [".mrow.two", "i-off-skript", "coral", "glass"]]) {
       const twin = (els) => els.slice(1).map((e) => { const c = document.createElement("canvas"); c.className = "mat-c"; e.classList.add("mat-host"); e.prepend(c); return c; });
       const w = $$(s + " .mw"), b = $$(s + " b"); if (!w.length) continue;

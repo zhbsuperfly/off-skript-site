@@ -253,6 +253,24 @@ main > section > *, main > footer > * { position: relative; z-index: 2; }
 .case-actions [hidden] { display: none; }
 .case-copy { max-width: 46ch; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.45; }
 
+/* ------------------------------------------------------------------ the offer */
+.offer { background: var(--paper); color: var(--ink); padding: 16vh 6vw calc(var(--sheet) + 14vh); }
+.offer .sec-head { padding: 0; margin-bottom: 7vh; }
+.offer-slab { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 90px); align-items: center; padding: clamp(28px, 5vw, 80px); border-radius: 68px; background: var(--m-milk); box-shadow: var(--m-edge); }
+.offer-list { list-style: none; display: grid; gap: clamp(26px, 3.4vw, 52px); }
+.offer-list li { display: grid; grid-template-columns: clamp(74px, 7.4vw, 116px) minmax(0, 1fr); gap: clamp(16px, 2vw, 34px); align-items: center; }
+.offer-n { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: var(--m-glass); font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 72; font-weight: 560; font-size: clamp(28px, 2.9vw, 46px); white-space: nowrap; }
+.offer-list h3 { font-size: clamp(30px, 3.3vw, 54px); line-height: .95; margin-bottom: 8px; }
+.offer-list p { max-width: 36ch; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.4; }
+.offer-price { display: grid; justify-items: start; gap: 14px; }
+.offer-price strong { font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 144; font-weight: 560; font-size: clamp(96px, 12.5vw, 210px); line-height: .86; letter-spacing: -.04em; }
+.offer-price p { font-size: clamp(18px, 1.5vw, 24px); font-weight: 600; margin-bottom: 8px; }
+.offer-terms { margin-top: 6vh; max-width: 46ch; font-size: clamp(18px, 1.7vw, 27px); line-height: 1.35; font-weight: 560; }
+.offer-care { margin-top: 20px; max-width: 60ch; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.45; color: #5d5850; }
+.hero-sub p { margin-bottom: 18px; }
+.cta-note { max-width: 34ch; font-size: clamp(17px, 1.5vw, 24px); line-height: 1.4; color: #d8d4cd; }
+@media (max-width: 760px) { .offer-slab { grid-template-columns: minmax(0, 1fr); border-radius: 48px; } .hero-sub p { margin-bottom: 14px; } }
+
 /* ------------------------------------------------------------------ what we make */
 .make { background: var(--ink); padding: 20vh 0 var(--sheet); }
 /* the thread section (src/main.js draws the curve through each badge and toggles .service-visible) */

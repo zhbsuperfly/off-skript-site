@@ -1,6 +1,6 @@
-Status: draft
+Status: approved by Zach (2027-01-02)
 
-Written by Claude on 2027-01-02 from Zach's answers and the locked offer. Waiting on Zach.
+Written by Claude on 2027-01-02 from Zach's answers and the locked offer.
 
 - **Heading:** the launch sprint
 - **Intro:** one landing page and two short video ads, made together so your whole launch tells one story.

@@ -434,5 +434,6 @@ const boot = async () => {
   setTimeout(() => loaderEl.remove(), 1000);
   const deep = work.openFromHash();   // shared case-study links open straight away
   if (deep >= 0) { lenis.scrollTo(projectEls[deep], { offset: -vh * 0.18, immediate: true, force: true }); setTimeout(() => openCase(deep), 400); }
+  else { const t = document.getElementById(location.hash.slice(1)); if (t && t.id !== "top") lenis.scrollTo(t, { immediate: true, force: true }); }   // menu links from other pages, e.g. /#sprint
 };
 boot();
