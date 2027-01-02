@@ -153,7 +153,7 @@ export class Material {
     const cv = (this.cv = document.createElement("canvas"));
     const gl = (this.gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: "high-performance" }));
     if (!gl) throw new Error("no webgl2");
-    this.items = []; this.progs = {}; this.tex = {}; this.time = 0; this.avg = 16; this.budget = 9e5; this.queue = []; this.sx = this.sy = this.sh = 0; this.dead = false; this.turn = 0;
+    this.items = []; this.progs = {}; this.tex = {}; this.time = 0; this.avg = 16; this.budget = 9e5; this.queue = []; this.sx = this.sy = this.sh = 0; this.dead = false; this.turn = 0; this.fixed = false;   // fixed: the film's render mode (every object, every frame)
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = 1200; cv.height = 900;
     cv.addEventListener("webglcontextlost", () => (this.dead = true));      // what is already drawn stays on the page
@@ -239,7 +239,7 @@ export class Material {
     if (it.word || it.img) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, (it.word || it.img).t); }
     if (it.img) {
       const v = it.video;
-      if (v && v.readyState >= 2 && !v.paused && v.videoWidth) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v); it.asp = v.videoWidth / v.videoHeight; }
+      if (v && v.readyState >= 2 && (!v.paused || this.fixed) && v.videoWidth) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v); it.asp = v.videoWidth / v.videoHeight; }
       gl.uniform1f(u.uImgAsp, it.asp || it.img.w / it.img.h);
     }
     if (it.shape === 1) { const P = it.pts || [], B = it.blobs || []; gl.uniform1f(u.uBK, it.bk || 34); gl.uniform1i(u.uN, P.length / 3); gl.uniform1i(u.uNB, B.length); if (B.length) gl.uniform3fv(u.uBlob, B.flat()); if (P.length) gl.uniform3fv(u.uPts, P); }
@@ -287,7 +287,9 @@ export class Material {
   update(dt, light, still) {
     if (this.dead || !this.caps) return;
     this.time += dt; this.avg += (dt * 1000 - this.avg) * 0.05;
-    if (this.avg > 23) this.budget = Math.max(5e5, this.budget * 0.985); else if (this.avg < 18) this.budget = Math.min(9e5, this.budget * 1.01);
+    if (this.fixed) this.budget = Infinity;
+    else if (!Number.isFinite(this.budget)) this.budget = 9e5;
+    else if (this.avg > 23) this.budget = Math.max(5e5, this.budget * 0.985); else if (this.avg < 18) this.budget = Math.min(9e5, this.budget * 1.01);
     let px = 0; const n = this.items.length, from = this.turn;
     for (let k = 0; k < n; k++) {
       const i = (from + k) % n, it = this.items[i];
@@ -298,7 +300,7 @@ export class Material {
       let L = [0, 0];
       if (!still && !it.still) { const r = it.el.getBoundingClientRect(); L = this.lightAt(r.left + r.width / 2, clamp(r.top + r.height / 2, -200, innerHeight + 200), light); }
       const q = area > 4e5 ? 26 : 48, key = `${Math.round(L[0] * q)},${Math.round(L[1] * q)}`, moving = it.live && !still && (!it.video || !it.video.paused);
-      if (key === it.key && !moving) continue;
+      if (key === it.key && !moving && !(this.fixed && it.vis)) continue;
       if (!it.vis && px > 5e5) continue;                                   // off screen first paints happen in the gaps
       it.key = key; px += area;
       try { this._draw(it, L); } catch (e) { console.warn("material:", e.message); this.items.splice(i, 1); it.c.remove(); break; }   // that object keeps its CSS fallback

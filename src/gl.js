@@ -72,6 +72,7 @@ export class GL {
     this.dprMax = Math.min(window.devicePixelRatio || 1, 1.75);
     this.dpr = this.dprMax;
     this.frameAvg = 16;
+    this.fixed = false;                  // the film's render mode: hold the resolution, no adapting to frame time
     this._initFluid();
     this._initTrail();
     this.resize();
@@ -340,7 +341,8 @@ export class GL {
     const t = this.time, W = this.w, H = this.h;
     // adaptive resolution: step down when frames run long, step back up when there's room
     this.frameAvg = mix(this.frameAvg, dt * 1000, 0.05);
-    if (this.frameAvg > 24 && this.dpr > 1) { this.dpr = Math.max(1, this.dpr - 0.25); this.resize(); this.frameAvg = 16; }
+    if (this.fixed) {}
+    else if (this.frameAvg > 24 && this.dpr > 1) { this.dpr = Math.max(1, this.dpr - 0.25); this.resize(); this.frameAvg = 16; }
     else if (this.frameAvg < 13 && this.dpr < this.dprMax) { this.dpr = Math.min(this.dprMax, this.dpr + 0.25); this.resize(); this.frameAvg = 16; }
 
     this._stepFluid(dt);

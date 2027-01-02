@@ -2,6 +2,7 @@
 // which (with three.js) is loaded on demand so the first screen doesn't wait for it.
 import Lenis from "lenis";
 import { intro } from "./intro.js";
+import { strikePts } from "./ink.js";
 import { skin } from "./skin.js";
 import { cursors } from "./cursors.js";
 import { Sound } from "./sound.js";
@@ -228,9 +229,8 @@ const stepOneLine = () => {
 
 // a line of glass pulled across the words: it follows a loose curve and is a little fatter where the hand is
 const strikeLine = (it, i, k) => {
-  k = Math.round(k * 200) / 200; if (it.k === k && it.kw === it.w) return; it.k = k; it.kw = it.w; const pts = [];
-  if (k > 0) for (let j = 0; j <= 18; j++) { const t = (j / 18) * k, bow = [-1, 1, -1, 1][i % 4]; pts.push(-8 + t * (it.w + 16), it.h * (0.56 + bow * 0.16 * Math.sin(t * Math.PI) + 0.05 * Math.sin(t * 9 + i)), it.h * 0.115 * (0.75 + 0.35 * Math.sin(t * 5 + i) ** 2) + (j > 16 ? 1.2 : 0)); }
-  mat.M.set(it, { pts });
+  k = Math.round(k * 200) / 200; if (it.k === k && it.kw === it.w) return; it.k = k; it.kw = it.w;
+  mat.M.set(it, { pts: strikePts(it.w, it.h, i, k) });
 };
 
 /* ================================================================== services: the thread

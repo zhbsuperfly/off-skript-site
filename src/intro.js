@@ -58,7 +58,7 @@ const arc = (p, L, start, len) => {
   else { const e = start + len - L; p.style.strokeDasharray = `${e} ${start - e} ${L * 2}`; p.style.strokeDashoffset = 0; }
 };
 
-export function intro({ loader, target, src, reduce }) {
+export function intro({ loader, target, src, reduce, manual = false }) {
   const svg = el("svg", { class: "intro", viewBox: `0 0 ${MARK_W} ${MARK_H}`, "aria-hidden": "true" });
   loader.prepend(svg);
   const place = () => {                                   // sit exactly on the hero mark's box
@@ -137,6 +137,7 @@ export function intro({ loader, target, src, reduce }) {
     svg.style.transform = `scale(${1 + 0.014 * lock})`;
   };
 
+  if (manual) return { render, done: Promise.resolve(), stop() { removeEventListener("resize", place); } };   // the film drives it frame by frame
   let raf = 0, stopped = false;
   const freeze = parseFloat(new URLSearchParams(location.search).get("introAt"));   // ?introAt=1.2 holds that frame, for review
   if (!Number.isNaN(freeze)) { render(freeze); return { done: new Promise(() => {}), stop() {} }; }
