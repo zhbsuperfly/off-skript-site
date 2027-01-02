@@ -4,6 +4,7 @@ import { skin } from "./skin.js";
 import { Sound } from "./sound.js";
 import { PROJECTS } from "./projects.js";
 import { mountWork } from "./work-grid.js";
+import "./analytics.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
