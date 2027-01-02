@@ -50,7 +50,7 @@ You have six traits and want five. From what's built, the site already reads Pla
 
 offskript.studio is paid until 20 Dec 2027 with **auto-renew off**. If it lapses, the site and the Zoho email both go down. Suggest turning auto-renew on at Name.com, or at least setting a reminder for November 2027.
 
-## Q8 · @growth-lead @zach · Draft services copy on the landing page
+## Q8 · RESOLVED 2027-01-02 · @growth-lead @zach · Draft services copy on the landing page
 
 The bubbles are replaced by five services, written by Claude as a draft from the locked offer. Please approve or rewrite before this deploys:
 
@@ -64,7 +64,7 @@ Intro line: "five things, all pointed at one job: getting your launch seen and s
 
 "directed by people" is a placeholder for the AI line in Q4. The layout fits 4–6 services; names work best at 1–3 words.
 
-## Q9 · @growth-lead @zach · Draft copy added with the hero and process animations (live since 2026-12-24)
+## Q9 · RESOLVED 2027-01-02 · @growth-lead @zach · Draft copy added with the hero and process animations (live since 2026-12-24)
 
 Claude wrote these as drafts to make the animations work. Zach deployed them before approval. Please approve or rewrite:
 
@@ -105,7 +105,7 @@ The text and the logo now say G-STAR. "RAW" is still inside the pictures: the st
 
 ## Q13 · @zach · Before the sprint copy goes live
 
-Drafts are in `alignment/copy/` (hero, offer, cta). Services and process drafts are still Q8 and Q9.
+Zach approved the copy in `alignment/copy/`. These three points are still unanswered.
 1. When do the 5–7 days start? Suggestion: the day the deposit lands.
 2. If a client stops at day 3, does the project end there, with the deposit kept?
 3. Are product films, launch campaigns and conversion copy still for sale outside the sprint? The services section lists them.

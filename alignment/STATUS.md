@@ -45,9 +45,12 @@ Marshall × G-STAR carries a "self-initiated concept" label. Text says Offskript
 - Vercel Web Analytics is in the home, work and pitch pages, and turned on for the Vercel project. It counts from the next deploy.
 - Checked in Chrome: menu click and wheel at 1440, menu tap at 390, scroll-away during the strike, the analytics request on all three pages. **Not checked:** WebKit, a real phone, or real visits in the Vercel dashboard.
 
-## Draft copy (2027-01-02, not built)
+## Approved copy and the offer section (2027-01-02, not deployed)
 
-Hero, offer and contact drafts are in `alignment/copy/`, all `Status: draft`, with open questions in Q13. A working preview of the new offer section was made locally and is kept as a patch in the Claude project's files (`copy-preview/draft-copy-preview.patch`). It is not in the repo.
+- New "the launch sprint" section after selected work: what you get, $500 founding price, 3 spots, the terms line and the care line. New hero line, hero button, menu link, contact line, page title and description.
+- The offer button opens an email to zach@ with blanks for brand, product, launch date and website.
+- **By hand:** "3 founding spots" appears twice in `index.html` (offer and contact). Update both as spots sell.
+- Checked in Chrome at 1440, 390 and 360 wide, `?nogl` and reduced motion. **Not checked:** WebKit or a real phone.
 
 ## Live vs local
 
@@ -55,16 +58,16 @@ Live is still the 2026-12-24 deploy. `main` adds the real work section and `/wor
 
 ## Broken or unfinished
 
-- **Copy:** hero, services and about-page drafts still wait on Q8, Q9 and Q10.
+- **Copy:** about-page drafts still wait on Q10. Three offer questions are open in Q13.
 - **Footer:** no social links yet.
 - **Privacy note:** none yet.
 - **About page:** stand-in team.
 
 ## Next (in order)
 
-1. Deploy `main` when Zach says so. Zach also has the draft copy to approve (Q13).
+1. Deploy when Zach says so.
 2. About page: hidden until Zach sends team details. Q10 copy still needs approval.
-3. Approve or rewrite draft copy (Q8, Q9).
+3. Answer Q13 (when the 5–7 days start, what happens after a day-3 stop, services outside the sprint).
 4. Social links, privacy note.
 5. Real-phone check after deploy.
 
@@ -77,5 +80,5 @@ Live is still the 2026-12-24 deploy. `main` adds the real work section and `/wor
 - About-page team details, footer socials, GitHub-to-Vercel, domain auto-renew.
 
 **From Growth Lead:**
-- Approve or rewrite Q8, Q9, Q10.
+- Approve or rewrite Q10.
 - Case-study copy in `/alignment/copy/` if the short Upwork-based lines should be replaced. Drafts in the asset pack still say "studio concept" and ask Zach to confirm years, so they were not used.
