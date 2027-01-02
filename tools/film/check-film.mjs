@@ -22,6 +22,13 @@ async function coralPx(browser, png) {
   await p.close(); return n;
 }
 
+// mean and standard deviation of luminance (0..1)
+async function lumStats(browser, png) {
+  const p = await browser.newPage();
+  const r = await p.evaluate(async (s) => { const bm = await createImageBitmap(await (await fetch("data:image/png;base64," + s)).blob()); const c = new OffscreenCanvas(bm.width, bm.height), x = c.getContext("2d"); x.drawImage(bm, 0, 0); const d = x.getImageData(0, 0, bm.width, bm.height).data; let a = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 4) { const l = (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255; a += l; b += l * l; n++; } const m = a / n; return { mean: m, sd: Math.sqrt(Math.max(0, b / n - m * m)) }; }, png.toString("base64"));
+  await p.close(); return r;
+}
+
 export async function film(browser, url, only, ok) {
   for (const f of only ? [only] : Object.keys(FORMATS)) {
     const fmt = FORMATS[f], page = await browser.newPage({ viewport: { width: fmt.w, height: fmt.h } });
@@ -43,6 +50,11 @@ export async function film(browser, url, only, ok) {
     await page.evaluate(() => window.film.seek(90)); await page.evaluate(() => window.film.seek(60)); const B = await page.screenshot();
     const d = await diff(browser, A, B);
     ok(`${f}: determinism`, d <= 1 / 255, "mean diff " + d.toFixed(5));
+
+    // shot 3: the footage plays inside the glass (a real frame of it, not an empty slab)
+    await page.evaluate(() => window.film.seek(210));
+    const st = await lumStats(browser, await page.screenshot({ clip: { x: fmt.w / 2 - 100, y: (fmt.safe.y0 + fmt.safe.y1) / 2 - 100, width: 200, height: 200 } }));
+    ok(`${f}: footage frame is not black`, st.mean > 0.08 && st.sd > 0.03, `mean ${st.mean.toFixed(3)} sd ${st.sd.toFixed(3)}`);
 
     for (const [shot, n] of Object.entries(SETTLED)) {
       await page.evaluate((n) => window.film.seek(n), n);

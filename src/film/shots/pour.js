@@ -4,7 +4,7 @@
 import { span, ease, springAt, clamp, lerp } from "../timeline.js";
 
 export const ID = "pour";
-export const T = { head: [2.0, 2.45], rise: [2.3, 3.3], melt: [2.85, 3.7], up: 3.35, centre: [3.45, 4.1], tail: [3.6, 4.0], lift: [4.55, 5.0] };
+export const T = { head: [2.0, 2.45], rise: [2.3, 3.3], melt: [2.85, 3.7], up: 3.35, centre: [3.45, 4.1], tail: [3.6, 4.0], lift: [4.55, 5.0], drain: [5.45, 6.35] };
 
 // a quadratic curve from a to b through control c, sampled at u
 const quad = (a, c, b, u) => [(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]];
@@ -31,14 +31,16 @@ export async function make({ root, fmt, M, add, shots }) {
   const src = [land[0] - 150 * u, -90 * u], ctl = [land[0] + 30 * u, hr.top - 260 * u];   // poured from above the frame, upper left
   const skipCh = [...H.skip.querySelectorAll(".ch")];
 
-  const poolAt = (t) => { const k = ease.out(span(t, ...T.rise)); return k > 0 ? lerp(Hh + 40 * u, surface, k) : 0; };
+  // the pool rises to just under line 2, then drains away once shot 3's frame has risen out of it
+  const poolAt = (t) => { const k = ease.out(span(t, ...T.rise)) - ease.in(span(t, ...T.drain)); return k > 0 ? lerp(Hh + 40 * u, surface, k) : 0; };
 
   return {
     poolAt, surface,
     run(t) {
-      sec.classList.toggle("on", t >= T.head[0] && t < 9.2);
+      const on = t >= T.head[0] && t < T.drain[1];
+      sec.classList.toggle("on", on);
       if (t < T.up) rw.style.visibility = "hidden";
-      if (t < T.head[0] || t >= 9.2) return;
+      if (!on) return;
       const pool = poolAt(t), pts = [], blobs = [];
       // the stream: its head falls along the curve (gravity), its tail leaves the spout once the pour is done
       const head = ease.in(span(t, ...T.head)) * 0.85 + span(t, ...T.head) * 0.15, tail = ease.in(span(t, ...T.tail));

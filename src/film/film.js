@@ -6,8 +6,9 @@ import { Material } from "../material.js";
 import { GL } from "../gl.js";
 import * as strike from "./shots/strike.js";
 import * as pour from "./shots/pour.js";
+import * as work from "./shots/work.js";
 
-const SHOT_MODULES = [strike, pour];
+const SHOT_MODULES = [strike, pour, work];
 const GL_URLS = ["/brand/mark-glass.webp", "/brand/mark-milk.webp"];
 
 const q = new URLSearchParams(location.search);

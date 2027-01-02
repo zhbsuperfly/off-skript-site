@@ -25,3 +25,7 @@ html, body.film { width: var(--fw); height: var(--fh); overflow: hidden; backgro
 .film-h .w-skip .ch { display: inline-block; transform-origin: 50% 0; }
 .film-h .rw { position: absolute; left: 0; top: 0; white-space: nowrap; font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; color: var(--coral); }
 .film-h .rw.matted { color: transparent; }
+
+/* shot 3: the footage, sealed in a clear-glass slab (the material draws the video; the element only holds it) */
+.work-frame { position: absolute; left: 50%; top: calc((var(--sy0) + var(--sy1)) / 2); width: calc(var(--u) * 840px); aspect-ratio: 1; translate: -50% -50%; border-radius: calc(var(--u) * 72px); }
+.work-frame video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
