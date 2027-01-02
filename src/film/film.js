@@ -8,9 +8,10 @@ import * as strike from "./shots/strike.js";
 import * as pour from "./shots/pour.js";
 import * as work from "./shots/work.js";
 import * as mark from "./shots/mark.js";
+import * as end from "./shots/end.js";
 
-const SHOT_MODULES = [strike, pour, work, mark];
-const GL_URLS = ["/brand/mark-glass.webp", "/brand/mark-milk.webp"];
+const SHOT_MODULES = [strike, pour, work, mark, end];
+const GL_URLS = ["/brand/mark-glass.webp"];
 
 const q = new URLSearchParams(location.search);
 const format = FORMATS[q.get("format")] ? q.get("format") : "9x16";

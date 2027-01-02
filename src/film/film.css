@@ -34,3 +34,15 @@ html, body.film { width: var(--fw); height: var(--fh); overflow: hidden; backgro
 .f-markbox { position: absolute; left: 50%; top: calc((var(--sy0) + var(--sy1)) / 2 - var(--u) * 60px); width: calc(var(--u) * 670px); aspect-ratio: 976 / 680; translate: -50% -50%; }
 .f-mark { position: absolute; inset: 0; }
 .f-drop { position: absolute; width: calc(var(--u) * 64px); height: calc(var(--u) * 64px); margin: calc(var(--u) * -40px) 0 0 calc(var(--u) * -32px); border-radius: 50%; }
+
+/* shot 5: the end card. 9:16 stacks the lockup (mark over wordmark); 4:5 sets it side by side, as in lockup-coral.png */
+.f-word { position: absolute; left: 50%; aspect-ratio: 1686 / 470; translate: -50% -50%; background: url("/brand/wordmark-milk.webp") center / contain no-repeat; }
+[data-format="9x16"] .f-word { width: calc(var(--u) * 620px); top: calc(var(--u) * 930px); }
+[data-format="4x5"] .f-word { width: calc(var(--u) * 560px); top: calc(var(--u) * 560px); left: calc(var(--u) * 700px); }
+.f-offer { position: absolute; left: 50%; translate: -50% 0; white-space: nowrap; font-family: var(--sans); font-weight: 600; font-size: calc(var(--u) * 40px); letter-spacing: -.005em; color: var(--milk); }
+[data-format="9x16"] .f-offer { top: calc(var(--u) * 1070px); }
+[data-format="4x5"] .f-offer { top: calc(var(--u) * 790px); }
+.f-url { position: absolute; left: 50%; translate: -50% 0; display: inline-flex; align-items: center; height: calc(var(--u) * 92px); padding: 0 calc(var(--u) * 44px); border-radius: 999px; white-space: nowrap;
+  font-family: var(--sans); font-weight: 650; font-size: calc(var(--u) * 38px); color: var(--ink); }
+[data-format="9x16"] .f-url { top: calc(var(--u) * 1170px); }
+[data-format="4x5"] .f-url { top: calc(var(--u) * 890px); }

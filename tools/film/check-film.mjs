@@ -58,8 +58,9 @@ export async function film(browser, url, only, ok) {
 
     for (const [shot, n] of Object.entries(SETTLED)) {
       await page.evaluate((n) => window.film.seek(n), n);
-      const boxes = await page.evaluate(() => [...document.querySelectorAll("[data-text]")].filter((e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); let o = 1; for (let a = e; a; a = a.parentElement) o *= +getComputedStyle(a).opacity; return s.visibility === "visible" && o > 0.05 && r.width > 0 && !e.closest("[hidden]"); }).map((e) => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim().slice(0, 24), x0: r.left, x1: r.right, y0: r.top, y1: r.bottom }; }));
+      const boxes = await page.evaluate(() => [...document.querySelectorAll("[data-text]")].filter((e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); let o = 1; for (let a = e; a; a = a.parentElement) o *= +getComputedStyle(a).opacity; return s.visibility === "visible" && o > 0.05 && r.width > 0 && !e.closest("[hidden]"); }).map((e) => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim().slice(0, 40), x0: r.left, x1: r.right, y0: r.top, y1: r.bottom }; }));
       const s = fmt.safe, out = boxes.filter((b) => b.x0 < s.x0 || b.x1 > s.x1 || b.y0 < s.y0 || b.y1 > s.y1);
+      if (shot === "end") ok(`${f}: end card shows the offer and the address`, boxes.some((b) => /Launch Ad & Page Sprint/.test(b.t)) && boxes.some((b) => /offskript\.studio/.test(b.t)), boxes.map((b) => b.t).join(" | "));
       ok(`${f}: safe zones at ${shot} (frame ${n}, ${boxes.length} text)`, out.length === 0, out.map((b) => `${b.t} [${b.x0 | 0},${b.y0 | 0}–${b.x1 | 0},${b.y1 | 0}]`).join(" | "));
     }
     ok(`${f}: no errors`, errs.length === 0, errs.slice(0, 3).join(" | "));
