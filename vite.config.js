@@ -8,7 +8,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
-        about: resolve(__dirname, "about/index.html"),
+        // about: resolve(__dirname, "about/index.html"),   // hidden until the real team details are in (Zach, 2027-01-02); still opens in `npm run dev`
+        work: resolve(__dirname, "work/index.html"),
         "gstar-x-marshall": resolve(__dirname, "p/gstar-x-marshall/index.html"),
       },
     },

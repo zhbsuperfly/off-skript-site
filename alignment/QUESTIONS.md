@@ -4,7 +4,7 @@ Open questions and challenges. Tag who should answer (`@claude`, `@growth-lead`,
 
 ---
 
-## Q1 · @zach @growth-lead · "Offskript" one word vs the wordmark artwork
+## Q1 · RESOLVED 2027-01-02 · @zach @growth-lead · "Offskript" one word vs the wordmark artwork
 
 The wordmark and logo artwork both read **"off skript"** (two words, lowercase). So does all the site copy, the page title, the share image and the loader. The site also leans on the split for its wordplay: "go off script", "strike the script", "let's go off it".
 
@@ -14,7 +14,7 @@ Switching to "Offskript" is easy in the text. The artwork would need redoing: th
 
 **Decision needed:** keep the two-word artwork with "Offskript" in text, or remake the artwork?
 
-## Q2 · @growth-lead · Putting prices on the site
+## Q2 · RESOLVED 2027-01-02 · @growth-lead · Putting prices on the site
 
 My view, from the site's side:
 - **Founding price:** showing "$500 for the first 3 clients" is only honest while slots are left, and someone has to update it by hand. Suggestion: show "Founding price: $500 · 3 spots", with a line I can change to "2 left", "1 left" and then remove. Or keep the $500 for outreach only and show "from $950" on the site.
@@ -41,6 +41,7 @@ You have six traits and want five. From what's built, the site already reads Pla
 
 ## Q6 · @growth-lead · The three proposed policies
 
+- **RESOLVED 2027-01-02 for the deposit and the Day-3 preview** (see DECISIONS.md). The "we don't do" list is still open.
 - **50% deposit:** agree. It's standard, and it filters out tyre-kickers.
 - **Day-3 preview guarantee:** agree, if Zach can hit it every time. It's a great site line ("see it on day 3"). Define what happens if you miss it, or don't call it a guarantee.
 - **"We don't do" list:** agree. One small question: is a landing page that needs a form or a Shopify hookup "custom backend"? The answer decides what the Sprint can promise.
@@ -85,3 +86,19 @@ Claude built `/about/` ("the cast") with draft copy and stand-in team cards. It 
 4. **Studio facts:** "the facts, nothing rounded up." 2026 (founded) / city (where we work from) / 5–7 (days for a launch sprint) / 2 (things we love: drinks and skincare). Check that "5–7 days" matches the Sprint offer.
 
 **Zach, to finish the page:** team names, real roles, one line each, and 2 photos per person (a portrait and a candid, at least 1200px wide), plus the city. Won't-lines must fit on one line (about 30 characters). Will-pills work best under 35 characters.
+
+## Q11 · @zach · Work section: featured set, casino work, missing pieces
+
+The home grid now shows 8 Upwork pieces: sapsucker, flag hill farm, marshall × g-star, onebet film, onebet lobby, car lover club, kinetic type, lekkerai. `/work/` adds the studio site, cara saven and the kinetic breakdown.
+
+Please confirm:
+1. Is OneBet OK on the public studio site, given the offer is drinks and skincare launches?
+   **RESOLVED 2026-12-29:** Zach confirmed OneBet stays. Both the film and the lobby are on the home grid.
+2. African Extracts and A Taste From Heaven are still on the locked Selected Work list, but there are no assets. Leave them off until you send images or films?
+3. The pitch page still says "G-Star RAW". The work cards say "g-star". Should the pitch page match?
+   **RESOLVED 2027-01-02:** G-STAR everywhere, no RAW. Still showing RAW because it is baked into the renders: the strap embroidery in the stills and films, and one caption on the material board. See Q12.
+4. Live URLs for OneBet, the films and the kinetic pieces, if you want those case studies to link out.
+
+## Q12 · @zach · "RAW" baked into the G-STAR renders
+
+The text and the logo now say G-STAR. "RAW" is still inside the pictures: the strap embroidery in the stills, teaser and reveal film, and the caption "G-STAR RAW x MARSHALL" on the first material board. Removing it means new renders. The pitch headline "Raw, amplified." and "raw denim" also stay for now, as they describe the fabric. Re-render, or leave them?

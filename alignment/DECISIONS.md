@@ -73,3 +73,25 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2026-12-24 · Zach**
 **Decision:** Build the about page as "the cast" at `/about/`: cursors that turn into names, team cards dealt from a deck with stock titles struck out, won't/will rules, and studio facts in glass orbs. Use stand-in team cards until the real details arrive, and keep it local until then.
 **Reason:** The site is built around AI agents, so the about page shows the people behind every cursor. Same material system, no flat UI.
+
+**2026-12-29 · site build (from Zach's request)**
+**Decision:** Replace the single Marshall × G-Star work card with Zach's published Upwork portfolio. Home shows 8 featured pieces led by product films, launch loops and landing pages. The other 3 live on `/work/`. Copy is short titles, one-line descriptions and tags from the Upwork text. No dates, metrics or "concept" labels. Brand name on the cards is G-Star, not G-Star RAW. African Extracts and A Taste From Heaven stay off the grid until there are assets.
+**Reason:** The work section needed the real pieces. The locked Selected Work list still names two projects that are not in the Upwork pack.
+
+**2026-12-29 · Zach**
+**Decision:** OneBet stays on the site. Both OneBet pieces are featured on the home grid: the 3D brand film and the casino and sportsbook lobby. Cara Saven moves to `/work/` so the home grid stays at 8.
+**Reason:** Zach confirmed OneBet. Cara Saven is the weakest of the previous eight for the studio offer: a wallpaper visualiser with no film, overlapping LekkerAI.
+
+**2027-01-02 · Zach**
+**Decisions:**
+- **Marshall × G-STAR** is labelled "self-initiated concept" on its card and case study, and in the pitch page footer (not "unsolicited"). This replaces the 2026-12-29 "no concept labels" call for this piece only.
+- **G-STAR** everywhere, never with "RAW". This replaces the "g-star" spelling on the cards.
+- **Name (Q1):** keep the two-word "off skript" artwork as the logo. Write "Offskript" in text.
+- **Terms (Q6):** 50% deposit to start. Zach sends a Day-3 preview. If the direction isn't right, or he misses Day 3, the client doesn't owe the balance. This goes on the site in one line.
+- **Founding price (Q2):** show "3 founding spots at $500". All 3 are open.
+- **About page:** hidden for now. No links to it, and the build leaves it out.
+- **Analytics:** Vercel Web Analytics.
+- **Process card 04:** "identity" is replaced with launch work, because the offer is pages and ads.
+- **Car Lover Club:** singular, as the club's own logo and site spell it.
+
+**Reason:** Zach's answers to the open questions after the 2027-01-02 audit.

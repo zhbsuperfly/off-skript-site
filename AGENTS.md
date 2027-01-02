@@ -29,6 +29,6 @@ Vite (multi-page) + vanilla JS + three.js + Lenis. No framework, no Tailwind, no
 - Only build copy from `alignment/copy/` that's marked `Status: approved`. Draft copy can go into a local preview.
 - Never invent client metrics, revenue, logos or testimonials.
 - The Growth Lead only edits `/alignment`. If you think a copy change is needed, raise it in QUESTIONS.md instead of rewriting their copy.
-- Don't touch the name.com nameservers or the mail DNS records (Zoho).
+- Don't touch the nameservers (Cloudflare) or the mail DNS records (Zoho).
 - Never commit `.env*` or `.vercel/` (both are git-ignored).
 - Before you finish, check a phone width (390 and 360 wide) as well as desktop. `tools/qa/mobile-audit.mjs` does this; see `HANDOVER.md`.

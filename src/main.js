@@ -5,6 +5,8 @@ import { intro } from "./intro.js";
 import { skin } from "./skin.js";
 import { cursors } from "./cursors.js";
 import { Sound } from "./sound.js";
+import { FEATURED as PROJECTS } from "./projects.js";
+import { mountWork } from "./work-grid.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -14,53 +16,6 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3), easeIn = (t) => t * t;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const touch = matchMedia("(hover: none)").matches;
 let vw = innerWidth, vh = innerHeight;
-
-/* ================================================================== projects
-   Each project: id, name, tags. Either mark + bg (3 colours) for the WebGL liquid card, or media (poster + video)
-   for real footage, shown as a DOM card. Optional for the case study: client, year, story, link.
-   placeholder: true shows the "placeholder" labels. */
-const PROJECTS = [
-  {
-    id: "gstar-x-marshall", name: "g-star raw × marshall", tags: "concept • product renders • film • pitch page",
-    client: "self-initiated concept", year: "2026", tag: "concept",
-    media: { poster: "/p/gstar-x-marshall/img/teaser-poster-1280.jpg", video: "/p/gstar-x-marshall/media/teaser-loop.mp4" },
-    bg: ["#0b0b0b", "#2a2620", "#b8954f"],
-    story: "a special-edition marshall speaker dressed in g-star raw denim, pitched to both brands without a brief. we made all of it: the idea, the product renders, an 8-second film and the pitch page. it's a concept, not affiliated with either brand.",
-    link: "/p/gstar-x-marshall/",
-    // both brands' own logos over the footage (single-colour SVG masks, coloured in style.css)
-    lockup: `<i class="lk lk-gstar"></i><b class="lk-x">×</b><i class="lk lk-marshall"></i>`,
-  },
-];
-const list = $(".project-list");
-PROJECTS.forEach((p, i) => {
-  const a = document.createElement("a");
-  a.className = "project"; a.href = `#work/${p.id}`; a.dataset.index = i; a.dataset.cursor = "view";
-  const letters = [...p.name].map((ch, k, arr) => {
-    const mid = (arr.length - 1) / 2;
-    return `<span class="l" style="transition-delay:${(Math.abs(k - mid) / arr.length * 0.5).toFixed(3)}s">${ch === " " ? " " : ch}</span>`;
-  }).join("");
-  a.innerHTML = `
-    <div class="project-media" style="--bgA:${p.bg[0]}">${p.media
-      ? `<div class="shot"><img src="${p.media.poster}" alt="" loading="lazy" /><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" src="${p.media.video}"></video></div>${p.lockup ? `<div class="lockup" role="img" aria-label="${p.name}">${p.lockup}</div>` : ""}${p.tag ? `<span class="tag-pill">${p.tag}</span>` : ""}`
-      : `<div class="fallback"><img src="${p.mark}" alt="" /></div>`}</div>
-    <div class="project-foot">
-      <div class="line-1">${p.placeholder ? `<span class="ph">placeholder</span>` : ""}<span class="tags" data-text="${p.tags}"></span></div>
-      <div class="line-2"><svg class="arrow" viewBox="0 0 24 24"><path d="M3 12 H 19 M13 6 Q 16 9 20 12 Q 16 15 13 18" /></svg><span class="name" aria-label="${p.name}">${letters}</span></div>
-    </div>`;
-  list.appendChild(a);
-});
-const projectEls = $$(".project");
-if (PROJECTS.length === 1) list.classList.add("solo");
-// real footage cards: the loop plays only while the card is on screen
-const shotIO = new IntersectionObserver((entries) => entries.forEach((e) => {
-  if (e.isIntersecting) e.target.classList.add("seen");
-  const v = $("video", e.target); if (!v || reduce) return;
-  if (e.isIntersecting && !v.dataset.cued) { v.dataset.cued = 1; v.currentTime = 1.8; }   // the teaser opens on dark frames: start on the knobs
-  if (e.isIntersecting) v.play().then(() => v.classList.add("on")).catch(() => {}); else v.pause();
-}), { threshold: 0.25 });
-projectEls.forEach((el, i) => { if (PROJECTS[i].media) shotIO.observe(el); });
-$(".work-count").textContent = `(${String(PROJECTS.length).padStart(2, "0")})`;
-if (PROJECTS.some((p) => p.placeholder)) $(".work-note").prepend("placeholder projects until the real work lands. ");
 
 /* ================================================================== sound (off until asked) */
 $(".sound").addEventListener("click", () => Sound.toggle());
@@ -99,95 +54,9 @@ const useGL = webglOK() && !reduce && !/[?&]nogl/.test(location.search);   // ?n
 let mat = null;                                                         // the materials (src/skin.js); null = CSS fallback
 let gl = null;                                                          // set only once WebGL is fully ready; until then the DOM fallback shows
 
-/* ================================================================== work: title, typing, letter drop */
-const title = $(".work-title .split");
-title.innerHTML = [...title.textContent].map((c, i) => `<span class="ch" style="transition-delay:${(i * 0.035).toFixed(3)}s">${c === " " ? "&nbsp;" : c}</span>`).join("");
-const countEl = $(".work-count");
-const countText = countEl.textContent; countEl.textContent = "";
-const typers = projectEls.map((el) => ({ el: $(".tags", el), text: $(".tags", el).dataset.text, n: -1 }));
-const SCRAMBLE = "!#$%&*+-/<=>?@[]^_{|}~abcdefghijklmnopqrstuvwxyz0123456789";
-let countN = -1;
-const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-  if (!e.isIntersecting) return;
-  if (e.target.classList.contains("work-title")) { e.target.classList.add("in"); countN = 0; }
-  if (e.target.classList.contains("project")) { e.target.classList.add("in"); typers[+e.target.dataset.index].n = 0; }
-  io.unobserve(e.target);
-}), { threshold: 0.2 });
-io.observe($(".work-title")); projectEls.forEach((p) => io.observe(p));
-const typeStep = (dt) => {
-  for (const ty of typers) {
-    if (ty.n < 0 || ty.n > ty.text.length + 5) continue;
-    ty.n += dt * 40;
-    const k = Math.floor(ty.n), real = ty.text.slice(0, Math.min(k, ty.text.length));
-    const tail = Math.min(5, Math.max(0, ty.text.length - k + 5) > 5 ? 5 : ty.text.length + 5 - k);
-    let junk = ""; for (let i = 0; i < Math.min(tail, ty.text.length - real.length); i++) junk += SCRAMBLE[(Math.random() * SCRAMBLE.length) | 0];
-    ty.el.textContent = real + junk;
-  }
-  if (countN >= 0 && countN <= countText.length) { countN += dt * 14; countEl.textContent = countText.slice(0, Math.floor(countN)); }
-};
-
-/* ================================================================== case study */
-const caseEl = $(".case"), caseTitle = $(".case-title"), caseMeta = $(".case-meta"), caseTag = $(".case-tag"), caseCopy = $(".case-copy"), caseLink = $(".case-link");
-if (PROJECTS.length < 2) $(".case-next").hidden = true;
-const CASE_COPY_DEFAULT = caseCopy.textContent;
-let caseIndex = -1, caseBusy = false, wantClose = false, caseGL = null;   // caseGL: whether this case opened through WebGL
-const openCase = async (i) => {
-  if (caseBusy || caseIndex >= 0) return; caseBusy = true; caseIndex = i;
-  const p = PROJECTS[i];
-  if (location.hash !== `#work/${p.id}`) history.pushState({ case: i }, "", `#work/${p.id}`);
-  caseTitle.textContent = p.name;
-  caseTag.textContent = p.tag || (p.placeholder ? "placeholder case study" : "case study");
-  caseEl.classList.toggle("media", !!p.media);
-  caseMeta.textContent = [p.client, p.year, p.tags].filter(Boolean).join(" • ");
-  caseCopy.textContent = p.story || CASE_COPY_DEFAULT;
-  caseLink.hidden = !p.link; if (p.link) caseLink.href = p.link;
-  lenis.stop(); Sound.swoosh(0.9, 200, 1800);
-  caseEl.hidden = false;
-  caseGL = gl && gl.cards.some((c) => c.index === i) ? gl : null;    // footage cards open through the DOM
-  if (caseGL) {
-    canvas.classList.add("front");
-    const done = caseGL.open(i);
-    setTimeout(() => caseEl.classList.add("open"), 700);
-    await done;
-  } else {
-    caseEl.style.background = p.media ? `${p.bg[0]} url("${p.media.poster}") center / cover no-repeat` : p.bg[0];
-    caseEl.classList.add("open");
-  }
-  caseBusy = false;
-  if (wantClose) { wantClose = false; return closeCase(); }          // close clicked mid-open: honour it now
-  $(".case-close").focus({ preventScroll: true });
-};
-const closeCase = async () => {
-  if (caseIndex < 0) return;
-  if (caseBusy) { wantClose = true; return; }
-  caseBusy = true;
-  caseEl.classList.remove("open"); Sound.swoosh(0.7, 1800, 250);
-  if (caseGL) { await caseGL.close(); canvas.classList.remove("front"); }
-  caseEl.style.background = ""; caseEl.hidden = true;
-  if (location.hash.startsWith("#work/")) history.replaceState(null, "", "#work");
-  const last = caseIndex; caseIndex = -1; caseBusy = false; lenis.start();
-  projectEls[last]?.focus({ preventScroll: true });
-  return last;
-};
-projectEls.forEach((el, i) => el.addEventListener("click", (e) => { e.preventDefault(); openCase(i); }));
-$(".case-close").addEventListener("click", closeCase);
-$(".case-next").addEventListener("click", async () => {
-  const last = await closeCase(); if (last == null) return; const next = (last + 1) % PROJECTS.length;
-  lenis.scrollTo(projectEls[next], { offset: -vh * 0.18, immediate: true, force: true });
-  setTimeout(() => openCase(next), 60);
-});
-addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeCase();
-  if (e.key === "Tab" && caseIndex >= 0) {                              // keep focus inside the open case study
-    const f = $$("button:not([hidden]), a[href]:not([hidden])", caseEl), first = f[0], end = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); end.focus(); }
-    else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
-  }
-});
-addEventListener("popstate", () => {                                   // browser back closes the case; forward reopens it
-  const i = PROJECTS.findIndex((p) => location.hash === `#work/${p.id}`);
-  if (i < 0) closeCase(); else if (caseIndex < 0) openCase(i);
-});
+/* ================================================================== work grid + case study */
+const work = mountWork({ projects: PROJECTS, lenis, getGl: () => gl, canvas, reduce, Sound });
+const { projectEls, typeStep, openCase } = work;
 
 /* ================================================================== one line (manifesto + strike the script)
    One sentence slides sideways while the section is pinned. As each safe line crosses the reading point it is
@@ -563,7 +432,7 @@ const boot = async () => {
   document.body.classList.remove("loading");
   document.body.classList.add("ready");
   setTimeout(() => loaderEl.remove(), 1000);
-  const deep = PROJECTS.findIndex((p) => location.hash === `#work/${p.id}`);   // shared case-study links open straight away
+  const deep = work.openFromHash();   // shared case-study links open straight away
   if (deep >= 0) { lenis.scrollTo(projectEls[deep], { offset: -vh * 0.18, immediate: true, force: true }); setTimeout(() => openCase(deep), 400); }
 };
 boot();

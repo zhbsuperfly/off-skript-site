@@ -1,4 +1,4 @@
-/* G-Star RAW × Marshall pitch. G-Star's world (raw, industrial, condensed caps, monochrome) meets Marshall's
+/* G-STAR × Marshall pitch. G-STAR's world (raw, industrial, condensed caps, monochrome) meets Marshall's
    (black tolex, brass, gold script). Offskript only signs it. */
 @import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/figtree/index.css";
@@ -30,7 +30,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .skip { position: absolute; left: 12px; top: -60px; z-index: 200; padding: 10px 14px; background: var(--brass); color: var(--ink); font-weight: 600; text-decoration: none; }
 .skip:focus { top: 12px; }
 
-/* condensed industrial caps, the G-Star voice */
+/* condensed industrial caps, the G-STAR voice */
 .bar, .btn, .spec dt, .step h3, .pillar h3, .step-n, .scroll-cue, .sound, .film-play, figcaption, .foot-row {
   font-family: var(--cond); font-stretch: 75%; text-transform: uppercase; letter-spacing: .06em; font-weight: 600;
 }
@@ -60,7 +60,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .lockup { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); margin: 0 0 18px; }
 /* logos are single-colour SVG masks, so each takes its exact brand colour from CSS */
 .lk { display: block; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
-.lk-gstar { --m: url("/p/gstar-x-marshall/logo/gstar-wordmark.svg"); height: clamp(18px, 2.6vw, 36px); aspect-ratio: 604 / 58; background: var(--text); }
+.lk-gstar { --m: url("/p/gstar-x-marshall/logo/gstar-wordmark.svg"); height: clamp(18px, 2.6vw, 36px); aspect-ratio: 361 / 58; background: var(--text); }
 .lk-marshall { --m: url("/p/gstar-x-marshall/logo/marshall.svg"); height: clamp(40px, 6vw, 84px); aspect-ratio: 1864 / 481; background: linear-gradient(170deg, var(--brass-hi), var(--brass) 55%, #a9823f); }
 @media (max-width: 560px) { .lockup { gap: 12px; } .lk-gstar { height: 14px; } .lk-marshall { height: 32px; } }
 .lk-x { font-family: var(--cond); font-weight: 300; font-size: clamp(22px, 3vw, 40px); color: var(--mute); }
