@@ -20,7 +20,7 @@ npm run build      # outputs dist/ (home, work, about, pitch)
 npx vercel@latest deploy --prod -y --scope blueberry-ed60   # live site, only when Zach asks
 ```
 
-Pushing to GitHub doesn't deploy, because Vercel isn't connected to the repo yet. Zach can connect it in Vercel → project → Settings → Git. After that, every push to `main` goes live.
+Without the CLI, Vercel's `create_deployment` (MCP or API) also works, with `target: production` and a `gitSource` of this repo, `main` and the commit. Pushing to GitHub doesn't deploy, because Vercel isn't connected to the repo yet. Zach can connect it in Vercel → project → Settings → Git. After that, every push to `main` goes live.
 
 ## Pages
 
@@ -44,7 +44,7 @@ To add a page: create `<name>/index.html` and add it to `rollupOptions.input` in
 - **`src/work-page.js`**: the all-work page.
 - **`public/work/`**: webp stills and short mp4 loops.
 - **`src/cursors.js`**: the hero's design-agent cursor (taps the logo, changes its finish, strikes "skip." → "rewatch."). It never holds the page: scroll and menu clicks work as soon as the loader lifts.
-- **`src/analytics.js`**: Vercel Web Analytics, imported once by each page's script. Skipped on localhost. Turned on for the Vercel project on 2027-01-02, so counting starts with the next deploy.
+- **`src/analytics.js`**: Vercel Web Analytics, imported once by each page's script. Skipped on localhost. Turned on for the Vercel project on 2027-01-02, and live since that day's deploy.
 - **`src/intro.js`, `src/mark-path.js`**: the loader, where the logo draws itself as line art.
 - **`src/sound.js`**: the optional sound toggle (shared by home and about).
 - **`src/about.js`**: about-page motion (cursors become names, cards dealt from a deck, strikes, pills, orbs).

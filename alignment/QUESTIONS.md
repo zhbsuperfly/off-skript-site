@@ -109,3 +109,4 @@ Zach approved the copy in `alignment/copy/`. These three points are still unansw
 1. When do the 5–7 days start? Suggestion: the day the deposit lands.
 2. If a client stops at day 3, does the project end there, with the deposit kept?
 3. Are product films, launch campaigns and conversion copy still for sale outside the sprint? The services section lists them.
+   **RESOLVED 2027-01-02:** Zach: "yes its all included". The services list stays.
