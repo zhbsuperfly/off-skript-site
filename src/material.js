@@ -196,6 +196,11 @@ export class Material {
     this.items.push(it); this._size(it); this.io.observe(el); this.ro.observe(el);
     return it;
   }
+  remove(it) {
+    const i = this.items.indexOf(it); if (i < 0) return;
+    this.items.splice(i, 1); this.turn = 0; this.io.unobserve(it.el); this.ro.unobserve(it.el); it.c.remove(); it.el.classList.remove("matted"); delete it.el.__mat;
+    if (it.url && !this.items.some((o) => o.img === it.img)) { this.gl.deleteTexture(it.img.t); delete this.tex[it.url]; }   // pictures only a closed case study used
+  }
   set(it, o) { let ch = false; for (const k in o) if (it[k] !== o[k]) { it[k] = o[k]; ch = true; } if (ch) it.key = ""; }
   _size(it) {
     let w = it.el.offsetWidth, h = it.el.offsetHeight; if (!w || !h) return;

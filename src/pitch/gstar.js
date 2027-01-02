@@ -5,7 +5,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* cover loop: plays muted; the sound pill unmutes it. Reduced motion keeps the poster still. */
 const cover = $(".cover-video"), sound = $(".sound"), soundLabel = $(".sound-label");
-if (reduce) { cover.removeAttribute("autoplay"); cover.pause(); }
+if (reduce) { cover.removeAttribute("autoplay"); cover.pause(); cover.poster = "/p/gstar-x-marshall/img/teaser-poster-1280.jpg";   /* the film opens on black */ }
 sound.addEventListener("click", () => {
   const on = cover.muted;                                   // muted now → turning sound on
   cover.muted = !on;
@@ -26,7 +26,7 @@ $(".film-play").addEventListener("click", () => {
 });
 film.addEventListener("ended", () => { frame.classList.remove("playing"); film.controls = false; film.currentTime = 0; film.load(); });
 
-/* lightbox for the product image and the boards */
+/* lightbox for the product image */
 const box = $(".lightbox"), boxImg = $(".lightbox img");
 $$(".zoom").forEach((b) => b.addEventListener("click", () => {
   const img = $("img", b);

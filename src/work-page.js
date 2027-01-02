@@ -15,7 +15,7 @@ let vw = innerWidth, vh = innerHeight;
 
 $(".sound").addEventListener("click", () => Sound.toggle());
 
-const cur = $(".cursor"), curLabel = $(".cursor span"), nav = $(".nav");
+const cur = $(".cursor"), curLabel = $(".cursor span"), nav = $(".nav"), talk = $("#talk");
 const light = { x: -0.2, y: 0.3 }, mouse = { x: vw / 2, y: vh / 2, sx: vw / 2, sy: vh / 2, on: 0 };
 addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = e.pointerType === "mouse" ? 1 : 0; }, { passive: true });
 document.addEventListener("pointerleave", () => (mouse.on = 0));
@@ -37,11 +37,10 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
   if (a.classList.contains("skip")) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
 }));
 
-const canvas = $("#gl");
 let mat = null;
-const work = mountWork({ projects: PROJECTS, lenis, canvas, reduce, Sound });
+const work = mountWork({ projects: PROJECTS, lenis, getMat: () => mat, reduce, Sound });
 
-if (!nogl) document.fonts.ready.then(() => skin({ projects: PROJECTS })).then((s) => { mat = s; window.__os.mat = s; }).catch((e) => console.warn("materials off:", e));
+if (!nogl) document.fonts.ready.then(() => skin({ projects: PROJECTS })).then((s) => { mat = s; window.__os.mat = s; work.skinCase(); }).catch((e) => console.warn("materials off:", e));
 
 let last = performance.now();
 const frame = (now) => {
@@ -51,8 +50,9 @@ const frame = (now) => {
   cur.style.transform = `translate(${mouse.sx}px, ${mouse.sy}px)`;
   light.x = lerp(light.x, mouse.on ? (mouse.x / vw) * 2 - 1 : -0.2, 0.06);
   light.y = lerp(light.y, mouse.on ? 1 - (mouse.y / vh) * 2 : 0.3, 0.06);
-  nav.classList.add("light");
-  if (mat) for (const it of mat.nav) mat.M.set(it, { dark: 0 });
+  const onDark = talk.getBoundingClientRect().top < 40;
+  nav.classList.toggle("light", !onDark);
+  if (mat) for (const it of mat.nav) mat.M.set(it, { dark: onDark ? 1 : 0 });
   work.typeStep(dt);
   mat?.M.update(dt, light, reduce);
   requestAnimationFrame(frame);
