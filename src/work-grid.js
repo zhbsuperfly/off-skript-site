@@ -18,7 +18,7 @@ export function renderProjects(list, projects) {
       : "";
     a.innerHTML = `
       <div class="project-media" style="--bgA:${p.bg[0]}">${p.media
-        ? `<div class="shot"><img src="${p.media.poster}" alt="" loading="lazy" decoding="async" />${video}</div>${p.lockup ? `<div class="lockup" role="img" aria-label="${p.name}">${p.lockup}</div>` : ""}`
+        ? `<div class="shot"><img src="${p.media.poster}" alt="" loading="lazy" decoding="async" />${video}</div>${p.lockup ? `<div class="lockup" role="img" aria-label="${p.name}">${p.lockup}</div>` : ""}${p.label ? `<span class="tag-pill">${p.label}</span>` : ""}`
         : `<div class="fallback"><img src="${p.mark}" alt="" /></div>`}</div>
       <div class="project-foot">
         <div class="line-1"><span class="tags" data-text="${p.tags}"></span></div>
@@ -101,8 +101,8 @@ export function mountWork({ projects, lenis, getGl = () => null, canvas, reduce,
     if (caseBusy || caseIndex >= 0) return; caseBusy = true; caseIndex = i;
     const p = projects[i];
     if (location.hash !== `#work/${p.id}`) history.pushState({ case: i }, "", `#work/${p.id}`);
-    caseTitle.textContent = p.name;
-    caseTag.textContent = "selected work";
+    caseTitle.textContent = p.name.replace("G-STAR", "G\u2060-\u2060STAR");   // word joiners: never break the name at its hyphen
+    caseTag.textContent = p.label || "selected work";
     caseEl.classList.toggle("media", !!p.media);
     caseMeta.textContent = [p.role, p.tags].filter(Boolean).join(" • ");
     caseCopy.textContent = p.story || CASE_COPY_DEFAULT;
@@ -110,7 +110,7 @@ export function mountWork({ projects, lenis, getGl = () => null, canvas, reduce,
     caseLink.hidden = !p.link;
     if (p.link) {
       caseLink.href = p.link;
-      caseLink.textContent = p.linkLabel || "see the project";
+      $("span", caseLink).textContent = p.linkLabel || "see the project";   // the span, not the link: the link also holds its material canvas
       if (external) { caseLink.target = "_blank"; caseLink.rel = "noopener noreferrer"; }
       else { caseLink.removeAttribute("target"); caseLink.removeAttribute("rel"); }
     }

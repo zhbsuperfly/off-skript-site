@@ -1,6 +1,6 @@
 # Site status
 
-Written by the site build. Rewritten in full at the end of every work session. Last update: **2026-12-29**.
+Written by the site build. Rewritten in full at the end of every work session. Last update: **2027-01-02**.
 
 ## Repo and deploys
 
@@ -18,7 +18,7 @@ The live site still has the previous selected-work card (Marshall × G-Star). Th
 - **Home work section:** 8 featured projects from Zach's published Upwork portfolio. No placeholders.
 - **All work:** `/work/` lists all 11 pieces, with the same cards, loops and case overlay.
 - **Featured, in order:** sapsucker (3d product loop), flag hill farm (cider landing page), marshall × g-star (renders, film, pitch page), onebet film (3d brand film), onebet lobby (casino and sportsbook web app), car lover club (3d gallery), kinetic type (explainer series), lekkerai (wallpaper preview site).
-- **On `/work/` only:** off skript site, cara saven, type breakdown.
+- **On `/work/` only:** Offskript site, cara saven, type breakdown.
 - **OneBet:** Zach confirmed both OneBet pieces stay. The lobby now sits next to the film on the home grid. Cara Saven moved to `/work/` to keep the home grid at 8.
 - **Media:** webp stills in `public/work/`. Four muted loops (sapsucker, onebet film, kinetic type, type breakdown) plus the existing Marshall teaser. Videos load when a card is on screen. Cards and the case overlay play them with a poster, `playsinline`, muted and looping.
 - **Copy:** short titles, one-line descriptions and tags drawn from the Upwork text. No dates, metrics, testimonials or invented results. Case studies are labelled "selected work".
@@ -28,11 +28,15 @@ The live site still has the previous selected-work card (Marshall × G-Star). Th
 ## Also live: the Marshall × G-Star pitch page
 
 - **URL:** https://offskript.studio/p/gstar-x-marshall/ (unlisted, noindex).
-- The pitch page still uses the older "G-Star RAW" wording. The work cards say "g-star".
+- On this branch the text and logo say G-STAR. "RAW" is still baked into the renders (Q12).
 
 ## Built locally, not deployed: the about page and the dashboard
 
-Unchanged from 2026-12-26. About page still has stand-in team cards and is noindex. Dashboard is local only.
+Unchanged from 2026-12-26. The about page is now hidden: nothing links to it and the build leaves it out. Dashboard is local only.
+
+## Updated 2027-01-02 (Zach's answers)
+
+Marshall × G-STAR carries a "self-initiated concept" label. Text says Offskript, artwork stays "off skript". Process card 04 says launch pages, video ads and film. Fixed the case study's "see the full pitch" / "see the live page" button, which was invisible because setting its text deleted its material. Checked in Chrome at 1440, 390 and 360 wide, plus `?nogl` and reduced motion; not in WebKit or on a real phone. Not merged, not deployed.
 
 ## Live vs local
 
@@ -48,7 +52,7 @@ Live is still the 2026-12-24 deploy. This branch adds the real work section and 
 ## Next (in order)
 
 1. Zach reviews the work section on the pull request, then deploys by hand if he wants it live.
-2. Fill in the about page (team names, roles, photos, city) and approve Q10 before any home-page deploy that includes the about link.
+2. About page: hidden until Zach sends team details. Q10 copy still needs approval.
 3. Approve or rewrite draft copy (Q8, Q9).
 4. Social links, analytics, privacy note.
 5. Real-phone check after deploy.
@@ -57,9 +61,9 @@ Live is still the 2026-12-24 deploy. This branch adds the real work section and 
 
 **From Zach:**
 - Whether African Extracts and A Taste From Heaven should join the grid once assets exist.
-- Whether the Marshall pitch page should drop "RAW" to match the work cards.
+- Whether to re-render the G-STAR images that still show "RAW" (Q12).
 - Live page URLs for OneBet, the films and the kinetic pieces, if he wants "see the live page" buttons.
-- About-page team details, footer socials, analytics, GitHub-to-Vercel, domain auto-renew.
+- About-page team details, footer socials, GitHub-to-Vercel, domain auto-renew.
 
 **From Growth Lead:**
 - Approve or rewrite Q8, Q9, Q10.

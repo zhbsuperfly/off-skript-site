@@ -8,7 +8,7 @@ For whoever picks this up next: Claude, Codex, Lovable or a person. Read `AGENTS
 - **Hosting:** Vercel, team `blueberry-ed60`, project `off-skript-site`. The CLI is logged in as `zhbsuperfly`.
 - **Code:** GitHub `zhbsuperfly/off-skript-site` (private), branch `main`. Locally at `/Users/zachary/Documents/Zach/OFFSkript/site2`.
 - **Contact:** zach@offskript.studio (email hosted on Zoho).
-- **DNS:** at name.com. `@` A → `76.76.21.21`, `www` CNAME → Vercel. **Keep name.com's nameservers.** Moving DNS to Vercel would break the Zoho email.
+- **DNS:** the domain is registered at Name.com, and DNS has been on **Cloudflare** nameservers since 2026-12-28. `@` A → `76.76.21.21`, `www` CNAME → Vercel. Don't change DNS, nameservers or mail records without Zach: the Zoho email depends on them.
 - **Backend:** none. The site is static: contact is `mailto:` links, with no forms, database or API routes. `dashboard/` is a separate Next.js back-office app that only runs locally on sample data (see below).
 
 ## Run, build, deploy
@@ -28,7 +28,7 @@ Pushing to GitHub doesn't deploy, because Vercel isn't connected to the repo yet
 |---|---|---|---|
 | `/` | `index.html` | `src/main.js`, `src/style.css` | live |
 | `/work/` | `work/index.html` | `src/work-page.js`, `src/work-grid.js`, `src/projects.js` | on the portfolio branch, not deployed |
-| `/about/` | `about/index.html` | `src/about.js`, `src/about.css` (plus `style.css`) | **local only**, stand-in team, noindex |
+| `/about/` | `about/index.html` | `src/about.js`, `src/about.css` (plus `style.css`) | **hidden**: `npm run dev` only, left out of the build, no links to it |
 | `/p/gstar-x-marshall/` | `p/gstar-x-marshall/index.html` | `src/pitch/gstar.js`, `src/pitch/gstar.css` | live, unlisted (noindex) |
 
 To add a page: create `<name>/index.html` and add it to `rollupOptions.input` in `vite.config.js`. Pitch pages go in `p/<slug>/`, with media in `public/p/<slug>/`.
@@ -67,13 +67,13 @@ Every page also works without WebGL (`?nogl`) and with reduced motion. Keep both
    ```
    The glass pane, the hover wipe (desktop) and tap-to-flip (phones) are already wired up. This was tested with sample images on 2026-12-26.
 3. In the same card, fill in `.cast-name`, the `.stk-in` sticker (real role), `.role-old` (the stock title that gets struck) and `.cast-line`. In the hero, fill in each `.crew-c`'s `.t-role` / `.t-name`. In the facts, replace "city".
-4. When it's ready to go live: remove `<meta name="robots" content="noindex" />` from `about/index.html`, add `/about/` to `public/sitemap.xml`, and deploy.
+4. When it's ready to go live: uncomment the `about` entry in `vite.config.js`, put the about links back in the nav and footer of `index.html` and `work/index.html`, remove `<meta name="robots" content="noindex" />` from `about/index.html`, add `/about/` to `public/sitemap.xml`, and deploy.
 
-The about link is already in the home nav and footer. **Don't deploy the home page until the about page is filled in**, or the stand-in page goes live.
+Until then the page is hidden (Zach, 2027-01-02): nothing links to it and the build leaves it out, so a deploy can't publish the stand-in team.
 
 ### Add a project to the work section
 
-Add an entry to `PROJECTS` in `src/projects.js`: `id`, `name`, `tags`, `desc`, `role`, `media: { poster, video }`, `bg` (3 colours), `story`, and an optional `link`. Set `featured: true` to put it on the home grid. Media goes in `public/work/<id>/`. Videos: MP4, muted loop, under about 10 MB. Do not invent dates, metrics or results.
+Add an entry to `PROJECTS` in `src/projects.js`: `id`, `name`, `tags`, `desc`, `role`, `media: { poster, video }`, `bg` (3 colours), `story`, and an optional `link` and `label` (e.g. "self-initiated concept"). Set `featured: true` to put it on the home grid. Media goes in `public/work/<id>/`. Videos: MP4, muted loop, under about 10 MB. Do not invent dates, metrics or results.
 
 ### Swap draft copy for approved copy
 

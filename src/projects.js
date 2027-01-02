@@ -1,5 +1,6 @@
 // Portfolio pieces from Zach's published Upwork work. Copy is drawn from that text:
 // short titles, one-line descriptions, tags. No dates, metrics or invented results.
+// label: shown on the card and in the case study (default "selected work" in the case study only).
 // featured: the home-page grid. The rest live on /work/.
 
 export const PROJECTS = [
@@ -29,14 +30,15 @@ export const PROJECTS = [
   },
   {
     id: "marshall-gstar",
-    name: "marshall × g-star",
+    name: "marshall × G-STAR",
+    label: "self-initiated concept",
     featured: true,
     tags: "product renders • film • pitch page",
     desc: "product renders, a short film and a pitch page for a denim marshall speaker.",
     role: "designer, 3d & motion",
     media: { poster: "/p/gstar-x-marshall/img/teaser-poster-1280.jpg", video: "/p/gstar-x-marshall/media/teaser-loop.mp4", cue: 1.8 },
     bg: ["#0b0b0b", "#2a2620", "#b8954f"],
-    story: "a special-edition marshall speaker finished in g-star denim. we made the idea, the product renders, a short studio reveal film and the pitch page. the page walks through the denim strap, brass hardware, gold script, amp grille and tolex casing, then a launch plan in four beats: tease, reveal, play it loud, and a limited numbered run.",
+    story: "a special-edition marshall speaker finished in G-STAR denim. we made the idea, the product renders, a short studio reveal film and the pitch page. the page walks through the denim strap, brass hardware, gold script, amp grille and tolex casing, then a launch plan in four beats: tease, reveal, play it loud, and a limited numbered run.",
     link: "/p/gstar-x-marshall/",
     linkLabel: "see the full pitch",
   },
@@ -114,14 +116,14 @@ export const PROJECTS = [
   },
   {
     id: "offskript-site",
-    name: "off skript site",
+    name: "Offskript site",
     featured: false,
     tags: "studio site • motion • web",
     desc: "the animated studio site for launch ads, product films and pages.",
     role: "designer & developer",
     media: { poster: "/work/offskript-site/01-cover.webp" },
     bg: ["#3a2418", "#f4f2ee", "#ff6b5b"],
-    story: "the studio site for off skript. an animated page around a glass mark, with the manifesto, selected work, five services and a process section that shows a brief being read, the cliché found, and the idea put in motion.",
+    story: "the studio site for Offskript. an animated page around a glass mark, with the manifesto, selected work, five services and a process section that shows a brief being read, the cliché found, and the idea put in motion.",
     link: "https://offskript.studio",
     linkLabel: "see the live page",
   },

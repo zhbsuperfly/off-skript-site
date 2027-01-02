@@ -81,3 +81,17 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2026-12-29 · Zach**
 **Decision:** OneBet stays on the site. Both OneBet pieces are featured on the home grid: the 3D brand film and the casino and sportsbook lobby. Cara Saven moves to `/work/` so the home grid stays at 8.
 **Reason:** Zach confirmed OneBet. Cara Saven is the weakest of the previous eight for the studio offer: a wallpaper visualiser with no film, overlapping LekkerAI.
+
+**2027-01-02 · Zach**
+**Decisions:**
+- **Marshall × G-STAR** is labelled "self-initiated concept" on its card and case study, and in the pitch page footer (not "unsolicited"). This replaces the 2026-12-29 "no concept labels" call for this piece only.
+- **G-STAR** everywhere, never with "RAW". This replaces the "g-star" spelling on the cards.
+- **Name (Q1):** keep the two-word "off skript" artwork as the logo. Write "Offskript" in text.
+- **Terms (Q6):** 50% deposit to start. Zach sends a Day-3 preview. If the direction isn't right, or he misses Day 3, the client doesn't owe the balance. This goes on the site in one line.
+- **Founding price (Q2):** show "3 founding spots at $500". All 3 are open.
+- **About page:** hidden for now. No links to it, and the build leaves it out.
+- **Analytics:** Vercel Web Analytics.
+- **Process card 04:** "identity" is replaced with launch work, because the offer is pages and ads.
+- **Car Lover Club:** singular, as the club's own logo and site spell it.
+
+**Reason:** Zach's answers to the open questions after the 2027-01-02 audit.
