@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         about: resolve(__dirname, "about/index.html"),
+        film: resolve(__dirname, "film/index.html"),   // unlisted: renders the brand film (tools/film/render.mjs)
         "gstar-x-marshall": resolve(__dirname, "p/gstar-x-marshall/index.html"),
       },
     },

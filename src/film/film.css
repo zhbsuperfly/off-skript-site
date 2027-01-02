@@ -1,0 +1,21 @@
+/* The film page: one fixed frame (set from ?format), the site's tokens, fonts and material rules. */
+@import "../style.css";
+
+html, body.film { width: var(--fw); height: var(--fh); overflow: hidden; background: var(--ink); }
+#film { position: fixed; left: 0; top: 0; width: var(--fw); height: var(--fh); z-index: 2; }
+#gl { z-index: 1; }
+#gl.front { z-index: 5; }
+
+/* a shot fills the frame; its content is laid out inside the safe zone */
+.shot { position: absolute; inset: 0; visibility: hidden; }
+.shot.on { visibility: visible; }
+.safe { position: absolute; left: var(--sx0); top: var(--sy0); width: calc(var(--sx1) - var(--sx0)); height: calc(var(--sy1) - var(--sy0)); display: grid; place-items: center; }
+
+/* the line is positioned so the caret can sit on it without pushing the centred text */
+.film-h { position: relative; font-family: var(--serif); font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; font-weight: 560; letter-spacing: -.025em; line-height: 1.02;
+  font-size: calc(var(--u) * 150px); color: var(--milk); text-align: center; }
+.film-h .ln { display: block; white-space: nowrap; }
+.film-h .ch { visibility: hidden; }
+.film-h .ch.on { visibility: inherit; }
+.film-h .word { display: inline-block; position: relative; }
+.caret { position: absolute; width: calc(var(--u) * 5px); height: .8em; margin: .14em 0 0 .04em; background: var(--milk); border-radius: 2px; }
