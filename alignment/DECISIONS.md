@@ -73,3 +73,7 @@ Append-only. Newest at the bottom. Each entry gives the date, who decided, the d
 **2026-12-24 · Zach**
 **Decision:** Build the about page as "the cast" at `/about/`: cursors that turn into names, team cards dealt from a deck with stock titles struck out, won't/will rules, and studio facts in glass orbs. Use stand-in team cards until the real details arrive, and keep it local until then.
 **Reason:** The site is built around AI agents, so the about page shows the people behind every cursor. Same material system, no flat UI.
+
+**2027-01-02 · Zach, recorded by Claude**
+**Decision:** Make Offskript's own 15 s brand film, "Strike the script", for socials and outreach: 9:16 first, plus 4:5 and a poster for email. It's built in code from the site's own material system (same milk, glass, coral and light), rendered frame by frame, not with generative video.
+**Reason:** The studio sells launch ads people rewatch, so its first piece of content should show that look and motion in its own materials, matched to the site. Building it from code keeps it on brand and repeatable, and avoids the "AI slop" look the brand is defined against.

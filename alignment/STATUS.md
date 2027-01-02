@@ -1,6 +1,6 @@
 # Site status
 
-Written by Claude (site build). Rewritten in full at the end of every work session. Last update: **2026-12-26**.
+Written by Claude (site build). Rewritten in full at the end of every work session. Last update: **2027-01-02**.
 
 ## Repo and deploys
 
@@ -9,6 +9,16 @@ Written by Claude (site build). Rewritten in full at the end of every work sessi
 - **Deploys:** Vercel is **not** connected to GitHub yet. Pushing does nothing to the live site. Claude deploys by hand with the Vercel CLI, and only when Zach asks.
   - **Zach:** to turn on deploy-on-push, open Vercel → project `off-skript-site` → Settings → Git, and connect the repo.
 - **Not published:** `/alignment` is not part of the website build. Drafts, pricing and notes in here never go live by accident.
+
+## New, local only: the brand film "Strike the script" (2027-01-02)
+
+- **Branch:** on `claude/gifted-sagan-wf3gi5`, **not merged into `main` yet**. Nothing here changes the live site.
+- **What:** a 15 s brand film for socials and outreach, made in code from the site's own materials (milk, clear glass, coral glass, one window light). Shots: "launch ads people skip." types on and a coral pen strikes "skip." → milk pours in, "skip." melts, "rewatch." rises out in coral glass → a clear-glass frame rises out of the milk with the hero loop inside → the os mark draws itself, pours solid, and a coral drop lands on it → lockup, "Launch Ad & Page Sprint · 5–7 days", "offskript.studio".
+- **Formats:** 9:16 (1080 × 1920, Reels/TikTok/Shorts/Stories/DMs) and 4:5 (1080 × 1350, Instagram and LinkedIn feeds), H.264 + AAC, 30 fps, 15.0 s, with a poster JPG each for email. Text stays clear of the platforms' buttons and captions.
+- **Sound:** a synthesised bed (typing, pen, pour, drops, a low swell, one hit) cut to the same cues as the picture. No music; lay music over it in the posting app if wanted.
+- **Copy status:** the headline is the draft from Q9, so **don't post until Q11 is answered.**
+- **Re-render:** `npm ci`, then `NODE_PATH=$(npm root -g) node tools/film/render.mjs --format all` (about 2 min a format). Outputs go to `film/out/` (git-ignored). Checks: `node --test tools/film/test/*.test.mjs`, `NODE_PATH=$(npm root -g) node tools/film/check.mjs film`, and `... check.mjs home` (confirms the live home page is unaffected).
+- **How it's built:** `film/index.html` (noindex, not linked, not in the sitemap) plus `src/film/` (one file per shot, `timeline.js` is the clock). The shared renderers got an opt-in render mode (`Material.fixed`, `GL.fixed`, `intro({ manual })`) that's off on the site. The hero strike's pen stroke moved to `src/ink.js` with identical output. Design: `docs/superpowers/specs/2027-01-02-strike-the-script-video-design.md`. Plan: `docs/superpowers/plans/2027-01-02-strike-the-script-film.md`.
 
 ## What's live (https://offskript.studio, last deployed 2026-12-24)
 

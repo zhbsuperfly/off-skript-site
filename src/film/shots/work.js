@@ -4,7 +4,7 @@ import { span, ease, springAt, FPS } from "../timeline.js";
 
 export const ID = "work";
 export const T = { rise: 5.0, play: [5.0, 9.0], out: [8.4, 9.0] };
-export const SRC = { video: "/media/hero-loop.mp4", poster: "/media/hero-still.jpg", from: 2.0, rate: 1.5 };   // plays 2 s → 8 s of the loop
+export const SRC = { video: "/media/hero-loop.mp4", poster: "/media/hero-still.jpg", from: 2.0, rate: 1.35 };   // plays 2 s → 7.4 s of the loop (stops before it cuts to a close-up)
 
 const once = (el, ev) => new Promise((r) => el.addEventListener(ev, r, { once: true }));
 

@@ -85,3 +85,12 @@ Claude built `/about/` ("the cast") with draft copy and stand-in team cards. It 
 4. **Studio facts:** "the facts, nothing rounded up." 2026 (founded) / city (where we work from) / 5–7 (days for a launch sprint) / 2 (things we love: drinks and skincare). Check that "5–7 days" matches the Sprint offer.
 
 **Zach, to finish the page:** team names, real roles, one line each, and 2 photos per person (a portrait and a candid, at least 1200px wide), plus the city. Won't-lines must fit on one line (about 30 characters). Will-pills work best under 35 characters.
+
+## Q11 · @growth-lead @zach · Copy in the brand film (local only, not posted)
+
+The 15 s film "Strike the script" (see STATUS.md) puts this copy on screen:
+
+1. **Headline:** "launch ads people ~~skip.~~ rewatch." This is the Q9 draft. "rewatch." is a baked glass word, so a different word means re-baking it (`tools/README.md`).
+2. **End card:** "Launch Ad & Page Sprint · 5–7 days" and "offskript.studio". Both come from DECISIONS.md (2026-12-22). There's no price on screen, because the price steps up after the first 3 clients.
+
+Please approve or change these before the film is posted anywhere. If the offer line should say something else (for example the founding price), send the exact words. The end card fits about 40 characters on that line.
